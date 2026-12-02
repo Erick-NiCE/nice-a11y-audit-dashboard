@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
 
   <!--
     ===== lynn-ui: the site chrome, as React components =====
@@ -877,13 +877,6 @@
 
     const PAGE = 'update-guide.html';
 
-    /* ---- the real gate, ported from site-gate.js ------------------------ */
-    /* Same session key, same password, same message, same Teams link. Still
-       a soft deterrent, not security - the check is client-side and readable
-       right here, exactly as it was in site-gate.js. */
-    const GATE_KEY = 'nice-site-access';
-    const GATE_PASSWORD = 'niceux';
-    const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
     const TEAMS_HREF = 'https://teams.microsoft.com/l/chat/0/0?users=erick.mathews@nice.com';
 
     /* ---- doc rail ------------------------------------------------------- */
@@ -932,7 +925,9 @@
           { label: 'FAQ', href: './faq.html' },
           { label: 'Tools', href: './tools.html' },
           { label: 'Marketplace', href: './marketplace.html' },
-          { label: 'Internal', href: './lynn.html' },
+          { label: 'Lynn', href: './lynn.html' },
+          { label: 'Agentic', href: './agentic.html' },
+          { label: 'Agentic Workspace', href: './agentic-workspace.html' },
         ],
       },
     ];
@@ -1052,7 +1047,7 @@
     const downloadPill = (key) =>
       h(
         'a',
-        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V11.9.zip', 'data-latest-link': '', download: '' },
+        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V12.0.zip', 'data-latest-link': '', download: '' },
         'Download'
       );
 
@@ -1074,14 +1069,8 @@
     }
 
     function App() {
-      const [unlocked, setUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [error, setError] = useState(undefined);
+      // The site-wide access gate was removed; the page is always unlocked.
+      const unlocked = true;
       const [railCollapsed, setRailCollapsed] = useState(() => {
         try {
           return localStorage.getItem(RAIL_KEY) === '1';
@@ -1135,18 +1124,6 @@
         return () => document.removeEventListener('keydown', onKeyDown);
       }, []);
 
-      const checkCode = (code) => {
-        if (code === GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setError(undefined);
-          setUnlocked(true);
-        } else {
-          setError(GATE_ERROR);
-        }
-      };
-
       const setRail = (collapsed) => {
         setRailCollapsed(collapsed);
         try {
@@ -1158,24 +1135,6 @@
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkCode,
-          error,
-          unlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         portal(
           h(Nav, {
             logoHref: './index.html',
@@ -1220,7 +1179,7 @@
               null,
               block(`<p>If you have not connected Claude, you cannot run the update command, so overwrite the old files with the new build and then reinstall the connector. Claude is still the better route once it is connected.</p>
                 <ol class="numbered-list" style="margin-top:12px;">
-                  <li>Download the latest release: <a class="step-link" href="./downloads/NiCE-Designer-V11.9.zip" data-latest-download download>NiCE-Designer-V11.9.zip</a></li>
+                  <li>Download the latest release: <a class="step-link" href="./downloads/NiCE-Designer-V12.0.zip" data-latest-download download>NiCE-Designer-V12.0.zip</a></li>
                   <li>Unzip it - this gives you a new <code>NiCE Designer Chrome</code> folder</li>
                   <li><strong>Drag the files out of that new folder and into your existing, already-installed folder</strong> - the same one you originally pointed <strong>Load unpacked</strong> at - overwriting everything when your file manager asks</li>
                   <li>Paste <code>chrome://extensions</code> into your browser's address bar and click <strong>Reload</strong> on NiCE Designer Suite</li>

@@ -14,8 +14,8 @@ hosted for free on **GitHub Pages**.
 - **Live site:** https://erick-nice.github.io/nice-designer-suite-website/
 - **Repo:** https://github.com/Erick-NiCE/nice-designer-suite-website
 
-The whole site is currently **password-gated** - see [Access codes](#access-codes)
-below.
+The site is open to anyone with the link, except the Roadmap page, which keeps
+its own lock - see [Access codes](#access-codes) below.
 
 ### Pages
 
@@ -41,28 +41,19 @@ below.
 - **`nice-effects.css` / `nice-effects.js`** - the reusable hover effects
   (liquid fill, plasma lightning), page-transition fade, mobile-nav animation,
   and brand gradients.
-- **`site-gate.css` / `site-gate.js`** - the password screen that covers the
-  whole site.
 - **`downloads/`** - the actual `.zip` file people download from the
   "Download vX.Y" button on the Overview page (label and link stay in sync
   with `version.json` automatically via `downloads.js` - see below).
 
 ### Access codes
 
-| Where                        | Code     |
-| ----------------------------- | -------- |
-| Whole site                    | `NiCEUX` |
-| Roadmap page (second, extra lock) | `dex`    |
+The site-wide login was removed (2026-12-02), so every page is open to anyone
+with the link. Only the **Roadmap page** keeps its own extra lock; its code is
+in `roadmap.html` (search for `ROADMAP_GATE_PASSWORD`).
 
-Both are typed case-insensitively (`niceux`, `NiCEUX`, `NICEUX` all work).
-
-**Important:** this is a *soft* gate meant to keep the site out of search
-engines and scrapers, not a real security measure - the password check runs
-in the browser, so anyone who views the page source can find it. Don't put
-anything on this site you wouldn't want a determined visitor to see.
-
-To change either password, search for it in `site-gate.js` (site-wide) or
-`roadmap.html` (the `dex` code) and edit the compared value.
+**Important:** that lock is a *soft* gate, not a real security measure - the
+check runs in the browser, so anyone who views the page source can find it.
+Don't put anything on this site you wouldn't want a determined visitor to see.
 
 ## Making a change
 

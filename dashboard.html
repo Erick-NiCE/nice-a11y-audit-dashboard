@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
 
   <!--
     ===== lynn-ui: the site chrome, as React components =====
@@ -464,13 +464,6 @@
       useLynnTheme,
     } from './lynn-ui/dist/index.js?v=2';
 
-    /* ---- the real gate, ported from site-gate.js ------------------------ */
-    /* Same session key, same password, same message, same Teams link. Still
-       a soft deterrent, not security - the check is client-side and readable
-       right here, exactly as it was in site-gate.js. */
-    const GATE_KEY = 'nice-site-access';
-    const GATE_PASSWORD = 'niceux';
-    const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
     const TEAMS_HREF = 'https://teams.microsoft.com/l/chat/0/0?users=erick.mathews@nice.com';
 
     /* The nav's single action slot, unchanged from the markup it replaces:
@@ -712,14 +705,8 @@
     }
 
     function App() {
-      const [unlocked, setUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [error, setError] = useState(undefined);
+      // The site-wide access gate was removed; the page is always unlocked.
+      const unlocked = true;
       const [activeSection, setActiveSection] = useState(DB.sections[0]);
       const [showIssues, setShowIssues] = useState(false);
 
@@ -729,40 +716,10 @@
         document.documentElement.classList.remove('lynn-gate-pending');
       }, []);
 
-      const checkCode = (code) => {
-        if (code === GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setError(undefined);
-          setUnlocked(true);
-        } else {
-          setError(GATE_ERROR);
-        }
-      };
-
       return h(
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkCode,
-          error,
-          unlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         portal(
           h(Nav, {
             logoHref: './index.html',

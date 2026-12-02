@@ -15,10 +15,8 @@ Open with this, before doing anything else:
 > The NiCE Designer Suite site has the download, the install guide with screenshots, and the release notes:
 > - Site: https://erick-nice.github.io/nice-designer-suite-website/
 > - Install guide: https://erick-nice.github.io/nice-designer-suite-website/install-guide.html
->
-> The site asks for an access code the first time. The password is **niceux**.
 
-Repeat the site, guide and password in the closing summary, and again any time a step falls back to manual, since the guide is the fallback.
+Repeat the site and guide in the closing summary, and again any time a step falls back to manual, since the guide is the fallback.
 
 ## Step 0: Ask clean or update
 
@@ -106,7 +104,7 @@ State what actually happened, in this shape:
 - Mode: clean install or update, and the version now installed (verified how: `list_targets` or screenshot).
 - Which tier did the clicking, and which steps the user did themselves.
 - Where the folder lives, and that moving or deleting it breaks the extension.
-- The website, the install guide, and the password (**niceux**).
+- The website and the install guide.
 
 ## Rules
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Workspace - NiCE Designer Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css?v=19" />
+  <link rel="stylesheet" href="nice-effects.css" />
+  <link rel="stylesheet" href="embed.css" />
+  <script src="embed.js"></script>
+  <script src="nice-effects.js?v=25" defer></script>
+
+  <!-- Page chrome is lynn-ui. The stage renders agentic-ui (agentic-ui.css) or lynn-ui. One React tree, see agentic-workspace/app.js. -->
+  <link rel="stylesheet" href="./lynn-ui/dist/lynn-ui.css?v=8" />
+  <link rel="stylesheet" href="./agentic-ui/dist/agentic-ui.css" />
+  <link rel="stylesheet" href="./agentic-workspace/page.css?v=1" />
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18.3.1",
+      "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+      "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+      "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+      "scheduler": "https://esm.sh/scheduler@0.23.2",
+      "matter-js": "https://esm.sh/matter-js@0.20.0"
+    }
+  }
+  </script>
+  <style>.lynn-mount { display: contents; }</style>
+
+  <!--
+    The gate used to be static markup covered by blocking CSS, so it was up
+    before first paint. React arrives as ESM from a CDN, so the component can
+    only mount a tick later - hold the page back until it does, or a locked
+    visitor reads the whole page in the gap. Costs nothing once the session is
+    unlocked (the class is never added), and a 4s failsafe means a CDN that
+    never answers leaves a readable page rather than a blank one.
+  -->
+  <style>html.lynn-gate-pending body { visibility: hidden; }</style>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('nice-site-access') === '1') return;
+      } catch (e) { /* blocked storage: fall through and gate */ }
+      var root = document.documentElement;
+      root.classList.add('lynn-gate-pending');
+      setTimeout(function () { root.classList.remove('lynn-gate-pending'); }, 4000);
+    })();
+  </script>
+
+  </head>
+<body>
+  <div id="aw-app-root"></div>
+  <div id="aw-nav-root" class="lynn-mount"></div>
+  <div id="aw-docrail-root" class="lynn-mount"></div>
+  <div id="aw-hero-root" class="lynn-mount"></div>
+  <main id="aw-content-root" class="lynn-mount"></main>
+  <div id="aw-footer-root" class="lynn-mount"></div>
+  <script type="module" src="./agentic-workspace/app.js?v=1"></script>
+  <script src="downloads.js"></script>
+</body>
+</html>

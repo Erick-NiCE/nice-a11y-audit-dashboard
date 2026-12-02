@@ -486,7 +486,7 @@
 
   var DOC_PAGES = [
     {
-      href: 'lynn.html', label: 'Internal',
+      href: 'lynn.html', label: 'Lynn',
       // Tokens and Magic Effects used to be their own static groups here,
       // duplicating (with the same values) what the lynn-ui playground below
       // now shows live and interactively. lynn.html is a real lynn-ui page
@@ -496,7 +496,42 @@
       // second group listed here - see lynn.html's own script for why.
       groups: [
         { label: 'Compare', items: [
-          { id: 'lynn-compare', label: 'SOL vs. Lyra vs. Internal' }
+          { id: 'lynn-compare', label: 'SOL vs. Lyra vs. Lynn' }
+        ] }
+      ]
+    },
+    {
+      href: 'agentic.html', label: 'Agentic',
+      groups: [
+        { label: 'Overview', items: [
+          { id: 'ag-position', label: 'Positioning' },
+          { id: 'ag-foundations', label: 'Foundations' }
+        ] },
+        { label: 'Foundations', items: [
+          { id: 'ag-color', label: 'Color' },
+          { id: 'ag-ai', label: 'AI layer and gradient' },
+          { id: 'ag-type', label: 'Type' },
+          { id: 'ag-shape', label: 'Radius, spacing, elevation' },
+          { id: 'ag-motion', label: 'Motion' }
+        ] },
+        { label: 'Components', items: [
+          { id: 'ag-shell', label: 'Shell' },
+          { id: 'ag-ai-surfaces', label: 'AI surfaces' },
+          { id: 'ag-conversation', label: 'Conversation' },
+          { id: 'ag-data', label: 'Data views' },
+          { id: 'ag-motion-state', label: 'Motion and state' }
+        ] },
+        { label: 'Use it', items: [
+          { id: 'ag-prompt', label: 'Copy this prompt' },
+          { id: 'ag-gaps', label: 'Not designed yet' }
+        ] }
+      ]
+    },
+    {
+      href: 'agentic-workspace.html', label: 'Agentic Workspace',
+      groups: [
+        { label: 'Demo', items: [
+          { id: 'aw-demo', label: 'Same screens, two systems' }
         ] }
       ]
     },

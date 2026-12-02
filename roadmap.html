@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
   <!--
     ===== lynn-ui: the site chrome, as React components =====
     The access gate, the nav and (on pages that have them) the footer and the
@@ -828,13 +828,9 @@
 
     const PAGE = 'roadmap.html';
 
-    /* ---- the two real gates, ported from site-gate.js and the page's own
-       inline `checkCode()` -------------------------------------------------
-       Same session keys, same passwords, same message, same Teams link.
-       Still a soft deterrent, not security - both checks are client-side
-       and readable right here, exactly as they were before. */
-    const SITE_GATE_KEY = 'nice-site-access';
-    const SITE_GATE_PASSWORD = 'niceux';
+    /* ---- the roadmap's own gate. The site-wide login was removed, so this is
+       the only gate left on this page. Still a soft deterrent, not security:
+       the check is client-side and readable right here. */
     const ROADMAP_GATE_KEY = 'nice-roadmap-access';
     const ROADMAP_GATE_PASSWORD = 'dex';
     const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
@@ -877,7 +873,9 @@
           { label: 'FAQ', href: './faq.html' },
           { label: 'Tools', href: './tools.html' },
           { label: 'Marketplace', href: './marketplace.html' },
-          { label: 'Internal', href: './lynn.html' },
+          { label: 'Lynn', href: './lynn.html' },
+          { label: 'Agentic', href: './agentic.html' },
+          { label: 'Agentic Workspace', href: './agentic-workspace.html' },
         ],
       },
     ];
@@ -1349,13 +1347,8 @@
     }
 
     function App() {
-      const [siteUnlocked, setSiteUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(SITE_GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
+      // The site-wide access gate was removed; the roadmap's own gate remains.
+      const siteUnlocked = true;
       const [roadmapUnlocked, setRoadmapUnlocked] = useState(() => {
         try {
           return sessionStorage.getItem(ROADMAP_GATE_KEY) === '1';
@@ -1363,7 +1356,6 @@
           return false;
         }
       });
-      const [siteError, setSiteError] = useState(undefined);
       const [roadmapError, setRoadmapError] = useState(undefined);
       const [railCollapsed, setRailCollapsed] = useState(() => {
         try {
@@ -1406,18 +1398,6 @@
         return () => document.removeEventListener('keydown', onKeyDown);
       }, []);
 
-      const checkSiteCode = (code) => {
-        if (code === SITE_GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(SITE_GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setSiteError(undefined);
-          setSiteUnlocked(true);
-        } else {
-          setSiteError(GATE_ERROR);
-        }
-      };
-
       const checkRoadmapCode = (code) => {
         if (code === ROADMAP_GATE_PASSWORD) {
           try {
@@ -1441,24 +1421,6 @@
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate-site',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkSiteCode,
-          error: siteError,
-          unlocked: siteUnlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         siteUnlocked
           ? h(AccessGate, {
               key: 'gate-roadmap',

@@ -1,11 +1,11 @@
 ---
 name: lynn-ui-prototyping
-description: Build or edit a project's UI out of the real Lynn components (the `lynn-ui` React package) and follow Lynn's design-system rules exactly, then audit the live page against Lynn tokens until it is clean. Use when the user wants something built "in Lynn", on the Suite's own look (dark, gradient, motion-driven), or asks to use lynn-ui, the Lynn design system, or the Lynn components for a project, site, tool or prototype. Not for CXone product screens (use lyra-prototyping) and not for SOL/Lyra conversion.
+description: Build or edit a project's UI out of the real Lynn components (the `lynn-ui` React package) and follow Lynn's design-system rules exactly, then audit the live page against Lynn tokens until it is clean. Use when the user wants something built "in Lynn", on the Suite's own look (dark, gradient, motion-driven), or asks to use lynn-ui, the Lynn design system, or the Lynn components for a project, site, tool or prototype. Covers whole products: forms, date pickers, overlays, app shell, charts, tables, and AI and conversation surfaces. Until Lynn is announced as the primary system, CXone product screens stay on lyra-prototyping, and this is not for SOL/Lyra conversion.
 ---
 
 # Lynn UI prototyping
 
-Lynn is **NiCE Designer Suite's own design system**: a dark, gradient-driven, motion-rich language, shipped as a real typed React package, `lynn-ui` (about 70 exports). It is the same system the Suite's website, docs and app chrome are built from, and the live component site is `lynn.html` on the Suite website.
+Lynn is **NiCE Designer Suite's own design system**: a dark, gradient-driven, motion-rich language, shipped as a real typed React package, `lynn-ui` (130 components). It is the same system the Suite's website, docs and app chrome are built from, and the live component site is `lynn.html` on the Suite website.
 
 Which system for which job:
 
@@ -13,6 +13,7 @@ Which system for which job:
 |---|---|
 | A CXone product screen, admin UI, agent workspace | `lyra-prototyping` (Lyra, official) |
 | A page, tool, site, dashboard or prototype that should look like the Suite itself | **this skill** (Lynn) |
+| An agentic or AI product surface (briefing, conversation, reasoning, sources, agent states), an app shell, dashboards and charts, or a forms-heavy screen that should look like the Suite | **this skill** (Lynn covers these now; see "What Lynn covers") |
 | Converting an existing page or Figma file to SOL or Lyra | `lyra-visual-patterns` + the convert tools |
 
 If it is unclear, ask which one, because the two are not interchangeable: Lynn is dark-first, uses Be Vietnam Pro, and has a motion vocabulary Lyra has none of.
@@ -26,6 +27,25 @@ If it is unclear, ask which one, because the two are not interchangeable: Lynn i
 3. Use an existing prop or variant in preference to restyling. Only compose something new if no component covers it, and then compose it from Lynn components and tokens, not raw CSS.
 
 Fetch them with `get_skill({ id: "lynn-ui-prototyping", file: "references/components/Button.md" })`, or read `skills/lynn-ui-prototyping/references/` directly in a checkout.
+
+## What Lynn covers
+
+Lynn was extended in December 2026 so a whole product can be built in it. The five added groups port Lyra's behavior and the Agentic system's patterns, never their styling. Find a component by need, then read its file in `references/components/`:
+
+| Need | Look in the index group |
+|---|---|
+| Any form field: `Label`, `FormField` (always wrap a control in it for label, help, error), `Checkbox`, `Radio`, `Select`, `Autocomplete`, `Textarea`, `NumberField`, `Slider`, `RangeSlider`, `FileUpload`, `ToggleGroup`, `Chip` | Inputs and forms |
+| Dates and times (`Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`), `QueryBuilder`, `TransferList`, `Tree` | Dates, time and complex inputs |
+| Dialogs and panels (`Modal`, `SidePanel`, `Popover`, `InfoOverlay`, `Menu`), `Wizard`, `PageHeader`, `EmptyState`, `Panel`, `ActionBar`, `Link`, `Divider` | Overlays and structure |
+| AI surfaces and conversation: `AiBriefingCard`, `AttentionFeed`, `RecommendedActionCard`, `AskBar`, `Message`, `ReasoningSection`, `StreamingText`, `CitationChip`, `SourceChips`, `FeedbackBar`, and agent states | AI and conversation |
+| `AppShell`, `TopNav`, `Sidebar`, `Breadcrumb`, `KpiTile`, `FilterBar`, `Pagination`, charts (`BarChart`, `LineChart`, `AreaChart`, `DonutChart`, `Sparkline`, `Heatmap`, `Funnel`), and the upgraded `DataTable` | App shell, charts and data |
+
+Rules that follow from the groups:
+- **Start a product with `AppShell`**, then `TopNav` and `Sidebar` inside it, before any page content. A prototype without the shell is not finished.
+- **Never use a native `<select>`, `<input type="checkbox">`, `<dialog>` or a hand-drawn chart.** Use the component. Charts are Lynn's own SVG and ship a screen-reader data table; do not replace them with a library or an image.
+- **Agent states are Lynn-designed and not yet validated against product designs:** `ApprovalGate`, `ToolCallTrace`, `AgentPlan`, `HandoffBanner`, `AgentStatus`, `ConfidenceMeter`, `UndoBar`, `AgentError`. Use them, but say so in the handoff, and never let `ApprovalGate` confirm on its own.
+- **AI-generated content is labeled** (`AiLabel`) and shows its sources (`SourceChips`, `CitationChip`) when it makes a claim. Stream with `StreamingText`, not a string that grows.
+- Gaps remain wherever a component file says so. A thing not in the index is a gap: say so, do not hand-roll it.
 
 ## Step 1: Get the package
 
@@ -87,7 +107,7 @@ Read `references/design-system.md` in full once per project. It is the source of
 
 **Silent no-ops:** `Card.liquid` needs `variant="glass"`; `Badge.tone` is ignored when `status` is set; `Button.type` is ignored with `href`; `ProgressBar.value` is ignored when `indeterminate`; `ChangelogEntry.defaultOpen` is ignored with `isLatest`. The component's own file lists the rest.
 
-**State you own:** `Tabs`, `TabPanels`, `Switch`, `Dropdown`, `SearchInput`, `TextField` and `AccessGate` are presentational; the caller holds the value. `defaultSort`, `defaultOpen`, `defaultTheme` are seeded once, so changing them later needs a remount.
+**State you own:** `Tabs`, `TabPanels`, `Switch`, `Dropdown`, `SearchInput`, `TextField` and `AccessGate` are presentational; the caller holds the value. The same goes for the controlled inputs and overlays (`Modal` has `open`/`onClose`, `Select` and the pickers have `value`/`onChange`); each component's file says which props are controlled and which are seeded once. `defaultSort`, `defaultOpen`, `defaultTheme` are seeded once, so changing them later needs a remount.
 
 **Accessibility:** icons, `Sparkle`, `StepNumber` and `Skeleton` are `aria-hidden`, so the meaning must live in adjacent text or an `aria-label` on the control. Icons, never emoji.
 

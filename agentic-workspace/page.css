@@ -1,0 +1,63 @@
+/* agentic-workspace.html layout. Chrome is lynn-ui; the stage holds Agentic or Lynn. */
+.aw-section { max-width: 1240px; margin: 0 auto; padding: 40px 32px 24px; scroll-margin-top: 72px; }
+.aw-controls { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; margin-bottom: 20px; }
+.aw-control { display: flex; flex-direction: column; gap: 6px; }
+.aw-control__label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--lynn-color-text-secondary); }
+.aw-screens { margin-bottom: 14px; overflow-x: auto; }
+
+.aw-changes { border: 1px solid var(--lynn-color-border); border-radius: 16px; padding: 14px 16px; margin-bottom: 20px; background: color-mix(in srgb, var(--lynn-color-text) 3%, transparent); }
+.aw-changes h2 { margin: 0 0 4px; font-size: 14px; color: var(--lynn-color-text); }
+.aw-changes p { margin: 0 0 10px; font-size: 13px; color: var(--lynn-color-text-secondary); }
+.aw-control--system button { padding: 10px 30px; font-size: 16px; font-weight: 700; }
+.aw-changes table { table-layout: fixed; width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.aw-changes th, .aw-changes td { text-align: left; vertical-align: top; padding: 6px 8px; border-top: 1px solid var(--lynn-color-border); color: var(--lynn-color-text-secondary); overflow-wrap: anywhere; }
+.aw-changes thead th { border-top: 0; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.aw-changes th[scope=row], .aw-changes thead th:first-child { width: 96px; }
+.aw-changes tbody th { color: var(--lynn-color-text); font-weight: 600; }
+.aw-changes .is-on { color: var(--lynn-color-text); box-shadow: inset 0 -2px 0 var(--lynn-color-blue); }
+.aw-changes td { font-family: 'SF Mono', ui-monospace, monospace; }
+.aw-probe { display: none; }
+
+.aw-stage { position: relative; border: 1px solid var(--lynn-color-border); border-radius: 16px; overflow: hidden; }
+.aw-stage--agentic { background: var(--agentic-bg-shell); color: var(--agentic-fg-default); font-family: var(--agentic-font-sans); font-size: var(--agentic-text-body-md); line-height: 1.5; color-scheme: light; --aw-fg: var(--agentic-fg-default); --aw-fg2: var(--agentic-fg-secondary); }
+.aw-stage--agentic { overflow-x: auto; }
+.aw-stage--agentic.dark { color-scheme: dark; }
+.aw-stage--lynn { height: min(88vh, 880px); min-height: 560px; background: var(--lynn-color-bg); color: var(--lynn-color-text); font-family: var(--lynn-font-family); --aw-fg: var(--lynn-color-text); --aw-fg2: var(--lynn-color-text-secondary); }
+
+.aw-main { padding: 4px 0 8px; }
+.aw-screen { display: flex; flex-direction: column; gap: 16px; }
+.aw-h { margin: 4px 0 0; font-size: 20px; font-weight: 600; color: var(--aw-fg); }
+.aw-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.aw-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.aw-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.aw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-convo { max-width: 820px; }
+.aw-evidence { margin: 8px 0; color: var(--aw-fg); }
+.aw-evidence > * { margin-right: 6px; }
+.aw-sim, .aw-stopped { margin: 0; font-size: 12px; color: var(--aw-fg2); }
+.aw-thinking { margin: 0 0 8px; }
+
+.aw-agchart { margin: 0; padding: 16px; background: var(--agentic-bg-card); border: 1px solid var(--agentic-border-subtle); border-radius: var(--agentic-radius-lg); }
+.aw-agchart figcaption { font-weight: 600; margin-bottom: 8px; color: var(--agentic-fg-default); }
+.aw-agchart svg { width: 100%; height: auto; display: block; }
+.aw-legend { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--agentic-fg-secondary); }
+.aw-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+@media (max-width: 768px) {
+  .aw-section { padding: 28px 12px 16px; }
+  .aw-stage--lynn { height: 820px; }
+  .aw-changes table { font-size: 11.5px; }
+  .aw-changes th[scope=row], .aw-changes thead th:first-child { width: 78px; overflow-wrap: normal; word-break: normal; }
+  .aw-changes thead th:first-child { font-size: 10px; letter-spacing: 0; }
+}
+
+/* layout glue for Lynn's FilterBar: let its dropdowns sit side by side */
+.aw-stage .lynn-filterbar-dd { flex: 0 1 200px; min-width: 150px; width: auto; }
+
+/* layout glue for Agentic's AppShell: let the content column shrink to the stage at phone width */
+.aw-stage--agentic .ag-shell { grid-template-columns: 260px minmax(0, 1fr); }
+@media (max-width: 760px) { .aw-stage--agentic .ag-shell { grid-template-columns: minmax(0, 1fr); } }
+.aw-stage--agentic .ag-shell__panel, .aw-stage--agentic .ag-shell__content { min-width: 0; }
+/* Agentic's TopNav has no phone layout (see GAPS): drop the release switcher so the tools fit */
+@media (max-width: 560px) { .aw-stage--agentic .ag-top__release { display: none; } .aw-stage--agentic .ag-top__name { white-space: nowrap; } }
+@media (max-width: 420px) { .aw-stage--agentic .ag-top__name { font-size: 14px; } .aw-stage--agentic .ag-top__tools { gap: 0; } .aw-stage--agentic .ag-top { padding-left: 8px; padding-right: 8px; gap: 6px; } }

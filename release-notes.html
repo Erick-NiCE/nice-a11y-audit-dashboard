@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
 
   <!--
     ===== lynn-ui: the site chrome, as React components =====
@@ -284,13 +284,6 @@
 
     const PAGE = 'release-notes.html';
 
-    /* ---- the real gate, ported from site-gate.js ------------------------ */
-    /* Same session key, same password, same message, same Teams link. Still
-       a soft deterrent, not security - the check is client-side and readable
-       right here, exactly as it was in site-gate.js. */
-    const GATE_KEY = 'nice-site-access';
-    const GATE_PASSWORD = 'niceux';
-    const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
     const TEAMS_HREF = 'https://teams.microsoft.com/l/chat/0/0?users=erick.mathews@nice.com';
 
     /* ---- doc rail ------------------------------------------------------- */
@@ -341,7 +334,9 @@
           { label: 'FAQ', href: './faq.html' },
           { label: 'Tools', href: './tools.html' },
           { label: 'Marketplace', href: './marketplace.html' },
-          { label: 'Internal', href: './lynn.html' },
+          { label: 'Lynn', href: './lynn.html' },
+          { label: 'Agentic', href: './agentic.html' },
+          { label: 'Agentic Workspace', href: './agentic-workspace.html' },
         ],
       },
     ];
@@ -361,10 +356,37 @@
        group on the page. */
     const RELEASES = [
       {
+        id: 'release-v12-0',
+        version: 'v12.0',
+        date: 'December 2026',
+        isLatest: true,
+        groups: [
+          {
+            label: 'New features',
+            tone: 'blue',
+            items: [
+              `New design system: Agentic, Lyra tokens plus an AI layer for briefings, conversations, reasoning, sources and recommendations. Turn on Beta features to audit a page against it, browse its 34 components in Design System, and build with the new Agentic UI prototyping skill. Chrome only`,
+              `Lynn grew from 55 to 130 components: forms, date and time pickers, overlays, an app shell, charts, tables and AI conversation surfaces`,
+              `The Lynn design system is synced to Claude as a Design System artifact with all 172 components, each with a live preview`,
+            ],
+          },
+          {
+            label: 'Improvements',
+            tone: 'emerald',
+            items: [
+              `The UX Hub is now a default feature. It no longer needs Beta features and it shows in the simple menu too`,
+              `The NiCE Designer website no longer asks for an access code`,
+              `The Frontend Audit title shortens to FA when all four design systems are in the toggle, so the Refresh button stays visible`,
+              `Reinstall the Claude connector to pick up the new Agentic option in the audit tools`,
+            ],
+          },
+        ],
+      },
+      {
         id: 'release-v11-9',
         version: 'v11.9',
         date: 'November 2026',
-        isLatest: true,
+        isLatest: false,
         groups: [
           {
             label: 'New features',
@@ -713,7 +735,7 @@
     const downloadPill = (key) =>
       h(
         'a',
-        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V11.9.zip', 'data-latest-link': '', download: '' },
+        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V12.0.zip', 'data-latest-link': '', download: '' },
         'Download'
       );
 
@@ -735,14 +757,8 @@
     }
 
     function App() {
-      const [unlocked, setUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [error, setError] = useState(undefined);
+      // The site-wide access gate was removed; the page is always unlocked.
+      const unlocked = true;
       const [railCollapsed, setRailCollapsed] = useState(() => {
         try {
           return localStorage.getItem(RAIL_KEY) === '1';
@@ -788,18 +804,6 @@
         return () => document.removeEventListener('keydown', onKeyDown);
       }, []);
 
-      const checkCode = (code) => {
-        if (code === GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setError(undefined);
-          setUnlocked(true);
-        } else {
-          setError(GATE_ERROR);
-        }
-      };
-
       const setRail = (collapsed) => {
         setRailCollapsed(collapsed);
         try {
@@ -811,24 +815,6 @@
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkCode,
-          error,
-          unlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         portal(
           h(Nav, {
             logoHref: './index.html',

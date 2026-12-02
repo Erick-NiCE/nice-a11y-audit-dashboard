@@ -1,0 +1,153 @@
+/*
+ * Agentic design tokens (id `agentic`, token prefix `agentic/`, CSS prefix `--agentic-`).
+ *
+ * Agentic = Lyra's tokens and type plus an AI layer. Every Lyra value is taken BY
+ * REFERENCE: `var(--lyra-color-*, <Lyra value>)`. When the page already loads Lyra
+ * (data-theme="lyra"), the real Lyra variable wins. When it does not (the playground,
+ * a standalone prototype), the literal after the comma is the same Lyra value, so
+ * nothing drifts and nothing needs Lyra to be present.
+ *
+ * Never hardcode a color in a component: use these tokens. The AI gradient
+ * (--agentic-ai-surface) is for AI surfaces only, never generic chrome.
+ *
+ * Light is the default. Add class `dark` to any ancestor (usually <html>) for dark.
+ * Dark values come from the demo's .dark rule; values marked "derived" are not in the
+ * demo and are Agentic's own choice, listed in GAPS.md until a designer confirms them.
+ */
+:root {
+  /* ---- Surfaces (Lyra, by reference) ---- */
+  --agentic-bg-base: var(--lyra-color-bg-surface-base, #ffffff);
+  --agentic-bg-canvas: var(--lyra-color-bg-surface-canvas, #fcfcfd);
+  --agentic-bg-shell: var(--lyra-color-bg-surface-shell, #f3f5f6);
+  --agentic-bg-card: var(--lyra-color-bg-surface-container, #ffffff);
+
+  /* ---- Text (Lyra alpha pattern) ---- */
+  --agentic-fg-default: var(--lyra-color-fg-default, rgb(0 0 0 / 80%));
+  --agentic-fg-secondary: var(--lyra-color-fg-secondary, rgb(0 0 0 / 56%));
+  --agentic-fg-disabled: var(--lyra-color-fg-disabled, rgb(0 0 0 / 30%));
+  --agentic-fg-on-primary: var(--lyra-color-fg-on-primary, #ffffff);
+  --agentic-fg-link: var(--lyra-color-fg-link, #185ba4);
+
+  /* ---- Borders ---- */
+  --agentic-border-subtle: var(--lyra-color-border-subtle, rgb(0 0 0 / 10%));
+  --agentic-border-default: rgb(0 0 0 / 16%);
+  --agentic-border-strong: var(--lyra-color-border-medium, rgb(0 0 0 / 32%));
+
+  /* ---- Primary (Lyra brand 500 / 600 / 700) ---- */
+  --agentic-primary: var(--lyra-color-bg-primary, #166cca);
+  --agentic-primary-hover: var(--lyra-color-state-bg-hover-primary, #185ba4);
+  --agentic-primary-pressed: var(--lyra-color-state-bg-pressed-primary, #164479);
+  --agentic-primary-subtle: var(--lyra-color-status-info-subtle, #f0f5ff);
+  --agentic-ring: var(--lyra-base-color-brand-400, #4896ec);
+
+  /* ---- Status (Lyra strong + subtle pairs) ---- */
+  --agentic-critical: var(--lyra-color-status-critical-strong, #c93232);
+  --agentic-critical-bg: var(--lyra-color-status-critical-subtle, #fff0f0);
+  --agentic-success: var(--lyra-color-status-success-strong, #197e26);
+  --agentic-success-bg: var(--lyra-color-status-success-subtle, #ebfaed);
+  --agentic-warning: var(--lyra-color-status-warning-strong, #906a00);
+  --agentic-warning-bg: var(--lyra-color-status-warning-subtle, #fffae0);
+  --agentic-info: var(--lyra-color-status-info-strong, #3163c9);
+  --agentic-info-bg: var(--lyra-color-status-info-subtle, #f0f5ff);
+
+  /* ---- AI layer (new in Agentic) ---- */
+  --agentic-ai-blue: #4d77ff;
+  --agentic-ai-purple: #a855f7;
+  --agentic-ai-pink: #ec4899;
+  --agentic-ai-orange: #ff8a00;
+  --agentic-ai-surface: linear-gradient(to right, oklch(0.977 0.014 308), oklch(0.962 0.018 272));
+  --agentic-ai-label: var(--lyra-accent-purple-strong, #6149c1);
+  --agentic-ai-border: oklch(0.88 0.04 290);
+  --agentic-ai-chip-bg: oklch(0.977 0.014 308);
+
+  /* ---- Chart ramps (oklch; chart-1..5 per spec) ---- */
+  --agentic-teal-300: oklch(0.78 0.11 190);
+  --agentic-blue-300: oklch(0.74 0.12 255);
+  --agentic-yellow-400: oklch(0.84 0.16 90);
+  --agentic-magenta-300: oklch(0.72 0.17 340);
+  --agentic-chart-1: var(--agentic-teal-300);
+  --agentic-chart-2: var(--agentic-blue-300);
+  --agentic-chart-3: var(--agentic-yellow-400);
+  --agentic-chart-4: var(--agentic-magenta-300);
+  --agentic-chart-5: var(--agentic-primary);
+
+  /* ---- Spacing (4px base; names follow the demo's scale) ---- */
+  --agentic-space-0-5: 2px;
+  --agentic-space-1: 4px;
+  --agentic-space-2: 8px;
+  --agentic-space-3: 12px;
+  --agentic-space-4: 16px;
+  --agentic-space-5: 20px;
+  --agentic-space-6: 24px;
+  --agentic-space-8: 32px;
+  --agentic-space-10: 40px;
+  --agentic-space-12: 48px;
+  --agentic-space-16: 64px;
+  --agentic-space-20: 80px;
+  --agentic-space-24: 96px;
+
+  /* ---- Radius ---- */
+  --agentic-radius-xs: 4px;
+  --agentic-radius-sm: 6px;
+  --agentic-radius-md: 8px;
+  --agentic-radius-lg: 12px;
+  --agentic-radius-xl: 16px;
+  --agentic-radius-full: 9999px;
+
+  /* ---- Elevation: cards use a border, not a shadow ---- */
+  --agentic-shadow-overlay: 0 4px 6px -2px rgb(16 24 40 / 5%), 0 12px 16px -4px rgb(16 24 40 / 12%);
+  --agentic-shadow-card-lift: 0 1px 2px rgb(16 24 40 / 15%), 0 1px 3px rgb(16 24 40 / 30%);
+
+  /* ---- Type (Inter; 13px is an off-scale outlier in the demo and is NOT a token) ---- */
+  --agentic-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --agentic-text-h1: 28px;
+  --agentic-text-h2: 24px;
+  --agentic-text-h3: 20px;
+  --agentic-text-h4: 18px;
+  --agentic-text-body-lg: 16px;
+  --agentic-text-body-md: 14px;
+  --agentic-text-caption: 12px;
+  --agentic-weight-regular: 400;
+  --agentic-weight-medium: 500;
+  --agentic-weight-semibold: 600;
+
+  /* ---- Motion ---- */
+  --agentic-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --agentic-dur-fast: 150ms;
+  --agentic-dur-med: 200ms;
+}
+
+/* Dark theme: demo's .dark neutrals. Primary = primary-400. */
+.dark {
+  --agentic-bg-base: oklch(14.5% 0 0);
+  --agentic-bg-canvas: oklch(14.5% 0 0);
+  --agentic-bg-shell: oklch(17% 0 0); /* derived */
+  --agentic-bg-card: oklch(20.5% 0 0);
+  --agentic-fg-default: oklch(98.5% 0 0);
+  --agentic-fg-secondary: oklch(98.5% 0 0 / 66%); /* derived */
+  --agentic-fg-disabled: oklch(98.5% 0 0 / 34%); /* derived */
+  --agentic-fg-on-primary: oklch(14.5% 0 0); /* derived: dark text on the lighter dark-mode primary */
+  --agentic-fg-link: var(--lyra-base-color-brand-300, #a7d0fe);
+  --agentic-border-subtle: oklch(100% 0 0 / 10%);
+  --agentic-border-default: oklch(100% 0 0 / 16%); /* derived */
+  --agentic-border-strong: oklch(100% 0 0 / 32%); /* derived */
+  --agentic-primary: var(--lyra-base-color-brand-400, #4896ec);
+  --agentic-primary-hover: var(--lyra-base-color-brand-300, #a7d0fe);
+  --agentic-primary-pressed: var(--lyra-base-color-brand-300, #a7d0fe);
+  --agentic-primary-subtle: oklch(26% 0.04 255); /* derived */
+  --agentic-ring: var(--lyra-base-color-brand-400, #4896ec);
+  --agentic-critical: oklch(72% 0.15 25); /* derived */
+  --agentic-critical-bg: oklch(26% 0.06 25); /* derived */
+  --agentic-success: oklch(76% 0.14 150); /* derived */
+  --agentic-success-bg: oklch(26% 0.05 150); /* derived */
+  --agentic-warning: oklch(82% 0.13 90); /* derived */
+  --agentic-warning-bg: oklch(27% 0.05 90); /* derived */
+  --agentic-info: oklch(76% 0.12 255); /* derived */
+  --agentic-info-bg: oklch(26% 0.05 255); /* derived */
+  --agentic-ai-surface: linear-gradient(to right, oklch(0.26 0.05 308), oklch(0.25 0.06 272)); /* derived */
+  --agentic-ai-label: oklch(0.8 0.1 300); /* derived */
+  --agentic-ai-border: oklch(0.4 0.07 290); /* derived */
+  --agentic-ai-chip-bg: oklch(0.27 0.05 308); /* derived */
+  --agentic-shadow-overlay: 0 4px 6px -2px rgb(0 0 0 / 30%), 0 12px 16px -4px rgb(0 0 0 / 50%);
+  --agentic-shadow-card-lift: 0 1px 2px rgb(0 0 0 / 40%), 0 1px 3px rgb(0 0 0 / 50%);
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Internal Design System - NiCE Designer Suite</title>
+  <title>Lynn Design System - NiCE Designer Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
 
   <!--
     ===== lynn-ui: the site chrome AND the page content, as React components =====
@@ -158,12 +158,13 @@
   <!-- COMPARE -->
   <section class="lynn-section" id="lynn-compare">
     <p class="lynn-label">Compare</p>
-    <h2 class="lynn-title">SOL vs. Lyra vs. <span>Internal</span></h2>
+    <h2 class="lynn-title">SOL vs. Lyra vs. <span>Lynn</span></h2>
     <p class="lynn-desc">Same sample heading, body copy, button, badge, and card - re-skinned live with each system's real tokens. Toggle to see the difference.</p>
+    <p class="lynn-desc">Want to see whole screens? <a href="agentic-workspace.html">Agentic Workspace</a> renders the same demo screens in Agentic and in Lynn.</p>
     <div class="compare-toggle" role="tablist" aria-label="Design system">
       <button type="button" class="compare-btn" data-system="sol" role="tab">SOL</button>
       <button type="button" class="compare-btn" data-system="lyra" role="tab">Lyra</button>
-      <button type="button" class="compare-btn active" data-system="lynn" role="tab" aria-selected="true">Internal</button>
+      <button type="button" class="compare-btn active" data-system="lynn" role="tab" aria-selected="true">Lynn</button>
     </div>
     <div class="compare-stage" data-system="lynn" id="compare-stage">
       <p class="compare-eyebrow">Sample panel</p>
@@ -188,7 +189,7 @@
     <p class="lynn-label">Live playground</p>
     <h2 class="lynn-title">Interactive <span>components</span></h2>
     <p class="lynn-desc">
-      The internal system ships as a real React package, <code>lynn-ui</code> - every token above is a
+      Lynn ships as a real React package, <code>lynn-ui</code> - every token above is a
       CSS custom property in it, and every component below is the built package running
       on this page, not a screenshot. Drive the pickers to change props, read the JSX
       each state generates, and use the theme switch in the nav to re-skin all of it live.
@@ -305,17 +306,7 @@
 
     const PAGE = 'lynn.html';
 
-    /* ---- the real gate, ported from site-gate.js ------------------------ */
-    const GATE_KEY = 'nice-site-access';
-    const GATE_PASSWORD = 'niceux';
-    const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
     const TEAMS_HREF = 'https://teams.microsoft.com/l/chat/0/0?users=erick.mathews@nice.com';
-
-    /* ---- second gate: Lynn is unlisted/in-progress, same password as the
-       roadmap page (and same session key, so unlocking either page unlocks
-       both). ---- */
-    const LYNN_GATE_KEY = 'nice-roadmap-access';
-    const LYNN_GATE_PASSWORD = 'dex';
 
     /* ---- doc rail ------------------------------------------------------- */
     /* Same page table every migrated page reads off nice-effects.js. This
@@ -360,7 +351,9 @@
           { label: 'FAQ', href: './faq.html' },
           { label: 'Tools', href: './tools.html' },
           { label: 'Marketplace', href: './marketplace.html' },
-          { label: 'Internal', href: './lynn.html', active: true },
+          { label: 'Lynn', href: './lynn.html', active: true },
+          { label: 'Agentic', href: './agentic.html' },
+          { label: 'Agentic Workspace', href: './agentic-workspace.html' },
         ],
       },
     ];
@@ -390,22 +383,8 @@
     }
 
     function App() {
-      const [unlocked, setUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [error, setError] = useState(undefined);
-      const [lynnUnlocked, setLynnUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(LYNN_GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [lynnError, setLynnError] = useState(undefined);
+      // The site-wide access gate was removed; the page is always unlocked.
+      const unlocked = true;
       const [railCollapsed, setRailCollapsed] = useState(() => {
         try {
           return localStorage.getItem(RAIL_KEY) === '1';
@@ -420,30 +399,6 @@
         document.documentElement.classList.remove('lynn-gate-pending');
       }, []);
 
-      const checkCode = (code) => {
-        if (code === GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setError(undefined);
-          setUnlocked(true);
-        } else {
-          setError(GATE_ERROR);
-        }
-      };
-
-      const checkLynnCode = (code) => {
-        if (code === LYNN_GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(LYNN_GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setLynnError(undefined);
-          setLynnUnlocked(true);
-        } else {
-          setLynnError(GATE_ERROR);
-        }
-      };
-
       const setRail = (collapsed) => {
         setRailCollapsed(collapsed);
         try {
@@ -455,45 +410,7 @@
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkCode,
-          error,
-          unlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         unlocked &&
-          h(AccessGate, {
-            key: 'gate-lynn',
-            title: 'Internal Design System',
-            subtitle:
-              "Internal use only. This is the design system for NiCE Designer's own internal sites. It is not for CXone and it is not a replacement for Lyra. Enter the roadmap access code to continue.",
-            onSubmit: checkLynnCode,
-            error: lynnError,
-            unlocked: lynnUnlocked,
-            ctaText: h(
-              Fragment,
-              null,
-              "Don't have the code?",
-              h('br'),
-              h('strong', null, 'Reach out to Erick Mathews on Teams'),
-              ' to request access.'
-            ),
-            ctaHref: TEAMS_HREF,
-          }),
-        unlocked &&
-          lynnUnlocked &&
           h(
             Fragment,
             { key: 'chrome' },
@@ -524,7 +441,7 @@
                 Hero,
                 {
                   eyebrow: 'Internal use only · Design System Reference & Live Demo',
-                  heading: h(Fragment, null, 'Our ', h(ShimmerText, { as: 'span' }, 'Internal'), ' design system'),
+                  heading: h(Fragment, null, 'Our ', h(ShimmerText, { as: 'span' }, 'Lynn'), ' design system'),
                   subtitle:
                     "This is an internal design system for our internal sites only. It is not for CXone and it is not a replacement for Lyra. It is NiCE Designer Suite's own visual identity - the dark, gradient-driven, motion-rich language you're looking at right now. It isn't a system the Suite audits or converts other work against; SOL and Lyra still are. It is the tool's own skin, documented here in the same token shape.",
                 },

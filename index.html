@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="nice-effects.css" />
   <link rel="stylesheet" href="embed.css" />
   <script src="embed.js"></script>
-  <script src="nice-effects.js?v=23" defer></script>
+  <script src="nice-effects.js?v=25" defer></script>
 
   <!--
     ===== lynn-ui: the site chrome, as React components =====
@@ -562,13 +562,6 @@
 
     const PAGE = 'index.html';
 
-    /* ---- the real gate, ported from site-gate.js ------------------------ */
-    /* Same session key, same password, same message, same Teams link. Still
-       a soft deterrent, not security - the check is client-side and readable
-       right here, exactly as it was in site-gate.js. */
-    const GATE_KEY = 'nice-site-access';
-    const GATE_PASSWORD = 'niceux';
-    const GATE_ERROR = 'Incorrect code. Contact Erick Mathews on Teams for access.';
     const TEAMS_HREF = 'https://teams.microsoft.com/l/chat/0/0?users=erick.mathews@nice.com';
 
     /* ---- footer --------------------------------------------------------- */
@@ -601,7 +594,9 @@
           { label: 'FAQ', href: './faq.html' },
           { label: 'Tools', href: './tools.html' },
           { label: 'Marketplace', href: './marketplace.html' },
-          { label: 'Internal', href: './lynn.html' },
+          { label: 'Lynn', href: './lynn.html' },
+          { label: 'Agentic', href: './agentic.html' },
+          { label: 'Agentic Workspace', href: './agentic-workspace.html' },
         ],
       },
     ];
@@ -609,7 +604,7 @@
     const downloadPill = (key) =>
       h(
         'a',
-        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V11.9.zip', 'data-latest-link': '', download: '' },
+        { key, className: 'nav-download', href: './downloads/NiCE-Designer-V12.0.zip', 'data-latest-link': '', download: '' },
         'Download'
       );
 
@@ -753,7 +748,7 @@
         icon: IconFileText,
         category: 'Changelog',
         title: 'Release Notes',
-        description: 'What shipped in v11.9, v11.8, v11.7, and earlier - new features, improvements, and fixes.',
+        description: 'What shipped in v12.0, v11.9, v11.8, and earlier - new features, improvements, and fixes.',
         arrow: 'View notes',
       },
       {
@@ -818,14 +813,8 @@
     ];
 
     function App() {
-      const [unlocked, setUnlocked] = useState(() => {
-        try {
-          return sessionStorage.getItem(GATE_KEY) === '1';
-        } catch (e) {
-          return false;
-        }
-      });
-      const [error, setError] = useState(undefined);
+      // The site-wide access gate was removed; the page is always unlocked.
+      const unlocked = true;
 
       useEffect(() => {
         // The chrome is up; let the page paint (see the gate-pending guard
@@ -833,40 +822,10 @@
         document.documentElement.classList.remove('lynn-gate-pending');
       }, []);
 
-      const checkCode = (code) => {
-        if (code === GATE_PASSWORD) {
-          try {
-            sessionStorage.setItem(GATE_KEY, '1');
-          } catch (e) { /* unwritable store just means no persistence */ }
-          setError(undefined);
-          setUnlocked(true);
-        } else {
-          setError(GATE_ERROR);
-        }
-      };
-
       return h(
         Fragment,
         null,
         h(ThemeBridge, { key: 'theme-bridge' }),
-        h(AccessGate, {
-          key: 'gate',
-          title: 'NiCE Designer Site Login',
-          subtitle:
-            'This is the login for the NiCE Designer website as a whole. Enter the site-wide access code to continue.',
-          onSubmit: checkCode,
-          error,
-          unlocked,
-          ctaText: h(
-            Fragment,
-            null,
-            "Don't have the code?",
-            h('br'),
-            h('strong', null, 'Reach out to Erick Mathews on Teams'),
-            ' to request access.'
-          ),
-          ctaHref: TEAMS_HREF,
-        }),
         portal(
           h(Nav, {
             // This is the home page - the wordmark renders as plain text
@@ -894,9 +853,9 @@
                 { className: 'hero-ctas' },
                 h(
                   'a',
-                  { className: 'btn-primary', href: './downloads/NiCE-Designer-V11.9.zip', 'data-latest-link': '', download: '' },
+                  { className: 'btn-primary', href: './downloads/NiCE-Designer-V12.0.zip', 'data-latest-link': '', download: '' },
                   h('span', { className: 'hero-download-icon', 'aria-hidden': 'true' }, IconDownload),
-                  h('span', { 'data-latest-label': '' }, 'Download v11.9')
+                  h('span', { 'data-latest-label': '' }, 'Download v12.0')
                 ),
                 h(CopyUpdateButton)
               ),
@@ -916,7 +875,7 @@
                 href: './release-notes.html#changelog',
                 title: "See what's new in this release",
               },
-              'v11.9 · November 2026'
+              'v12.0 · December 2026'
             )
           ),
           'lynn-hero-root'
