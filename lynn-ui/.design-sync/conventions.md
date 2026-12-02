@@ -40,8 +40,17 @@ Status pills specifically: `Badge` takes either `tone` (any accent, generic) or 
 
 ## Where the truth lives
 
-- `dist/lynn-ui.css` (bound here as `styles.css`'s import closure) — every token and every component's real CSS. Read this before styling anything by hand.
-- Each component's own `<Name>.prompt.md` — real usage/don't-do guidance pulled from its source JSDoc, including the specific composition mistakes this package has already hit once (e.g. `Sparkle` must sit *beside* content, not wrap it; `GlowPulse` wraps a pill-shaped element, not a square-cornered one; `Sheen` clips to `--lynn-radius-lg` so it belongs on a `Card`).
+- `components/bundle.css` (the tokens are also in `tokens.css` and `tokens.json`) — every token and every component's real CSS. Read this before styling anything by hand.
+- Each component's own `components/<Name>/README.md` (and its props in `components/index.d.ts`) — real usage/don't-do guidance pulled from its source JSDoc, including the specific composition mistakes this package has already hit once (e.g. `Sparkle` must sit *beside* content, not wrap it; `GlowPulse` wraps a pill-shaped element, not a square-cornered one; `Sheen` clips to `--lynn-radius-lg` so it belongs on a `Card`).
+
+## Forms, overlays, AI surfaces, the app shell and charts
+
+Lynn covers whole products, not just marketing pages. Reach for the real component, never a native element or a lookalike:
+
+- **Forms.** Inputs (`Checkbox`, `Radio`, `Select`, `Autocomplete`, `Slider`, `NumberField`, `Textarea`, `FileUpload`, the date and time pickers) are controlled: keep the value in state and pass `value` and `onChange`. Wrap a control in `FormField` for its label, help and error. `TextField` is the exception: it carries its own floating `label`, so do not put it inside `FormField`.
+- **Overlays.** `Modal`, `SidePanel`, `Popover` and `Menu` are controlled with `open` and `onClose`; the first three trap focus and return it on close.
+- **AI surfaces.** Build a conversation from `Message`, `ReasoningSection`, `StreamingText`, `SourceChips` and `FeedbackBar`, and a briefing from `AiBriefingCard`. Anything AI-written is labeled (`AiLabel`) and shows its sources. `ApprovalGate`, `ToolCallTrace`, `AgentPlan`, `HandoffBanner`, `AgentStatus`, `ConfidenceMeter`, `UndoBar` and `AgentError` are Lynn-designed and not yet validated against product designs.
+- **App shell and data.** Start a product with `AppShell` (with `TopNav` and `Sidebar`). Charts (`BarChart`, `LineChart`, `AreaChart`, `DonutChart`, `Funnel`, `Heatmap`, `Sparkline`) and `AppShell` size to their parent, so give the parent an explicit width and height.
 
 ## A real, verified build snippet
 

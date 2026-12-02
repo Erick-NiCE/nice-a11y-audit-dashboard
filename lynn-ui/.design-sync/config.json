@@ -7,15 +7,87 @@
   "readmeHeader": ".design-sync/conventions.md",
   "provider": {
     "component": "ThemeProvider",
-    "props": { "defaultTheme": "lynn" }
+    "props": {
+      "defaultTheme": "lynn"
+    }
   },
   "overrides": {
-    "Nav": { "cardMode": "single", "viewport": "900x120" },
-    "DocRail": { "cardMode": "single", "viewport": "320x600" },
-    "AccessGate": { "cardMode": "single", "viewport": "500x600" },
-    "Footer": { "cardMode": "column" },
-    "Hero": { "cardMode": "single" },
-    "CursorGlow": { "cardMode": "single", "primaryStory": "Default" },
-    "ToastViewport": { "cardMode": "single", "primaryStory": "SuccessToast" }
-  }
+    "Nav": {
+      "cardMode": "single",
+      "viewport": "900x120"
+    },
+    "DocRail": {
+      "cardMode": "single",
+      "viewport": "320x600"
+    },
+    "AccessGate": {
+      "cardMode": "single",
+      "viewport": "500x600"
+    },
+    "Modal": {
+      "cardMode": "single",
+      "viewport": "900x640"
+    },
+    "AppShell": {
+      "cardMode": "single",
+      "viewport": "1000x700"
+    },
+    "FilterBar": {
+      "cardMode": "column"
+    },
+    "Footer": {
+      "cardMode": "column"
+    },
+    "Hero": {
+      "cardMode": "single"
+    },
+    "CursorGlow": {
+      "cardMode": "single",
+      "primaryStory": "Default"
+    },
+    "ToastViewport": {
+      "cardMode": "single",
+      "primaryStory": "SuccessToast"
+    },
+    "AreaChart": {
+      "cardMode": "column"
+    },
+    "BarChart": {
+      "cardMode": "column"
+    },
+    "DonutChart": {
+      "cardMode": "column"
+    },
+    "Funnel": {
+      "cardMode": "column"
+    },
+    "Heatmap": {
+      "cardMode": "column"
+    },
+    "KpiTile": {
+      "cardMode": "column"
+    },
+    "LineChart": {
+      "cardMode": "column"
+    },
+    "Textarea": {
+      "cardMode": "column"
+    },
+    "Menu": {
+      "cardMode": "single",
+      "primaryStory": "Actions"
+    },
+    "Popover": {
+      "cardMode": "single",
+      "primaryStory": "Help"
+    },
+    "SidePanel": {
+      "cardMode": "single",
+      "primaryStory": "EditDetails"
+    }
+  },
+  "guidelinesGlob": [
+    "docs/guides/**/*.md",
+    "guides/**/*.md"
+  ]
 }
