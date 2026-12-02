@@ -1,0 +1,17 @@
+/*! FeedbackBar <- Agentic FeedbackBar */
+.lynn-ai-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.lynn-ai-feedback-status {
+  margin-left: 6px;
+  min-width: 0;
+  font-family: var(--lynn-font-family);
+  font-size: 12px;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-emerald);
+}
+.lynn-ai-feedback-status:empty {
+  display: none;
+}

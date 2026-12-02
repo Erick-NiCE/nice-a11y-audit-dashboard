@@ -1,0 +1,30 @@
+/*!
+ * Label - the text above a form control. 13px medium, `text` color; the
+ * required asterisk takes coral (Lynn's error accent), the optional suffix is
+ * muted. No Lyra styling is reused: this is Lynn type and Lynn tokens only.
+ */
+.lynn-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--lynn-space-xs);
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-medium);
+  line-height: 1.4;
+  color: var(--lynn-color-text);
+}
+
+.lynn-label-asterisk {
+  color: var(--lynn-color-coral);
+  font-weight: var(--lynn-font-weight-bold);
+}
+
+.lynn-label-optional {
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-regular);
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-label-disabled {
+  opacity: 0.5;
+}

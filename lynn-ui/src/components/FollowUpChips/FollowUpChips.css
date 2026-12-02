@@ -1,0 +1,6 @@
+/*! FollowUpChips <- Agentic FollowUpChips */
+.lynn-ai-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+}

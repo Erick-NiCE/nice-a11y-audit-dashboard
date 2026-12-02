@@ -1,0 +1,39 @@
+/*! AgentStatus: Lynn-designed, not yet validated against product designs */
+.lynn-ai-agentstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.lynn-ai-agentstatus-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+}
+.lynn-ai-agentstatus-dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--lynn-color-text-muted);
+  border-radius: 50%;
+}
+.lynn-ai-agentstatus-dot-on {
+  border-color: var(--lynn-color-emerald);
+  background: var(--lynn-color-emerald);
+}
+.lynn-ai-agentstatus-text {
+  display: flex;
+  flex-direction: column;
+}
+.lynn-ai-agentstatus-name {
+  font-weight: var(--lynn-font-weight-bold);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-agentstatus-state {
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-agentstatus-task {
+  color: var(--lynn-color-text);
+}

@@ -29,6 +29,12 @@
  *   stacked     put the pickers under the preview instead of beside it
  */
 
+import { GROUPS_INPUTS } from './registry.inputs.js';
+import { GROUPS_DATETIME } from './registry.datetime.js';
+import { GROUPS_OVERLAYS } from './registry.overlays.js';
+import { GROUPS_AI } from './registry.ai.js';
+import { GROUPS_SHELL } from './registry.shell.js';
+
 import {
   createContext,
   createElement as h,
@@ -754,7 +760,7 @@ export const TOKEN_ITEMS = [
   { id: 'tokens-motion', label: 'Motion' },
 ];
 
-export const GROUPS = [
+const CORE_GROUPS = [
   /* ---------------------------------------------------------- Actions */
   {
     label: 'Actions',
@@ -2052,6 +2058,16 @@ export const GROUPS = [
       },
     ],
   },
+];
+
+/** Core groups plus the unification groups (Lyra and Agentic coverage). */
+export const GROUPS = [
+  ...CORE_GROUPS,
+  ...GROUPS_INPUTS,
+  ...GROUPS_DATETIME,
+  ...GROUPS_OVERLAYS,
+  ...GROUPS_AI,
+  ...GROUPS_SHELL,
 ];
 
 /** Flat list, for lookups. */

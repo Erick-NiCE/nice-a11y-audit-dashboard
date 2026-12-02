@@ -1,0 +1,38 @@
+/*! SuggestionChip <- Agentic SuggestionChip, drawn in Lynn tokens */
+.lynn-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 14px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-medium);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.4s var(--lynn-ease), background 0.4s var(--lynn-ease),
+    transform 0.15s var(--lynn-ease);
+}
+.lynn-ai-chip:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--lynn-color-lynn) 55%, transparent);
+  background: var(--lynn-ai-surface);
+}
+.lynn-ai-chip:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.lynn-ai-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lynn-ai-chip-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lynn-ai-gradient);
+}

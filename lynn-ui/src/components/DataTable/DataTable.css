@@ -18,7 +18,10 @@
  */
 
 .lynn-data-table {
-  overflow-x: auto;
+  --lynn-data-table-pad-y: 9px;
+  --lynn-data-table-pad-x: 12px;
+  position: relative;
+  overflow: hidden;
   background: var(--lynn-color-card);
   border: 1px solid var(--lynn-color-border);
   border-radius: var(--lynn-radius-md);
@@ -32,9 +35,10 @@
 }
 
 .lynn-data-table-table th {
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  background: color-mix(in srgb, var(--lynn-color-text) 3%, transparent);
+  padding: calc(var(--lynn-data-table-pad-y) + 1px) var(--lynn-data-table-pad-x);
+  /* Opaque so a sticky header hides the rows scrolling under it. */
+  background: var(--lynn-color-card);
+  background: color-mix(in srgb, var(--lynn-color-text) 3%, var(--lynn-color-card));
   border-bottom: 1px solid var(--lynn-color-border);
   color: var(--lynn-color-text-muted);
   font-size: 10px;
@@ -89,7 +93,7 @@
 
 /* ---------- body ---------- */
 .lynn-data-table-table td {
-  padding: 9px 12px;
+  padding: var(--lynn-data-table-pad-y) var(--lynn-data-table-pad-x);
   border-bottom: 1px solid var(--lynn-color-border-subtle);
   color: var(--lynn-color-text-secondary);
   vertical-align: middle;
@@ -137,4 +141,214 @@
   .lynn-data-table-table th {
     transition: none;
   }
+}
+
+/* ================================================================
+ * Upgrade (Lynn-designed, not yet validated against product designs)
+ * ================================================================ */
+.lynn-data-table-density-compact {
+  --lynn-data-table-pad-y: 4px;
+  --lynn-data-table-pad-x: 10px;
+}
+.lynn-data-table-density-spacious {
+  --lynn-data-table-pad-y: 15px;
+  --lynn-data-table-pad-x: 16px;
+}
+
+.lynn-data-table-scroll {
+  overflow: auto;
+}
+.lynn-data-table-scroll:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: -2px;
+}
+.lynn-data-table-sticky .lynn-data-table-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 1px 0 var(--lynn-color-border);
+}
+
+.lynn-data-table-th {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lynn-space-xs);
+}
+.lynn-data-table-right .lynn-data-table-th {
+  flex-direction: row-reverse;
+}
+
+/* ---------- toolbar ---------- */
+.lynn-data-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--lynn-color-border);
+}
+.lynn-data-table-title {
+  font-size: 14px;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-data-table-selection,
+.lynn-data-table-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+  flex-wrap: wrap;
+}
+.lynn-data-table-selcount {
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-data-table-tool,
+.lynn-data-table-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease);
+}
+.lynn-data-table-link {
+  border-color: transparent;
+  text-decoration: underline;
+}
+.lynn-data-table-tool:hover,
+.lynn-data-table-link:hover {
+  color: var(--lynn-color-text);
+  border-color: var(--lynn-color-text-secondary);
+}
+.lynn-data-table-tool:focus-visible,
+.lynn-data-table-link:focus-visible,
+.lynn-data-table-colmenu:focus-visible,
+.lynn-data-table-menu-item:focus-visible,
+.lynn-data-table-checkbox:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- selection ---------- */
+.lynn-data-table-check {
+  width: 1%;
+  padding-right: 0 !important;
+}
+.lynn-data-table-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--lynn-color-blue);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.lynn-data-table-table tbody tr.lynn-data-table-selected td {
+  background: color-mix(in srgb, var(--lynn-color-blue) 12%, var(--lynn-color-card));
+  color: var(--lynn-color-text);
+}
+.lynn-data-table-table tbody tr.lynn-data-table-selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--lynn-color-blue);
+}
+
+/* ---------- column menu ---------- */
+.lynn-data-table-colmenu {
+  display: inline-flex;
+  padding: 2px;
+  background: none;
+  border: none;
+  border-radius: var(--lynn-radius-xs);
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.lynn-data-table-colmenu:hover,
+.lynn-data-table-colmenu[aria-expanded='true'] {
+  opacity: 1;
+}
+.lynn-data-table-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-sm);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  font-family: var(--lynn-font-family);
+}
+.lynn-data-table-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.lynn-data-table-menu-item:hover:not(:disabled),
+.lynn-data-table-menu-item:focus-visible {
+  background: color-mix(in srgb, var(--lynn-color-text) 8%, transparent);
+  color: var(--lynn-color-text);
+}
+.lynn-data-table-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.lynn-data-table-menu-mark {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- loading ---------- */
+.lynn-data-table-skeleton {
+  display: block;
+  height: 10px;
+  border-radius: var(--lynn-radius-xs);
+  background: linear-gradient(
+    100deg,
+    var(--lynn-color-border-subtle) 30%,
+    var(--lynn-color-border-hover) 50%,
+    var(--lynn-color-border-subtle) 70%
+  );
+  background-size: 200% 100%;
+  animation: lynn-data-table-shimmer 1.6s linear infinite;
+}
+@keyframes lynn-data-table-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.lynn-data-table-table tbody tr.lynn-data-table-skeleton-row:hover td {
+  background: none;
+}
+
+.lynn-data-table-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-data-table-skeleton { animation: none; }
+  .lynn-data-table-tool, .lynn-data-table-link { transition: none; }
 }

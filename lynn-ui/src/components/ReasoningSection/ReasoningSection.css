@@ -1,0 +1,34 @@
+/*! ReasoningSection <- Agentic ReasoningSection */
+.lynn-ai-reason {
+  font-family: var(--lynn-font-family);
+}
+.lynn-ai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: 0;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: var(--lynn-color-text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-semibold);
+  cursor: pointer;
+  transition: color 0.4s var(--lynn-ease), background 0.4s var(--lynn-ease);
+}
+.lynn-ai-toggle:hover {
+  color: var(--lynn-color-text);
+  background: color-mix(in srgb, var(--lynn-color-text) 6%, transparent);
+}
+.lynn-ai-reason-body {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--lynn-color-border);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-reason-body[hidden] {
+  display: none;
+}

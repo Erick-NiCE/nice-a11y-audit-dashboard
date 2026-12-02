@@ -2,17 +2,13 @@ import { jsx as _jsx } from "react/jsx-runtime";
 /**
  * `lynn/motion/gradient-shift`
  *
- * The brand gradient, ported byte-for-byte from nice-effects.css. All three
+ * The brand gradient. All three
  * variants share the same multi-stop palette; only the animation differs.
- *
- * The keyframes are intentionally `ease`, not `--lynn-ease` - they are a
- * continuous ambient loop, which the design system exempts from the
- * interaction-easing rule.
  *
  * Usage: two shapes. With `children` it is the positioned wrapper and they
  * layer above the gradient; with none it is a backdrop, and you give it
  * `position: absolute; inset: 0` inside a positioned parent - or explicit
- * width/height, as the playground does. `animated="fast"` is the 8s
+ * width/height. `animated="fast"` is the 8s
  * multi-axis drift, `false` holds the same palette still.
  *
  * Don't: don't render an empty one and expect to see anything - the element is

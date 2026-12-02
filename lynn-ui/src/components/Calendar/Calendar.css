@@ -1,0 +1,246 @@
+/*!
+ * Calendar
+ * -------------------------------------------------------------
+ * Lynn-styled month grid. Behavior (single and range selection, two-month
+ * view, disabled days) follows Lyra's Calendar; the look is Lynn's: surface
+ * card, 8px day cells, `--lynn-ease` motion, blue as the only selection color.
+ * Selected days use `--lynn-color-bg` as the text color: it is dark on the
+ * dark themes' bright blue and light on the light theme's deep blue, so the
+ * contrast holds in all three themes without a per-theme rule.
+ *
+ * Component-scoped properties (not in tokens.css):
+ *   --lynn-calendar-cell   day cell size, default 36px
+ *   --lynn-calendar-band   tint behind a selected range
+ */
+
+.lynn-calendar {
+  --lynn-calendar-cell: 36px;
+  --lynn-calendar-band: color-mix(in srgb, var(--lynn-color-blue) 20%, transparent);
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+  padding: var(--lynn-space-md);
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  position: relative;
+}
+
+.lynn-calendar-nav {
+  position: absolute;
+  top: var(--lynn-space-md);
+  left: var(--lynn-space-md);
+  right: var(--lynn-space-md);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lynn-calendar-nav-group {
+  display: flex;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.lynn-calendar-navbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease),
+    border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-calendar-navbtn:hover:not(:disabled) {
+  background: var(--lynn-color-card);
+  border-color: var(--lynn-color-border-hover);
+  color: var(--lynn-color-text);
+}
+
+.lynn-calendar-navbtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lynn-calendar-months {
+  display: flex;
+  gap: var(--lynn-space-xl);
+}
+
+.lynn-calendar-month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-calendar-title {
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  font-weight: var(--lynn-font-weight-semibold);
+  letter-spacing: var(--lynn-letter-spacing-card-title);
+}
+
+.lynn-calendar-grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.lynn-calendar-weekday {
+  width: var(--lynn-calendar-cell);
+  height: 28px;
+  padding: 0;
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-medium);
+  color: var(--lynn-color-text-secondary);
+  text-align: center;
+}
+
+.lynn-calendar-cell {
+  width: var(--lynn-calendar-cell);
+  height: var(--lynn-calendar-cell);
+  padding: 0;
+  text-align: center;
+}
+
+.lynn-calendar-cell-band {
+  background: var(--lynn-calendar-band);
+}
+
+.lynn-calendar-cell-band-start {
+  background: linear-gradient(to right, transparent 50%, var(--lynn-calendar-band) 50%);
+}
+
+.lynn-calendar-cell-band-end {
+  background: linear-gradient(to left, transparent 50%, var(--lynn-calendar-band) 50%);
+}
+
+.lynn-calendar-day {
+  position: relative;
+  width: calc(var(--lynn-calendar-cell) - 2px);
+  height: calc(var(--lynn-calendar-cell) - 2px);
+  margin: 1px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-calendar-day:hover:not(.lynn-calendar-day-disabled) {
+  background: var(--lynn-color-card);
+  border-color: var(--lynn-color-border-hover);
+}
+
+.lynn-calendar-day:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+/* Today: a dot under the number, so it reads without color. */
+.lynn-calendar-day-today::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lynn-calendar-day-inrange {
+  background: transparent;
+}
+
+.lynn-calendar-day-selected,
+.lynn-calendar-day-selected:hover:not(.lynn-calendar-day-disabled) {
+  background: var(--lynn-color-blue);
+  border-color: var(--lynn-color-blue);
+  color: var(--lynn-color-bg);
+  font-weight: var(--lynn-font-weight-bold);
+}
+
+/* A previewed (hover) end is outlined, not filled, so it never reads as chosen. */
+.lynn-calendar-day-preview-end {
+  border: 1px dashed var(--lynn-color-blue);
+}
+
+.lynn-calendar-day-disabled {
+  color: var(--lynn-color-text-muted);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.lynn-calendar-foot {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--lynn-space-xs);
+  border-top: 1px solid var(--lynn-color-border-subtle);
+}
+
+.lynn-calendar-today {
+  padding: 4px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-blue);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-semibold);
+  cursor: pointer;
+}
+
+.lynn-calendar-today:hover:not(:disabled) {
+  background: var(--lynn-color-card);
+}
+
+.lynn-calendar-today:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lynn-calendar-today:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-calendar-day,
+  .lynn-calendar-navbtn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lynn-calendar-day-selected {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Two months do not fit a phone: stack them. */
+@media (max-width: 640px) {
+  .lynn-calendar-months {
+    flex-direction: column;
+  }
+}

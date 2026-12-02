@@ -1,19 +1,16 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Button } from '../Button/Button.js';
 /**
- * The site's repeated promo panel: a sentence on the left, one pill CTA on
+ * A promo panel: a sentence on the left, one pill CTA on
  * the right, stacking under 720px.
  *
- * Ported from the two real copies of this shape - marketplace.html's
- * `.mk-cta` and the-suite/index's `.sp-marketplace-cta` - which differ only
- * in fill, scale and CTA weight, so they are one component with two
- * variants rather than two components.
+ * The two variants differ only in fill, scale and CTA weight.
  *
  * Usage: one per section, at the end of it - `gradient` for the loud
- * marketplace strip and `tinted` for the quieter in-page one. `variant` also
+ * strip and `tinted` for the quieter in-page one. `variant` also
  * picks the CTA's default weight (`primary` for gradient, `secondary` for
  * tinted), so only reach for `ctaVariant` when you want to break that
- * pairing. `text` takes markup, which is how the source keeps its bold
+ * pairing. `text` takes markup, so it can carry a bold
  * leading clause.
  *
  * Don't: don't set `ctaTarget="_blank"` and also pass a `ctaRel` that omits

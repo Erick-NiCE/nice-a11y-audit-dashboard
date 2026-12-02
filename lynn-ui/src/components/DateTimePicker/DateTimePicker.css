@@ -1,0 +1,34 @@
+/*! DateTimePicker: lays DatePicker and TimePicker side by side; all field chrome is `.lynn-dtfield*`. */
+
+.lynn-datetimepicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-xs);
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-datetimepicker-row {
+  display: flex;
+  gap: var(--lynn-space-md);
+  align-items: flex-start;
+}
+
+.lynn-datetimepicker-date {
+  flex: 1 1 60%;
+}
+
+.lynn-datetimepicker-time {
+  flex: 1 1 40%;
+}
+
+/* The sub-labels are visually quiet: the group label carries the meaning. */
+.lynn-datetimepicker .lynn-dtfield-label {
+  font-size: var(--lynn-font-size-metadata);
+}
+
+@media (max-width: 480px) {
+  .lynn-datetimepicker-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

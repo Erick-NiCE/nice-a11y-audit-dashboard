@@ -1,10 +1,10 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef } from 'react';
-/** Number of filaments radiating from the electrode. Source value: 7. */
+/** Number of filaments radiating from the electrode. */
 const TENDRIL_COUNT = 7;
-/** Midpoint-displacement subdivision passes per bolt. Source value: 5. */
+/** Midpoint-displacement subdivision passes per bolt. */
 const BOLT_ITERATIONS = 5;
-/** Radius of the central electrode glow, in px. Source value: 55. */
+/** Radius of the central electrode glow, in px. */
 const CORE_RADIUS = 55;
 function hexToRgb(hex) {
     let value = (hex || '').trim().replace('#', '');
@@ -32,16 +32,10 @@ function rgba(c, alpha) {
  * flicker via midpoint displacement, and bend toward the cursor, with
  * drifting light motes tracing the container's edge.
  *
- * The algorithm, constants and draw order are reimplemented directly from
- * `nice-effects.js`'s `lightning()` - this component has no runtime
- * dependency on the site's script or on a global `window.NiceEffects`.
- *
- * Like the original it pauses whenever it scrolls off screen, and it renders
- * a single static frame under `prefers-reduced-motion: reduce`.
- *
- * The container is framed by a rotating conic-gradient ring tinted with the
- * same `glow`/`color` pair the filaments are drawn in, so the border reads as
- * the same electricity rather than as an unrelated line.
+ * Pauses whenever it scrolls off screen, and renders a single static frame
+ * under `prefers-reduced-motion: reduce`. The container is framed by a rotating
+ * conic-gradient ring tinted with the same `glow`/`color` pair as the
+ * filaments.
  *
  * Usage: one instance per page, as a feature stage - the CSS floors it at
  * 240px tall and paints its own deep `#1b1b24` ground, so give it real width
@@ -49,15 +43,11 @@ function rgba(c, alpha) {
  * above both canvases. `motes={0}` skips the second canvas entirely, which is
  * the cheap way to keep the plasma without the edge sparkle.
  *
- * Don't: don't run several at once - each instance owns a
- * `requestAnimationFrame` loop that redraws seven midpoint-displaced bolts
- * (five subdivision passes, two strokes each) plus up to 54 shadowed motes
- * across two canvases every frame, so a grid of them is the most expensive
- * thing in this package. It does pause itself off-screen and falls back to one
- * static frame under `prefers-reduced-motion`. And don't pass anything but a
- * hex to `color` / `glow`: `hexToRgb` strips a `#` and `parseInt`s the rest,
- * so an `rgb()` string or a `var(--lynn-color-blue)` yields NaN channels and
- * the filaments disappear - pass `designTokens.color.accent.blue` instead.
+ * Don't: don't run several at once - each instance animates two canvases
+ * every frame, so a grid of them is the most expensive thing in this package.
+ * And don't pass anything but a hex to `color` / `glow`: an `rgb()` string or
+ * a `var(--lynn-color-blue)` is not parsed and the filaments disappear - pass
+ * `designTokens.color.accent.blue` instead.
  */
 export function Lightning(props) {
     const { color = '#B98FFF', glow = '#6100FF', opacity = 0.5, motes: moteCount = 54, followPointer = true, children, className, style, } = props;

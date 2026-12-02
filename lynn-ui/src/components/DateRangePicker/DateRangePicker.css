@@ -1,0 +1,67 @@
+/*!
+ * DateRangePicker: reuses the `.lynn-dtfield*` chrome from DatePicker.css and
+ * adds the two-input box, the "to" separator and the preset row.
+ */
+
+.lynn-daterange .lynn-dtfield-box {
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-daterange .lynn-dtfield-input {
+  width: 0; /* let flex split the two inputs evenly */
+  text-align: left;
+}
+
+.lynn-daterange-sep {
+  flex-shrink: 0;
+  font-size: var(--lynn-font-size-metadata);
+  color: var(--lynn-color-text-muted);
+}
+
+.lynn-daterange-pop {
+  display: flex;
+  flex-direction: column;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+}
+
+/* The calendar already has a border; inside the popover it sits flush. */
+.lynn-daterange-pop .lynn-calendar {
+  border: 0;
+  border-radius: var(--lynn-radius-md);
+  background: transparent;
+}
+
+.lynn-daterange-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-xs);
+  padding: var(--lynn-space-md) var(--lynn-space-md) 0;
+}
+
+.lynn-daterange-preset {
+  padding: 4px 10px;
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+  cursor: pointer;
+  transition: border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-daterange-preset:hover {
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-daterange-preset:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-daterange-preset {
+    transition: none;
+  }
+}

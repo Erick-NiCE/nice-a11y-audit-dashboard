@@ -10,7 +10,7 @@ import { useTiltSpotlight } from '../../hooks/useTiltSpotlight.js';
  * 7-degree tilt and the 220px spotlight need travel to read as depth, and look
  * wrong on cards packed edge-to-edge in a dense grid or nested inside another
  * interactive surface. Turn it off (`interactive={false}`) for a static
- * container, which is what every card on the playground page does. `accent`
+ * container. `accent`
  * draws the 2px top strip; `blue`, `indigo` and `teal` render two-stop
  * gradients and the other four render solid.
  *

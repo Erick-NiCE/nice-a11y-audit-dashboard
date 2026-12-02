@@ -1,0 +1,59 @@
+/* PersonaTabs. Lynn-designed from the Agentic PersonaTabs, not yet validated against product designs. */
+.lynn-persona-tabs {
+  display: flex;
+  gap: var(--lynn-space-xs);
+  padding: 0 var(--lynn-space-lg);
+  font-family: var(--lynn-font-family);
+}
+.lynn-persona-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: none;
+  border: none;
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s var(--lynn-ease);
+}
+.lynn-persona-tab:hover:not(:disabled) {
+  color: var(--lynn-color-text);
+}
+.lynn-persona-tab::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--lynn-color-blue);
+  transform: scaleX(0);
+  transition: transform 0.25s var(--lynn-ease);
+}
+.lynn-persona-tab[aria-selected='true'] {
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-persona-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+.lynn-persona-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.lynn-persona-tab:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: -2px;
+  border-radius: var(--lynn-radius-sm);
+}
+.lynn-persona-icon {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lynn-persona-tab, .lynn-persona-tab::after { transition: none; }
+}

@@ -5,9 +5,9 @@ import type { BadgeStatus } from '../Badge/Badge.js';
 import { PulseDot } from '../PulseDot/PulseDot.js';
 
 /**
- * The four real phase states on roadmap.html, in the order the roadmap reads
- * top-down: shipped work, the phase in flight, the one queued behind it, and
- * everything still unscheduled.
+ * The four phase states, in the order a roadmap reads top-down: shipped work,
+ * the phase in flight, the one queued behind it, and everything still
+ * unscheduled.
  */
 export type PhaseStatus = 'shipped' | 'active' | 'next' | 'future';
 
@@ -19,12 +19,10 @@ export interface TimelineProps {
 }
 
 /**
- * The roadmap's vertical phase timeline.
- *
- * Ported from roadmap.html's `.timeline` / `.phase` / `.card` family - the
- * site's single richest pattern. The connecting rule is the container's own
- * gradient pseudo-element, so phases can be added and removed without any
- * per-phase line bookkeeping.
+ * A vertical phase timeline for roadmaps: a dot gutter on the left, each
+ * phase with a header, description and a grid of item cards. The connecting
+ * rule is a gradient line drawn by the container itself, so phases can be
+ * added and removed without any per-phase line bookkeeping.
  *
  * Usage: a container only - put `Phase` children in it, in reading order, and
  * the vertical rule draws itself down the dot gutter however many there are.
@@ -60,8 +58,8 @@ export interface PhaseProps {
   period?: ReactNode;
   description?: ReactNode;
   /**
-   * What has to land first. Renders as the source's `Requires:`-prefixed
-   * chip, so callers pass only the dependency itself.
+   * What has to land first. Renders as a `Requires:`-prefixed chip, so
+   * callers pass only the dependency itself.
    */
   dependency?: ReactNode;
   /** The phase's `RoadmapItemCard`s, laid out in a responsive grid. */
@@ -72,7 +70,7 @@ export interface PhaseProps {
   style?: CSSProperties;
 }
 
-/** How long each pulsing state's loop runs, in seconds. Source values. */
+/** How long each pulsing state's loop runs, in seconds. */
 const PULSE_DURATION: Record<'active' | 'next', number> = {
   active: 2,
   next: 2.5,
@@ -178,15 +176,15 @@ export interface RoadmapItemCardProps {
   people?: string[];
   /** Named approvals the item still has to clear. */
   gates?: RoadmapGate[];
-  /** Heading above the gate chips. The source's copy is the default. */
+  /** Heading above the gate chips. Defaults to "Required before ship". */
   gatesLabel?: ReactNode;
   /**
-   * Any CSS color for the 3px left stripe - the real `--card-color` the
-   * roadmap sets per tool (`#3694FC` audit, `#00E2A0` convert, `#B98FFF`
-   * handoff, `#36EAD0` parity).
+   * Any CSS color for the 3px left stripe, used to code items by category
+   * (for example `#3694FC` blue, `#00E2A0` emerald, `#B98FFF` lynn,
+   * `#36EAD0` teal).
    */
   accentColor?: string;
-  /** The source's `.card.highlight`: a blue-tinted fill and ring. */
+  /** A blue-tinted fill and ring marking the standout item. */
   highlight?: boolean;
   /** Extra body content - a callout, a nested list - after the description. */
   children?: ReactNode;
@@ -205,9 +203,8 @@ interface RoadmapItemCardCSSProperties extends CSSProperties {
  * a description, and any of a status badge, tag chips, an assignee stack and
  * a footer of named approval gates.
  *
- * Usage: `accentColor` is any CSS color for the 3px left stripe and is how the
- * roadmap codes items by tool (blue audit, emerald convert, lynn handoff, teal
- * parity) - feed it `designTokens.color.accent[...]`. `people` and each
+ * Usage: `accentColor` is any CSS color for the 3px left stripe and is how a
+ * roadmap codes items by category (for example blue, emerald, lynn, teal) - feed it `designTokens.color.accent[...]`. `people` and each
  * `gates[].people` take initials and render as `sm` / `xs` `Avatar` stacks.
  * `highlight` is the blue-tinted "this one" treatment; use it on at most one
  * card per phase.

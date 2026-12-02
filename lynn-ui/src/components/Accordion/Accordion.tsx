@@ -12,10 +12,9 @@ export interface AccordionProps {
 /**
  * A stack of independently collapsible sections.
  *
- * Deliberately not an "only one open at a time" accordion: neither source
- * behaves that way, and both reasons they don't are good ones - a reference
- * panel is compared across sections, and an FAQ reader opens two questions at
- * once.
+ * Deliberately NOT exclusive: opening one item does not close the others.
+ * A reference panel is compared across sections, and an FAQ reader opens two
+ * questions at once.
  *
  * Usage: a layout wrapper and nothing more - it holds no state and passes no
  * context, so each `AccordionItem` owns its own open flag. Use it to get the
@@ -67,8 +66,7 @@ function writeStored(key: string, open: boolean) {
 export interface AccordionItemProps {
   /**
    * Stable id. Also the `localStorage` suffix when `persist` is on, so
-   * renaming one resets its collapsed state for existing users - exactly the
-   * tradeoff the plugin's `DevSection` documents.
+   * renaming one resets its collapsed state for existing users.
    */
   id: string;
   title: ReactNode;
@@ -85,14 +83,13 @@ export interface AccordionItemProps {
    */
   actions?: ReactNode;
   /**
-   * Open state on first render, before any stored value. Defaults to `true`,
-   * matching the plugin: a first-time reader should see what is in here, not
-   * a stack of closed headers.
+   * Open state on first render, before any stored value. Defaults to `true`:
+   * a first-time reader should see what is in here, not a stack of closed
+   * headers.
    */
   defaultOpen?: boolean;
   /**
-   * Remember the open state across reloads. Defaults on - the behavior worth
-   * porting from `DevSection`. Turn it off for a list of independent,
+   * Remember the open state across reloads. Defaults on. Turn it off for a list of independent,
    * equal-weight items (a plain FAQ), where a remembered open question is
    * noise rather than a preference.
    */
@@ -106,15 +103,10 @@ export interface AccordionItemProps {
 /**
  * One collapsible section.
  *
- * The behavior is a port of the plugin's `DevSection`
- * (`src/ui/dev-section.tsx`): a chevron that rotates 90 degrees when open, a
- * `hint` tooltip on the header, an `actions` slot outside the toggle, and a
- * `localStorage`-remembered open state - with the storage key derived from
- * `id` instead of being fixed to one product's namespace.
- *
- * The card chrome around it is faq.html's `.faq-item`, since that is the real
- * Lynn-side surface for this shape; the plugin's own section is unstyled
- * because it lives inside an already-framed panel.
+ * A card with a chevron that rotates 90 degrees when open, a `hint` tooltip
+ * on the header, an `actions` slot outside the toggle, and a
+ * `localStorage`-remembered open state whose storage key is derived from
+ * `id`.
  *
  * Usage: `id` is both the `aria-controls` target and the `localStorage` suffix,
  * so pick something stable and meaningful. Explain a section through `hint`

@@ -1,0 +1,22 @@
+/* BreadcrumbBar. Lynn-designed from the Agentic BreadcrumbBar, not yet validated against product designs. */
+.lynn-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+  flex-wrap: wrap;
+  min-height: 48px;
+  padding: 8px var(--lynn-space-xl);
+  background: var(--lynn-color-bg);
+  border-bottom: 1px solid var(--lynn-color-border-subtle);
+}
+.lynn-breadcrumb-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+@media (max-width: 820px) {
+  .lynn-breadcrumb-bar {
+    padding: 8px var(--lynn-space-lg);
+  }
+}

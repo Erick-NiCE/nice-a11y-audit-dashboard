@@ -312,3 +312,10 @@ export type {
 
 export { Tooltip } from './components/Tooltip/Tooltip.js';
 export type { TooltipProps, TooltipSide } from './components/Tooltip/Tooltip.js';
+
+/* ---------- unification groups (Lyra and Agentic coverage) ---------- */
+export * from './groups/inputs.js';
+export * from './groups/datetime.js';
+export * from './groups/overlays.js';
+export * from './groups/ai.js';
+export * from './groups/shell.js';

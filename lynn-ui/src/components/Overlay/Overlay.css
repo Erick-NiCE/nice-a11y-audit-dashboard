@@ -1,0 +1,99 @@
+/*!
+ * Overlay kit (internal) - the portal host and shared tokens for Modal,
+ * SidePanel, Popover and Menu.
+ *
+ * Component-scoped custom properties (no Lynn token exists for these):
+ *   --lynn-overlay-z-modal    1000   modal and drawer layers (above Nav 100
+ *                                    and DocRail 90, below Toast 10000)
+ *   --lynn-overlay-z-anchored 1100   popovers and menus; above modals so a
+ *                                    menu opened inside a dialog is visible
+ *   --lynn-overlay-scrim      page scrim, per theme
+ *   --lynn-overlay-shadow     dialog elevation
+ *   --lynn-overlay-focus      focus ring colour
+ *   --lynn-overlay-dur        enter/exit duration
+ */
+
+.lynn-overlay-root {
+  --lynn-overlay-z-modal: 1000;
+  --lynn-overlay-z-anchored: 1100;
+  --lynn-overlay-scrim: rgba(10, 10, 16, 0.62);
+  --lynn-overlay-shadow: 0 24px 64px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+  --lynn-overlay-focus: var(--lynn-color-blue);
+  --lynn-overlay-dur: 180ms;
+
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text);
+}
+
+.lynn-overlay-root[data-kind='modal'] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lynn-overlay-z-modal);
+}
+
+.lynn-overlay-root[data-kind='anchored'] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: var(--lynn-overlay-z-anchored);
+}
+
+[data-lynn-theme='light'].lynn-overlay-root,
+[data-lynn-theme='light'] .lynn-overlay-root {
+  --lynn-overlay-scrim: rgba(26, 29, 33, 0.42);
+  --lynn-overlay-shadow: 0 24px 64px rgba(26, 29, 33, 0.22),
+    0 4px 16px rgba(26, 29, 33, 0.12);
+}
+
+.lynn-overlay-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--lynn-overlay-scrim);
+  opacity: 0;
+  transition: opacity var(--lynn-overlay-dur) var(--lynn-ease);
+}
+
+.lynn-overlay-scrim[data-state='open'] {
+  opacity: 1;
+}
+
+/* Shared close button (Modal, SidePanel, Popover with a title). */
+.lynn-overlay-close {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+  transition:
+    background 0.15s var(--lynn-ease),
+    color 0.15s var(--lynn-ease),
+    border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-overlay-close:hover {
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-text);
+}
+
+.lynn-overlay-close:focus-visible {
+  outline: 2px solid var(--lynn-overlay-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-overlay-scrim,
+  .lynn-overlay-close {
+    transition: none;
+  }
+}

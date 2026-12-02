@@ -1,0 +1,41 @@
+/*! ChipGroup - wrapping flex row; the text buttons use Lynn's link-like secondary style. */
+.lynn-chipgroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-chipgroup:focus {
+  outline: none;
+}
+
+.lynn-chipgroup-more {
+  padding: 4px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.lynn-chipgroup-more:hover:not(:disabled) {
+  color: var(--lynn-color-text);
+}
+
+.lynn-chipgroup-more:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-chipgroup-more:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

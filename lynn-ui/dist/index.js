@@ -71,3 +71,9 @@ export { TextField } from './components/TextField/TextField.js';
 export { Phase, RoadmapItemCard, Timeline } from './components/Timeline/Timeline.js';
 export { ToastViewport, useToast } from './components/Toast/Toast.js';
 export { Tooltip } from './components/Tooltip/Tooltip.js';
+/* ---------- unification groups (Lyra and Agentic coverage) ---------- */
+export * from './groups/inputs.js';
+export * from './groups/datetime.js';
+export * from './groups/overlays.js';
+export * from './groups/ai.js';
+export * from './groups/shell.js';

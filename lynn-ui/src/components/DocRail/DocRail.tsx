@@ -7,7 +7,7 @@ import { ScrollArea } from '../ScrollArea/ScrollArea.js';
 export type DocRailMode = 'pages' | 'sections';
 
 export interface DocRailPage {
-  /** Link target, e.g. `./install-guide.html` or `#/components/button`. */
+  /** Link target, e.g. `./guide.html` or `#/components/button`. */
   href: string;
   label: string;
 }
@@ -28,8 +28,8 @@ export interface DocRailProps {
   /**
    * `pages` - the cross-document switcher, one link per sibling page, with
    * `groups` (if any) nested under the active one.
-   * `sections` - only the indented in-page section list. This is what
-   * nice-effects.js calls a `standalone` rail.
+   * `sections` - only the indented in-page section list, for a single page's
+   * own anchors.
    */
   mode?: DocRailMode;
   /** In-page section groups. In `pages` mode they belong to `activeHref`. */
@@ -47,7 +47,7 @@ export interface DocRailProps {
   onToggle?: (collapsed: boolean) => void;
   /** Adds the filter box above the list. */
   searchable?: boolean;
-  /** Header text. Defaults per mode, matching the two real rails. */
+  /** Header text. Defaults per mode. */
   label?: string;
   searchPlaceholder?: string;
   /** Shown when the filter matches nothing. */
@@ -67,22 +67,9 @@ function matches(label: string, needle: string) {
 }
 
 /**
- * The rail's own toggle glyph: three bars that cross into an X.
- *
- * `open` describes what the button DOES, not the rail's current state: the
- * collapse button (visible while the rail is open) passes `open={isCollapsed}`
- * so it reads as an X - "click to close" - and the expand tab (visible while
- * collapsed) passes the same `open={isCollapsed}` so it reads as three bars -
- * "click to open." Both controls key off the same boolean on purpose, so the
- * glyph always matches the action the visible button performs.
- * The whole animation is two CSS transforms and one opacity in DocRail.css;
- * the bars are `<rect>`s rather than `<line>`s because a zero-height line
- * has no fill box for `transform-origin: center` to resolve against. The
- * 5-unit gap between the three bars is load-bearing: it is the exact travel
- * that puts both crossed arms' centers on the viewBox's own center, so the
- * X is symmetric without any nudge. The arms are also scaled up in the
- * crossed state - see the comment on `.lynn-doc-rail-icon-crossed` for why a
- * 45-degree bar has to be longer to read the same size.
+ * The rail's own toggle glyph: three bars that cross into an X. The glyph
+ * shows the action the visible button performs (an X on the collapse button,
+ * three bars on the expand tab), not the rail's current state.
  */
 function DocRailToggleIcon({ open }: { open: boolean }) {
   return (
@@ -131,17 +118,13 @@ function DocRailToggleIcon({ open }: { open: boolean }) {
  * The documentation sidebar: a fixed 220px glass panel that collapses to a
  * slim edge tab.
  *
- * Ported from theme.css's `.doc-rail*` block and nice-effects.js's
- * `buildDocRail()`. The original decided between its two shapes from the
- * current pathname and a `standalone` flag in its own page table; here that
- * is the `mode` prop, so the same rail also works for a hash-routed docs app
- * that has no page table at all.
+ * `mode` picks between its two shapes, so the same rail works for a
+ * multi-page site and for a hash-routed docs app.
  *
  * Usage: `mode="sections"` for one page's own anchors, `mode="pages"` for the
  * cross-document switcher - in which case set `activeHref`, because sub-items
  * only render nested under the page you are on. Either pass `collapsed` plus
- * `onToggle` to control it from outside (which is how the playground lets a
- * card drive the page's real rail) or pass neither and let it track its own.
+ * `onToggle` to control it from outside or pass neither and let it track its own.
  * `searchable` filters whichever list is showing, so it is never inert.
  *
  * Don't: don't mount two on one page - the rail is `position: fixed` at 220px
@@ -186,8 +169,7 @@ export function DocRail(props: DocRailProps) {
   const headerLabel =
     label ?? (mode === 'sections' ? 'On This Page' : 'Documentation');
 
-  // The original only ever filtered the flat page links. Filtering whichever
-  // list the rail is actually showing means the search box is never inert.
+  // Filter whichever list the rail is showing, so the search box is never inert.
   const visiblePages = pages.filter((page) => matches(page.label, needle));
   const visibleGroups = groups
     .map((group) => ({
@@ -201,7 +183,7 @@ export function DocRail(props: DocRailProps) {
 
   // A section link can point at a collapsed <details> (an FAQ question, an
   // older changelog entry). Open it before the jump, or the anchor lands on
-  // a closed summary - the same fixup buildDocRail() applies.
+  // a closed summary.
   const openTargetDetails = (id: string) => {
     const target = document.getElementById(id);
     if (target instanceof HTMLDetailsElement) target.open = true;

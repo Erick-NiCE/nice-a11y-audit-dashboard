@@ -1,0 +1,73 @@
+/*! AttentionFeed <- Agentic AttentionFeed */
+.lynn-ai-feed {
+  padding: 16px 18px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-lg);
+  background: var(--lynn-color-surface);
+  font-family: var(--lynn-font-family);
+}
+.lynn-ai-feed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+  margin-bottom: var(--lynn-space-sm);
+}
+.lynn-ai-feed-title {
+  margin: 0;
+  font-size: var(--lynn-font-size-card-title);
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: var(--lynn-letter-spacing-card-title);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-feed-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lynn-ai-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  background: transparent;
+  color: var(--lynn-color-text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: var(--lynn-font-weight-semibold);
+  cursor: pointer;
+  transition: background 0.4s var(--lynn-ease), color 0.4s var(--lynn-ease),
+    border-color 0.4s var(--lynn-ease);
+}
+.lynn-ai-filter:hover {
+  border-color: var(--lynn-color-border-hover);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-filter[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--lynn-color-blue) 55%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-blue) 14%, transparent);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-filter-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: var(--lynn-radius-pill);
+  background: color-mix(in srgb, var(--lynn-color-text) 10%, transparent);
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-bold);
+  text-align: center;
+}
+.lynn-ai-feed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-ai-feed-empty {
+  margin: 0;
+  padding: 18px 4px;
+  font-size: var(--lynn-font-size-body);
+  color: var(--lynn-color-text-secondary);
+}

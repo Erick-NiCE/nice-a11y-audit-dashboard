@@ -72,15 +72,18 @@ function groupOptions(options: DropdownOption[]): OptionGroup[] {
 }
 
 /**
- * A select-style dropdown, ported from the plugin's `.color-dropdown` family:
- * a trigger carrying the current swatch and label, and a popover list that
- * can filter inline and group under sticky section headers.
+ * A select-style dropdown: a trigger carrying the current swatch and label,
+ * and a popover list that can filter inline and group under sticky section
+ * headers.
  *
  * Not a native `<select>`, because the swatch, the two-line rows and the
  * filter are all things a native option list cannot render.
  *
- * Usage: controlled - hold `value` yourself and pass `null` for "nothing
- * picked yet", which is when `placeholder` shows. Turn on `searchable` once
+ * Usage: controlled - hold `value` yourself and `onChange` receives the
+ * chosen `option.value` (a string). `value` is typed `string | null`: pass
+ * `null` for "nothing picked yet" (a string that matches no option also reads
+ * as nothing picked), which is when `placeholder` shows. There is no way to
+ * clear back to `null` from the UI itself. Turn on `searchable` once
  * the list outgrows about eight rows (the filter matches `label` and `hint`
  * together), and `sections` to group under sticky headers in the order the
  * sections first appear. `swatch` takes any CSS color, which is what makes it

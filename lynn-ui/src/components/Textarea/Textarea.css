@@ -1,0 +1,41 @@
+/*! Textarea - `.lynn-control` chrome around a native textarea. */
+.lynn-textarea {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-textarea-box {
+  align-items: stretch;
+}
+
+.lynn-textarea-native {
+  display: block;
+  resize: none;
+  line-height: 20px;
+  padding: 7px 10px;
+}
+
+.lynn-textarea-resizable {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.lynn-textarea-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lynn-textarea-counter {
+  font-size: var(--lynn-font-size-metadata);
+  font-variant-numeric: tabular-nums;
+  color: var(--lynn-color-text-secondary);
+}
+
+/* Near the limit the counter takes weight as well as color. */
+.lynn-textarea-counter-near {
+  color: var(--lynn-color-coral);
+  font-weight: var(--lynn-font-weight-semibold);
+}

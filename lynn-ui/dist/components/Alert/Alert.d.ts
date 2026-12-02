@@ -1,20 +1,18 @@
 import type { CSSProperties, ReactNode } from 'react';
 /**
- * The five real callout colors found site-wide, named by intent rather than
- * by hue so a caller never has to know that "warning" is teal in Lynn.
+ * The five callout colors, named by intent rather than by hue so a caller
+ * never has to know that "warning" is teal in Lynn.
  */
 export type AlertVariant = 'info' | 'success' | 'warning' | 'danger' | 'purple';
 export interface AlertProps {
     /** Callout body. */
     children: ReactNode;
     /**
-     * `info` - blue (install-guide.html's `.note-box`, roadmap's `.callout.blue`).
-     * `success` - emerald (`.tip-box`, `.callout.green`).
-     * `warning` - teal. install-guide's `.warn-box` is amber, which Lynn does
-     * not have; roadmap's own `.callout.amber` is already teal, so that is the
-     * mapping this variant follows.
-     * `danger` - coral (`.callout.orange`).
-     * `purple` - indigo (`.callout.purple`).
+     * `info` - blue.
+     * `success` - emerald.
+     * `warning` - teal (Lynn has no amber).
+     * `danger` - coral.
+     * `purple` - indigo.
      */
     variant?: AlertVariant;
     /** Leading glyph or icon node, e.g. `<IconBulb />` for an info tip. */
@@ -22,8 +20,8 @@ export interface AlertProps {
     /** Bold accent-colored first line. */
     title?: ReactNode;
     /**
-     * The tighter roadmap `.callout` scale (6px radius, 11px text) instead of
-     * install-guide's roomier `.note-box` one.
+     * The tighter scale (6px radius, 11px text) instead of the roomier
+     * default.
      */
     compact?: boolean;
     className?: string;
@@ -32,15 +30,13 @@ export interface AlertProps {
 /**
  * A tinted callout box.
  *
- * One component for the eight independent re-implementations of the same
- * shape site-wide (`.note-box`, `.tip-box`, `.warn-box`, `.callout`, ...):
- * icon on the left, text on the right, accent-tinted background with a
+ * Icon on the left, text on the right, accent-tinted background with a
  * matching border.
  *
  * Usage: pick the `variant` by intent, never by hue - `warning` is teal here
  * because Lynn has no amber, and a caller who reasons in colors will pick the
  * wrong one. `title` is the bold accent-colored first clause; `compact` drops
- * to the roadmap's tighter 6px/11px scale for a callout living inside another
+ * to the tighter 6px/11px scale for a callout living inside another
  * card.
  *
  * Don't: don't use it for a transient confirmation - it has no dismiss, no

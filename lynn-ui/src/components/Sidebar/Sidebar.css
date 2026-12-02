@@ -1,0 +1,158 @@
+/* Sidebar. Lynn-designed from the Agentic Sidebar, not yet validated against product designs. */
+.lynn-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  font-family: var(--lynn-font-family);
+  color: var(--lynn-color-text);
+}
+.lynn-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--lynn-space-md) var(--lynn-space-sm);
+}
+.lynn-sidebar-section + .lynn-sidebar-section {
+  margin-top: var(--lynn-space-lg);
+}
+.lynn-sidebar-heading {
+  margin: 0 0 var(--lynn-space-xs);
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-sidebar-list,
+.lynn-sidebar-sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-sidebar-sub {
+  margin: 2px 0 2px 18px;
+  padding-left: 6px;
+  border-left: 1px solid var(--lynn-color-border);
+}
+
+.lynn-sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease);
+}
+.lynn-sidebar-item:hover {
+  background: color-mix(in srgb, var(--lynn-color-text) 6%, transparent);
+  color: var(--lynn-color-text);
+}
+.lynn-sidebar-item:focus-visible,
+.lynn-sidebar-toggle:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: -2px;
+}
+.lynn-sidebar-item-active {
+  background: color-mix(in srgb, var(--lynn-color-blue) 16%, transparent);
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-semibold);
+}
+/* Non-color cue for the current page: a bar on the leading edge. */
+.lynn-sidebar-item-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--lynn-color-blue);
+}
+.lynn-sidebar-icon {
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  justify-content: center;
+}
+.lynn-sidebar-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lynn-sidebar-badge {
+  flex: none;
+}
+.lynn-sidebar-caret {
+  display: inline-flex;
+  flex: none;
+  transition: transform 0.2s var(--lynn-ease);
+}
+.lynn-sidebar-caret[data-open] {
+  transform: rotate(90deg);
+}
+
+.lynn-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: var(--lynn-space-sm);
+  padding: 8px 10px;
+  background: none;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lynn-sidebar-toggle:hover {
+  color: var(--lynn-color-text);
+  border-color: var(--lynn-color-border-hover);
+}
+
+/* ---------- collapsed to icons ---------- */
+.lynn-sidebar-collapsed .lynn-sidebar-heading {
+  /* Keep the section break but drop the text. */
+  height: 1px;
+  margin: 0 8px var(--lynn-space-sm);
+  padding: 0;
+  overflow: hidden;
+  text-indent: -999px;
+  background: var(--lynn-color-border);
+}
+.lynn-sidebar-collapsed .lynn-sidebar-item {
+  justify-content: center;
+  padding: 6px 0;
+}
+.lynn-sidebar-collapsed .lynn-sidebar-label,
+.lynn-sidebar-collapsed .lynn-sidebar-badge,
+.lynn-sidebar-collapsed .lynn-sidebar-caret {
+  display: none;
+}
+.lynn-sidebar-collapsed .lynn-sidebar-toggle {
+  justify-content: center;
+  padding: 8px 0;
+}
+.lynn-sidebar-collapsed .lynn-sidebar-toggle .lynn-sidebar-label {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-sidebar-item, .lynn-sidebar-caret { transition: none; }
+}

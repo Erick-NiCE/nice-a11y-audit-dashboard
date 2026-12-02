@@ -1,0 +1,120 @@
+/*!
+ * Tree
+ * -------------------------------------------------------------
+ * Rows are 32px, indented by `--lynn-tree-indent` per level. The focus ring
+ * sits on the row, not the <li>, so a branch's ring does not wrap its
+ * children. Selected rows get a left bar and a check as well as a tint.
+ *
+ * Component-scoped properties:
+ *   --lynn-tree-indent   per-level indent, default 18px
+ *   --lynn-tree-row      row height, default 32px
+ */
+
+.lynn-tree,
+.lynn-tree-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lynn-tree {
+  --lynn-tree-indent: 18px;
+  --lynn-tree-row: 32px;
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  color: var(--lynn-color-text);
+}
+
+.lynn-tree-item {
+  outline: none;
+}
+
+.lynn-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-xs);
+  min-height: var(--lynn-tree-row);
+  padding-right: var(--lynn-space-sm);
+  border-radius: var(--lynn-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s var(--lynn-ease);
+}
+
+.lynn-tree-row:hover {
+  background: var(--lynn-color-card);
+}
+
+.lynn-tree-item:focus-visible > .lynn-tree-row {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: -2px;
+}
+
+.lynn-tree-row-selected,
+.lynn-tree-row-selected:hover {
+  background: color-mix(in srgb, var(--lynn-color-blue) 18%, transparent);
+  font-weight: var(--lynn-font-weight-semibold);
+}
+
+.lynn-tree-row-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--lynn-color-blue);
+}
+
+.lynn-tree-row-disabled {
+  color: var(--lynn-color-text-muted);
+  cursor: not-allowed;
+}
+
+.lynn-tree-twist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  transition: transform 0.15s var(--lynn-ease);
+}
+
+.lynn-tree-twist-open {
+  transform: rotate(90deg);
+}
+
+.lynn-tree-twist:not(.lynn-tree-twist-leaf):hover {
+  background: var(--lynn-color-surface);
+}
+
+.lynn-tree-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-tree-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lynn-tree-check {
+  flex-shrink: 0;
+  color: var(--lynn-color-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-tree-row,
+  .lynn-tree-twist {
+    transition: none;
+  }
+}

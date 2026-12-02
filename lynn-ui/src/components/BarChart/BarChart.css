@@ -1,0 +1,5 @@
+/* BarChart: marks and text are styled by chartKit.css. Lynn-designed, not yet
+   validated against product designs. */
+.lynn-chart-bar .lynn-chart-mark {
+  shape-rendering: geometricPrecision;
+}

@@ -4,8 +4,7 @@ import { useCursorGlow } from '../../hooks/useCursorGlow.js';
  * `lynn/motion/cursor-glow`
  *
  * A 480px radial glow that trails the pointer across the whole page,
- * composited with `mix-blend-mode: screen`. Ported from index.html's
- * `#nice-cursor-glow`.
+ * composited with `mix-blend-mode: screen`.
  *
  * Mount it once, anywhere - it is `position: fixed` and purely decorative
  * (`pointer-events: none`, `aria-hidden`).

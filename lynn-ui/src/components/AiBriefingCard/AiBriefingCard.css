@@ -1,0 +1,79 @@
+/*! AiBriefingCard <- Agentic AiBriefingCard, on Lynn's accent gradient */
+.lynn-ai-briefing {
+  padding: 18px 20px;
+  font-family: var(--lynn-font-family);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-briefing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+}
+.lynn-ai-briefing-tools {
+  display: inline-flex;
+  gap: 2px;
+}
+.lynn-ai-briefing-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-lg);
+  margin-top: var(--lynn-space-md);
+}
+.lynn-ai-briefing-body[hidden] {
+  display: none;
+}
+.lynn-ai-briefing-narrative {
+  font-size: 15px;
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-briefing-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-ai-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  background: color-mix(in srgb, var(--lynn-color-text) 6%, transparent);
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-stat strong {
+  font-weight: var(--lynn-font-weight-bold);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-stat-critical {
+  border-color: color-mix(in srgb, var(--lynn-color-coral) 50%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-coral) 12%, transparent);
+}
+.lynn-ai-stat-success {
+  border-color: color-mix(in srgb, var(--lynn-color-emerald) 50%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-emerald) 12%, transparent);
+}
+.lynn-ai-briefing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+}
+.lynn-ai-briefing-sub {
+  margin: 0;
+  font-size: var(--lynn-font-size-section-label);
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-briefing-sources {
+  margin: 0;
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}

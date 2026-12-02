@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Spinner } from '../Spinner/Spinner.js';
 import { IconLock } from '../../icons/icons.js';
 
-/** The Teams glyph the real gate ships, inlined so the default needs no asset. */
+/** The Teams glyph used by default, inlined so the default needs no asset. */
 function TeamsIcon() {
   return (
     <svg
@@ -28,8 +28,8 @@ export interface AccessGateProps {
   /** Explanatory line under the heading. */
   subtitle: ReactNode;
   /**
-   * Called with the trimmed, lower-cased code, matching what the real gate
-   * compares (`input.value.trim().toLowerCase()`).
+   * Called with the trimmed, lower-cased code
+   * (`input.value.trim().toLowerCase()`).
    */
   onSubmit: (code: string) => void;
   /**
@@ -43,12 +43,11 @@ export interface AccessGateProps {
   ctaHref?: string;
   /** Pill button label. */
   ctaLinkLabel?: string;
-  /** Pill button glyph. Defaults to the Teams mark the real gate uses. */
+  /** Pill button glyph. Defaults to the Teams mark. */
   ctaIcon?: ReactNode;
   /**
    * Fades the overlay out and takes it out of the layout once the fade
-   * finishes - the two-step `unlocked` -> `display: none` the real gate does
-   * with a 420ms timer.
+   * finishes - a two-step `unlocked` -> `display: none` on a 420ms timer.
    */
   unlocked?: boolean;
   /** Swaps the submit label for a spinner and blocks further submits. */
@@ -63,21 +62,16 @@ export interface AccessGateProps {
   style?: CSSProperties;
 }
 
-/** Matches the real gate's 0.4s fade plus the 20ms it allows for. */
+/** The 0.4s fade plus a 20ms allowance. */
 const FADE_MS = 420;
 const SHAKE_MS = 400;
 
 /**
- * The site-wide login modal.
+ * A full-screen login modal.
  *
- * One component for what the site currently ships twice - `site-gate.css` /
- * `site-gate.js` (canonical, used on nearly every page) and roadmap.html's
- * hand-rolled `.gate-*` copy, which had drifted on the divider color, the
- * input padding and three text alphas. This is the canonical version.
- *
- * Deliberately does no password checking of its own: the real gate's
- * comparison is client-side and readable in source, so the code lives with
- * the caller and this component only reports what was typed.
+ * Deliberately does no password checking of its own: the caller validates the
+ * code and owns the unlocked state; this component only reports what was
+ * typed.
  *
  * Usage: fully caller-driven. Compare inside `onSubmit` (it hands you the code
  * already `.trim().toLowerCase()`d), set `error` to a message to reject, and
@@ -205,9 +199,9 @@ export function AccessGate(props: AccessGateProps) {
             aria-invalid={error ? true : undefined}
             onChange={(event) => setCode(event.target.value)}
             // The form's submit button already makes Enter work in a real
-            // browser; site-gate.js binds the key explicitly anyway, and so
-            // does this - implicit submission is the one thing headless
-            // drivers and password managers routinely fail to trigger.
+            // browser; the key is bound explicitly anyway - implicit
+            // submission is the one thing headless drivers and password
+            // managers routinely fail to trigger.
             onKeyDown={(event) => {
               if (event.key !== 'Enter') return;
               event.preventDefault();

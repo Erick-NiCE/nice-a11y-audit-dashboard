@@ -3,7 +3,7 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
 /** Which ground the spinner sits on, not which theme is active. */
 export type SpinnerTone = 'light' | 'dark';
 export interface SpinnerProps {
-    /** 11px / 16px / 24px. `sm` is the plugin's inline in-button size. */
+    /** 11px / 16px / 24px. `sm` is the inline in-button size. */
     size?: SpinnerSize;
     /**
      * `light` (default) - white ring on a 35%-white track, for dark surfaces
@@ -17,7 +17,7 @@ export interface SpinnerProps {
     style?: CSSProperties;
 }
 /**
- * The bordered-ring loading spinner, ported from the plugin's `.spinner`.
+ * The bordered-ring loading spinner.
  *
  * Usage: `tone` describes the ground the spinner sits on, not the active theme
  * - `light` (the default) for Lynn's dark surfaces and inside a filled

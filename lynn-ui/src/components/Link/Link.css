@@ -1,0 +1,100 @@
+/*!
+ * Link
+ * Lyra's Link, in Lynn: blue accent text, always underlined (so it never
+ * relies on colour alone), thickening on hover, visible focus ring.
+ */
+
+.lynn-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--lynn-color-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--lynn-radius-xs);
+  transition:
+    color 0.15s var(--lynn-ease),
+    text-decoration-thickness 0.15s var(--lynn-ease);
+}
+
+.lynn-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.lynn-link:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+.lynn-link-standalone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--lynn-font-weight-semibold);
+  text-decoration-color: transparent;
+}
+
+.lynn-link-standalone:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
+
+.lynn-link-subtle {
+  color: inherit;
+  text-decoration-color: var(--lynn-color-text-muted);
+}
+
+.lynn-link-subtle:hover {
+  color: var(--lynn-color-blue);
+  text-decoration-color: currentColor;
+}
+
+.lynn-link-icon,
+.lynn-link-external {
+  display: inline-flex;
+  vertical-align: -2px;
+}
+
+.lynn-link-icon {
+  margin-right: 6px;
+}
+
+.lynn-link-external {
+  margin-left: 4px;
+}
+
+.lynn-link-standalone .lynn-link-icon,
+.lynn-link-standalone .lynn-link-external {
+  margin: 0;
+}
+
+/* Screen-reader only text. */
+.lynn-link-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lynn-link-disabled,
+.lynn-link-disabled:hover {
+  color: var(--lynn-color-text-muted);
+  text-decoration-style: dotted;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-link {
+    transition: none;
+  }
+}

@@ -3,17 +3,17 @@ import { StepNumber } from '../StepNumber/StepNumber.js';
 /**
  * A numbered walkthrough.
  *
- * Ported from install-guide.html's `.steps-list` / `.step-number-badge` /
- * `.step-line` / `.step-card`. The badge is the shared `StepNumber` atom, so a
- * stepper and a bare numbered list can never drift apart.
+ * Each step is a numbered badge, a connecting line and a card. The badge is
+ * the shared `StepNumber` atom, so a stepper and a bare numbered list look
+ * the same.
  *
  * Renders as an ordered list, so the count and the ordering reach assistive
  * tech from the markup rather than from the (decorative) badges.
  *
  * Usage: `steps` is data, and each step's `children` is its card body - a
  * paragraph, a `CodeBlock`, an `Alert`. Give a step an `id` when a `DocRail`
- * link should jump to it. `vertical` is install-guide's real layout with the
- * 80px badge gutter (it collapses to one column under 600px on its own);
+ * link should jump to it. `vertical` has an 80px badge gutter
+ * (it collapses to one column under 600px on its own);
  * `horizontal` lays the same stack out in a row. `color` re-tints both the
  * badges and the connecting line together.
  *

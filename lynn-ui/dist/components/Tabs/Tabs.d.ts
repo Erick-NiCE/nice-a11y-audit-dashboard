@@ -28,12 +28,11 @@ export interface TabsProps {
      */
     onChange: (value: string, origin?: HTMLElement) => void;
     /**
-     * `pill` - solid-accent active segment on an elevated shell (the plugin's
-     * `.cbf-segmented`). The default, and what `ThemeToggle` renders.
+     * `pill` - solid-accent active segment on an elevated shell. The default, and what `ThemeToggle` renders.
      * `elevated` - active segment lifts to the `card` surface with a soft
-     * shadow instead of taking the accent (the plugin's `.var-section-tabs`).
-     * `underline` - flat row with a 2px accent rule under the active segment
-     * (the plugin's `.tabs`/`.tab`), for full-width page-level switching.
+     * shadow instead of taking the accent.
+     * `underline` - flat row with a 2px accent rule under the active segment,
+     * for full-width page-level switching.
      */
     variant?: TabsVariant;
     /** Accent used by the `pill` fill and the `underline` rule. */
@@ -42,7 +41,7 @@ export interface TabsProps {
     stretch?: boolean;
     /**
      * `radiogroup` (default) matches what this control actually is - a
-     * segmented value picker, and the role the plugin's own theme toggle uses.
+     * segmented value picker, and the role `ThemeToggle` uses.
      * Switch to `tablist` when the group drives sibling panels.
      */
     semantics?: TabsSemantics;
@@ -61,8 +60,7 @@ export interface TabsProps {
  * Usage: use it directly for a filter row or a segmented setting, and reach for
  * `TabPanels` when the choice reveals content - that wrapper sets
  * `semantics="tablist"` and the ARIA wiring for you. Keep it to about five
- * segments; past that a `Dropdown` reads better (which is the rule the
- * playground's own `Control` applies). `stretch` divides the available width
+ * segments; past that a `Dropdown` reads better. `stretch` divides the available width
  * evenly. An icon-only segment needs `option.ariaLabel`. `onChange`'s second
  * argument is the element the change came from, for handlers that need a
  * screen position to animate out of; ignore it otherwise.

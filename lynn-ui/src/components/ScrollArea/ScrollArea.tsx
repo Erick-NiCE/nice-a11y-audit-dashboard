@@ -12,12 +12,10 @@ export interface ScrollAreaProps {
   /** The scrolling content. */
   children: ReactNode;
   /**
-   * Corner radius the track curves through, as a CSS length. Set it to the
-   * container's *own* `border-radius`: the track is traced concentrically
-   * inside that curve, so this is the one value that decides whether the bar
-   * follows the card's silhouette or cuts across it. Any CSS length works -
-   * `px`, `rem`, a `calc()` - it is resolved through a real border-radius
-   * before the path is built. Defaults to `var(--lynn-radius-lg)`.
+   * Corner radius the bar curves through, as a CSS length. Set it to the
+   * container's *own* `border-radius`: this is the one value that decides
+   * whether the bar follows the card's silhouette or cuts across it. Any CSS
+   * length works (`px`, `rem`, a `calc()`). Defaults to `var(--lynn-radius-lg)`.
    */
   radius?: string;
   /** Which axis scrolls. The other one is left to the page. */
@@ -37,36 +35,23 @@ export interface ScrollAreaProps {
 /**
  * A scrollable region whose scrollbar is a curve, not a straight rule.
  *
- * The native bar is hidden (`scrollbar-width: none` plus the WebKit
- * pseudo-element) and replaced by an SVG overlay that traces the container's
- * own rounded-rect perimeter - the top-right corner, the right edge, the
- * bottom-right corner - so the bar genuinely wraps the card's curve rather
- * than stopping short of it with a rounded end-cap.
- *
- * The mechanism is the standard path-following progress indicator, the same
- * one `GaugeRing` and every arc timer uses, applied to a rounded-rect edge
- * instead of a circle. Three `<path>` elements share one `d` - a faint
- * groove, the visible thumb, and a wide transparent hit target for the drag -
- * and the thumb is a single `stroke-dasharray` dash the length of the thumb,
- * slid along the curve with a negative `stroke-dashoffset`. Both numbers are
- * px of real arc length, taken from `getTotalLength()`, so the thumb is as
- * long a fraction of the path as the viewport is of the content. The `d`
- * itself is rebuilt from the root's live box (a `ResizeObserver` on the root)
- * and the `radius` prop, with SVG arcs for the corners.
- *
- * Everything else is the ratio math the straight bar already used: thumb
- * length is `clientHeight / scrollHeight` of the track, thumb position is
- * `scrollTop / (scrollHeight - clientHeight)` of the leftover track, the
- * thumb is draggable, and the whole overlay fades out after ~900ms of no
- * scrolling and no hover.
+ * The native bar is hidden and replaced by an overlay bar that follows the
+ * container's own rounded corner (top-right corner, right edge, bottom-right
+ * corner), so it wraps the card's curve rather than stopping short of it. The
+ * thumb is draggable, sized to the visible fraction of the content, and the
+ * whole bar fades out after `idleDelay` ms of no scrolling and no hover.
+ * The viewport is a real keyboard tab stop (arrow keys, Page Up/Down, Home and
+ * End scroll it), and under `prefers-reduced-motion: reduce` the bar still
+ * appears and disappears but without a fade.
  *
  * Usage: give the element a bounded size - a `max-height`, or `flex: 1` plus
  * `min-height: 0` inside a column - because the region can only scroll if
- * something stops it from growing to fit its content. Pass `radius` whenever
- * the surrounding surface is not on `--lynn-radius-lg`; that single value is
- * what the corner arcs are built from, so a wrong one is the one way to get
- * a curve that misses the container's. `DocRail` mounts one around its own
- * link list.
+ * something stops it from growing to fit its content. Inside a flex or
+ * fixed-height parent, also pass `style={{ height: '100%' }}` so it fills that
+ * parent. Pass `radius` whenever the surrounding surface is not on
+ * `--lynn-radius-lg`; set it to the container's own `border-radius`, since
+ * that value is what the curve is built from and a wrong one gives a bar that
+ * misses the container's corner. Pass `ariaLabel` so the tab stop is named.
  *
  * Don't: don't nest one inside another on the same axis - the inner region
  * swallows the wheel and the outer thumb then only moves once the inner one

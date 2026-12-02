@@ -9,8 +9,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
  * Usage: use it directly for a filter row or a segmented setting, and reach for
  * `TabPanels` when the choice reveals content - that wrapper sets
  * `semantics="tablist"` and the ARIA wiring for you. Keep it to about five
- * segments; past that a `Dropdown` reads better (which is the rule the
- * playground's own `Control` applies). `stretch` divides the available width
+ * segments; past that a `Dropdown` reads better. `stretch` divides the available width
  * evenly. An icon-only segment needs `option.ariaLabel`. `onChange`'s second
  * argument is the element the change came from, for handlers that need a
  * screen position to animate out of; ignore it otherwise.

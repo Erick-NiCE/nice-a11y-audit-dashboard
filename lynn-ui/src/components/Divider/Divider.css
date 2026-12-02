@@ -1,0 +1,60 @@
+/*!
+ * Divider
+ * Lyra's separator in Lynn's hairline: `--lynn-color-border` (or
+ * `--lynn-color-border-subtle` when `subtle`).
+ */
+
+.lynn-divider {
+  --lynn-divider-line: var(--lynn-color-border);
+  --lynn-divider-gap: var(--lynn-space-lg);
+  box-sizing: border-box;
+  border: 0;
+  flex-shrink: 0;
+}
+
+.lynn-divider-subtle {
+  --lynn-divider-line: var(--lynn-color-border-subtle);
+}
+
+.lynn-divider-space-none { --lynn-divider-gap: 0px; }
+.lynn-divider-space-sm { --lynn-divider-gap: var(--lynn-space-sm); }
+.lynn-divider-space-md { --lynn-divider-gap: var(--lynn-space-lg); }
+.lynn-divider-space-lg { --lynn-divider-gap: var(--lynn-space-xl); }
+
+.lynn-divider-horizontal {
+  width: 100%;
+  height: 1px;
+  margin: var(--lynn-divider-gap) 0;
+  background: var(--lynn-divider-line);
+}
+
+.lynn-divider-vertical {
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+  margin: 0 var(--lynn-divider-gap);
+  background: var(--lynn-divider-line);
+}
+
+.lynn-divider-labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-md);
+  height: auto;
+  background: none;
+}
+
+.lynn-divider-labelled::before,
+.lynn-divider-labelled::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--lynn-divider-line);
+}
+
+.lynn-divider-label {
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-medium);
+  color: var(--lynn-color-text-secondary);
+}

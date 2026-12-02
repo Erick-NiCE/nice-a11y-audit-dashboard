@@ -1,0 +1,109 @@
+/*!
+ * FormField + the shared control chrome of the inputs group.
+ *
+ * `.lynn-control` is the one box every text-like input draws (Select trigger,
+ * Autocomplete, Textarea, NumberField, FileUpload dropzone edge): the same
+ * `surface` fill, 1px `border`, `radius-sm` and 2px blue focus ring as
+ * `Dropdown`'s trigger, so the group reads as one family next to it. Invalid
+ * is coral border plus the message's icon, never color alone.
+ */
+
+.lynn-formfield {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-formfield > .lynn-label {
+  align-self: flex-start;
+}
+
+.lynn-formfield-help {
+  margin: 0;
+  font-size: var(--lynn-font-size-metadata);
+  line-height: 1.45;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-formfield-live:empty {
+  display: none;
+}
+
+.lynn-formfield-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--lynn-font-size-metadata);
+  line-height: 1.45;
+  color: var(--lynn-color-coral);
+}
+
+.lynn-formfield-error-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---------- shared control chrome ---------- */
+.lynn-control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  transition: border-color 0.15s var(--lynn-ease), box-shadow 0.15s var(--lynn-ease);
+}
+
+.lynn-control:hover:not(.lynn-control-disabled) {
+  border-color: var(--lynn-color-border-hover);
+}
+
+.lynn-control:focus-within {
+  border-color: var(--lynn-color-blue);
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-control-invalid,
+.lynn-control-invalid:hover:not(.lynn-control-disabled) {
+  border-color: var(--lynn-color-coral);
+}
+
+.lynn-control-invalid:focus-within {
+  outline-color: var(--lynn-color-coral);
+}
+
+.lynn-control-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The bare native element inside a `.lynn-control`. */
+.lynn-control-native {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.lynn-control-native::placeholder {
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-control-native:disabled {
+  cursor: not-allowed;
+}

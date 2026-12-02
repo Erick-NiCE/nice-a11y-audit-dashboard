@@ -1,0 +1,161 @@
+/*!
+ * ai group: shared foundations + AiLabel
+ *
+ * Every ai component carries a `lynn-ai-*` class, and the selector below
+ * resolves the group's custom properties on each one. They are NOT defined on
+ * `:root`: a `var()` inside a custom property resolves where it is declared,
+ * and a `:root` declaration would read the page's default neutrals instead of
+ * the nearest `data-lynn-theme` wrapper.
+ *
+ *   --lynn-ai-gradient          the accent gradient (blue to lynn) for fills
+ *   --lynn-ai-gradient-text     the same hues as a text/ring sweep
+ *   --lynn-ai-surface           a faint accent wash over the surface, per theme
+ *   --lynn-ai-surface-border    a gradient hairline for AI surfaces
+ *   --lynn-ai-focus             focus ring color
+ */
+[class^='lynn-ai-'],
+[class*=' lynn-ai-'] {
+  --lynn-ai-gradient: linear-gradient(
+    135deg,
+    var(--lynn-color-blue),
+    var(--lynn-color-lynn)
+  );
+  --lynn-ai-gradient-text: linear-gradient(
+    90deg,
+    var(--lynn-color-blue),
+    var(--lynn-color-lynn)
+  );
+  --lynn-ai-wash-a: color-mix(in srgb, var(--lynn-color-blue) 11%, var(--lynn-color-surface));
+  --lynn-ai-wash-b: color-mix(in srgb, var(--lynn-color-lynn) 13%, var(--lynn-color-surface));
+  --lynn-ai-surface: linear-gradient(135deg, var(--lynn-ai-wash-a), var(--lynn-ai-wash-b));
+  --lynn-ai-edge: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lynn-color-blue) 55%, transparent),
+    color-mix(in srgb, var(--lynn-color-lynn) 55%, transparent)
+  );
+  --lynn-ai-focus: var(--lynn-color-blue);
+}
+
+/* ---------- shared: icon-only control ---------- */
+.lynn-ai-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+  transition: background 0.4s var(--lynn-ease), color 0.4s var(--lynn-ease),
+    border-color 0.4s var(--lynn-ease);
+}
+.lynn-ai-iconbtn:hover {
+  background: color-mix(in srgb, var(--lynn-color-text) 8%, transparent);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-iconbtn[aria-pressed='true'],
+.lynn-ai-iconbtn.is-active {
+  color: var(--lynn-color-blue);
+  border-color: color-mix(in srgb, var(--lynn-color-blue) 40%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-blue) 12%, transparent);
+}
+.lynn-ai-iconbtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- shared: focus ring on every interactive ai control ---------- */
+.lynn-ai-iconbtn:focus-visible,
+.lynn-ai-chip:focus-visible,
+.lynn-ai-toggle:focus-visible,
+.lynn-ai-filter:focus-visible,
+.lynn-ai-link:focus-visible,
+.lynn-ai-askbar-select:focus-visible,
+.lynn-ai-askbar-input:focus-visible,
+[class*='lynn-ai-'] .lynn-btn:focus-visible {
+  outline: 2px solid var(--lynn-ai-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- shared: gradient hairline surface ---------- */
+.lynn-ai-surface {
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-lg);
+  background: var(--lynn-ai-surface) padding-box, var(--lynn-ai-edge) border-box;
+}
+
+/* ---------- shared: calm panel for the unvalidated gap designs ---------- */
+.lynn-ai-panel {
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+  background: var(--lynn-color-surface);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  line-height: 1.5;
+  color: var(--lynn-color-text);
+}
+
+/* ---------- shared: mono block ---------- */
+.lynn-ai-mono {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--lynn-radius-sm);
+  background: var(--lynn-color-bg);
+  border: 1px solid var(--lynn-color-border-subtle);
+  font-family: var(--lynn-font-family-mono);
+  font-size: var(--lynn-font-size-code);
+  line-height: 1.55;
+  color: var(--lynn-color-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* shimmer on a light ground: ShimmerText's gradient starts at white, which
+   vanishes on `light`. Re-point the sweep at readable stops. */
+.lynn-ai-shimmer.lynn-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--lynn-color-text) 0%,
+    var(--lynn-color-blue) 30%,
+    var(--lynn-color-lynn) 60%,
+    var(--lynn-color-emerald) 100%
+  );
+  background-size: 200% auto;
+}
+
+@keyframes lynn-ai-fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-ai-iconbtn,
+  [class*='lynn-ai-'] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- AiLabel ---------- */
+.lynn-ai-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--lynn-font-family);
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-extrabold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--lynn-color-lynn);
+}
+.lynn-ai-label-icon {
+  color: var(--lynn-color-lynn);
+  flex-shrink: 0;
+}
+.lynn-ai-label-text {
+  white-space: nowrap;
+}

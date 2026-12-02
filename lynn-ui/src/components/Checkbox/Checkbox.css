@@ -1,0 +1,120 @@
+/*!
+ * Checkbox - the native input stays (visually hidden over the box, so it is
+ * focusable and submits), the box and its mark are drawn beside it and
+ * reacted to with sibling selectors. Checked fills with the blue accent;
+ * the mark is an icon so state is never color alone.
+ */
+.lynn-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+  font-family: var(--lynn-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lynn-checkbox-input {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lynn-checkbox-box {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--lynn-color-surface);
+  border: 1.5px solid var(--lynn-color-text-secondary);
+  border-radius: var(--lynn-radius-xs);
+  color: #fff;
+  transition: background 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease),
+    transform 0.15s var(--lynn-ease);
+}
+
+.lynn-checkbox:hover .lynn-checkbox-input:not(:disabled) + .lynn-checkbox-box {
+  border-color: var(--lynn-color-text);
+}
+
+.lynn-checkbox-tick,
+.lynn-checkbox-dash {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s var(--lynn-ease), transform 0.15s var(--lynn-ease);
+}
+
+.lynn-checkbox-input:checked + .lynn-checkbox-box,
+.lynn-checkbox-input:indeterminate + .lynn-checkbox-box {
+  background: var(--lynn-color-blue);
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-checkbox-input:checked + .lynn-checkbox-box .lynn-checkbox-tick {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lynn-checkbox-input:indeterminate + .lynn-checkbox-box .lynn-checkbox-tick {
+  opacity: 0;
+}
+
+.lynn-checkbox-input:indeterminate + .lynn-checkbox-box .lynn-checkbox-dash {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lynn-checkbox-input:focus-visible + .lynn-checkbox-box {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+.lynn-checkbox-invalid .lynn-checkbox-box {
+  border-color: var(--lynn-color-coral);
+}
+.lynn-checkbox-invalid .lynn-checkbox-input:checked + .lynn-checkbox-box {
+  background: var(--lynn-color-coral);
+}
+.lynn-checkbox-invalid .lynn-checkbox-input:focus-visible + .lynn-checkbox-box {
+  outline-color: var(--lynn-color-coral);
+}
+
+.lynn-checkbox-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lynn-checkbox-label {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lynn-color-text);
+}
+
+.lynn-checkbox-desc {
+  font-size: var(--lynn-font-size-metadata);
+  line-height: 1.4;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-checkbox-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-checkbox-box,
+  .lynn-checkbox-tick,
+  .lynn-checkbox-dash {
+    transition: none;
+  }
+}

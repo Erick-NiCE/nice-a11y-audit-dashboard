@@ -1,0 +1,155 @@
+/*!
+ * KpiTile. Lynn-designed (value, delta, scope, period, status tint ported
+ * from the Agentic KpiTile), not yet validated against product designs.
+ * Component-scoped: --lynn-kpi-accent is the status color (set per status).
+ */
+.lynn-kpi {
+  --lynn-kpi-accent: var(--lynn-color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+  min-width: 0;
+  padding: var(--lynn-space-lg);
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+  font-family: var(--lynn-font-family);
+  color: var(--lynn-color-text);
+}
+.lynn-kpi-success {
+  --lynn-kpi-accent: var(--lynn-color-emerald);
+  background: color-mix(in srgb, var(--lynn-color-emerald) 9%, var(--lynn-color-card));
+  border-color: color-mix(in srgb, var(--lynn-color-emerald) 30%, var(--lynn-color-border));
+}
+.lynn-kpi-warning {
+  --lynn-kpi-accent: var(--lynn-color-teal);
+  background: color-mix(in srgb, var(--lynn-color-teal) 9%, var(--lynn-color-card));
+  border-color: color-mix(in srgb, var(--lynn-color-teal) 30%, var(--lynn-color-border));
+}
+.lynn-kpi-critical {
+  --lynn-kpi-accent: var(--lynn-color-coral);
+  background: color-mix(in srgb, var(--lynn-color-coral) 9%, var(--lynn-color-card));
+  border-color: color-mix(in srgb, var(--lynn-color-coral) 30%, var(--lynn-color-border));
+}
+
+.lynn-kpi-head {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+.lynn-kpi-icon {
+  display: inline-flex;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-kpi-label {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-medium);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-kpi-tools {
+  display: inline-flex;
+  gap: 2px;
+}
+.lynn-kpi-tool {
+  display: inline-flex;
+  padding: 4px;
+  background: none;
+  border: none;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+}
+.lynn-kpi-tool:hover {
+  color: var(--lynn-color-text);
+  background: color-mix(in srgb, var(--lynn-color-text) 8%, transparent);
+}
+.lynn-kpi-tool:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-kpi-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+}
+.lynn-kpi-value {
+  margin: 0;
+  font-size: 30px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.lynn-kpi-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+}
+.lynn-kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-kpi-delta-good {
+  color: var(--lynn-color-emerald);
+}
+.lynn-kpi-delta-bad {
+  color: var(--lynn-color-coral);
+}
+.lynn-kpi-arrow {
+  display: inline-flex;
+}
+.lynn-kpi-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--lynn-kpi-accent) 50%, transparent);
+  border-radius: var(--lynn-radius-pill);
+  color: var(--lynn-kpi-accent);
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-kpi-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-kpi-skeleton {
+  height: 34px;
+  border-radius: var(--lynn-radius-sm);
+  background: linear-gradient(
+    100deg,
+    var(--lynn-color-border-subtle) 30%,
+    var(--lynn-color-border-hover) 50%,
+    var(--lynn-color-border-subtle) 70%
+  );
+  background-size: 200% 100%;
+  animation: lynn-kpi-shimmer 1.6s linear infinite;
+}
+@keyframes lynn-kpi-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.lynn-kpi-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lynn-kpi-skeleton { animation: none; }
+}

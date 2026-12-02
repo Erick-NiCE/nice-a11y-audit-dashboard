@@ -1,0 +1,100 @@
+/*!
+ * ToggleGroup - an elevated shell (`card`, hairline border) holding segments;
+ * the selected segment fills with the tone accent. Same fill-and-ink logic as
+ * Tabs' `pill`. Light theme darkens the bright accents, so there the ink flips
+ * to white.
+ *
+ * Component-scoped properties: --lynn-togglegroup-accent, --lynn-togglegroup-ink.
+ */
+.lynn-togglegroup {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-togglegroup-stretch {
+  display: flex;
+  width: 100%;
+}
+.lynn-togglegroup-stretch .lynn-togglegroup-item {
+  flex: 1;
+}
+
+.lynn-togglegroup-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--lynn-radius-sm) - 2px);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-weight: var(--lynn-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease);
+}
+
+.lynn-togglegroup-md .lynn-togglegroup-item {
+  min-height: 30px;
+  padding: 4px 14px;
+  font-size: 13px;
+}
+.lynn-togglegroup-sm .lynn-togglegroup-item {
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: var(--lynn-font-size-metadata);
+}
+
+.lynn-togglegroup-icon {
+  display: inline-flex;
+}
+
+.lynn-togglegroup-item:hover:not(:disabled):not(.lynn-togglegroup-item-on) {
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+}
+
+.lynn-togglegroup-item:focus-visible {
+  outline: 2px solid var(--lynn-togglegroup-accent);
+  outline-offset: 1px;
+}
+
+.lynn-togglegroup-item-on,
+.lynn-togglegroup-item-on:hover:not(:disabled) {
+  background: var(--lynn-togglegroup-accent);
+  color: var(--lynn-togglegroup-ink);
+}
+
+.lynn-togglegroup-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- tones ---------- */
+.lynn-togglegroup-tone-blue { --lynn-togglegroup-accent: var(--lynn-color-blue); --lynn-togglegroup-ink: #fff; }
+.lynn-togglegroup-tone-electric-blue { --lynn-togglegroup-accent: var(--lynn-color-electric-blue); --lynn-togglegroup-ink: #fff; }
+.lynn-togglegroup-tone-indigo { --lynn-togglegroup-accent: var(--lynn-color-indigo); --lynn-togglegroup-ink: #fff; }
+.lynn-togglegroup-tone-emerald { --lynn-togglegroup-accent: var(--lynn-color-emerald); --lynn-togglegroup-ink: #21212b; }
+.lynn-togglegroup-tone-teal { --lynn-togglegroup-accent: var(--lynn-color-teal); --lynn-togglegroup-ink: #21212b; }
+.lynn-togglegroup-tone-coral { --lynn-togglegroup-accent: var(--lynn-color-coral); --lynn-togglegroup-ink: #fff; }
+.lynn-togglegroup-tone-lynn { --lynn-togglegroup-accent: var(--lynn-color-lynn); --lynn-togglegroup-ink: #21212b; }
+
+[data-lynn-theme='light'] .lynn-togglegroup-tone-emerald,
+[data-lynn-theme='light'] .lynn-togglegroup-tone-teal,
+[data-lynn-theme='light'] .lynn-togglegroup-tone-lynn {
+  --lynn-togglegroup-ink: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-togglegroup-item {
+    transition: none;
+  }
+}

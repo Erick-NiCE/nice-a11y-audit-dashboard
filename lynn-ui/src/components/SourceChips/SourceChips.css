@@ -1,0 +1,46 @@
+/*! SourceChips <- Agentic SourceChips */
+.lynn-ai-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--lynn-font-family);
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-sources-lead {
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-ai-sources-list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-ai-sources-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-medium);
+  white-space: nowrap;
+}
+.lynn-ai-sources-chip-time {
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-link {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--lynn-color-blue);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--lynn-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lynn-ai-link:hover {
+  color: var(--lynn-color-text);
+}

@@ -3,20 +3,19 @@ import type { AccentColor } from '../../tokens/tokens.js';
 
 export interface PulseDotProps {
   /**
-   * Accent color. Defaults to `emerald`, matching the real "Live" status
-   * usage on the site.
+   * Accent color. Defaults to `emerald`, the conventional "Live" status color.
    */
   tone?: AccentColor;
   /**
-   * `glow` (default) - the expanding box-shadow ring from roadmap.html.
+   * `glow` (default) - an expanding box-shadow ring.
    * `neumorphic` - the dot sits on a small raised circular plate
    * (`--lynn-shadow-raised`) and breathes in place instead of throwing a
    * ring, for a tactile hardware-indicator look.
    */
   variant?: 'glow' | 'neumorphic';
-  /** Diameter in px. Source value: 12. */
+  /** Diameter in px. Default 12. */
   size?: number;
-  /** Loop duration in seconds. Source values: 2 (active), 2.5 (next). */
+  /** Loop duration in seconds. Default 2; use 2.5 to tell a second live state apart. */
   duration?: number;
   /** Optional text rendered beside the dot. */
   label?: ReactNode;
@@ -32,8 +31,7 @@ interface PulseDotCSSProperties extends CSSProperties {
 /**
  * `lynn/motion/pulse`
  *
- * A status dot with an expanding-ring pulse, ported from roadmap.html's
- * `.phase-dot.active` / `@keyframes pulse`.
+ * A status dot with an expanding-ring pulse.
  *
  * Usage: for a genuinely live indicator, and pass `label` so the state has
  * words - with a label the dot and text are wrapped together and your `style`

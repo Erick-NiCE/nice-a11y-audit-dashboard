@@ -1,0 +1,334 @@
+/*!
+ * QueryBuilder
+ * -------------------------------------------------------------
+ * Nested groups are drawn with a left rule and indent. Native <select>s are
+ * wrapped so Lynn's chevron replaces the platform arrow. AND/OR is a
+ * radiogroup segmented control whose active segment is filled and bold.
+ *
+ * Component-scoped properties:
+ *   --lynn-qb-control   control height, default 36px
+ */
+
+.lynn-qb {
+  container: lynn-qb / inline-size;
+  --lynn-qb-control: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-md);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  color: var(--lynn-color-text);
+}
+
+.lynn-qb-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+  padding: var(--lynn-space-md);
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+}
+
+.lynn-qb-group-nested {
+  background: var(--lynn-color-card);
+  border-left: 3px solid var(--lynn-color-blue);
+}
+
+.lynn-qb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-qb-bar-end {
+  margin-left: auto;
+}
+
+.lynn-qb-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-qb-empty {
+  margin: 0;
+  padding: var(--lynn-space-md);
+  border: 1px dashed var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font-size: var(--lynn-font-size-metadata);
+  text-align: center;
+}
+
+.lynn-qb-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-qb-rule > .lynn-qb-select {
+  min-width: 0;
+}
+
+.lynn-qb-value {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+  min-width: 0;
+}
+
+/* Wide enough for one line: field, operator, value, remove. */
+@container lynn-qb (min-width: 600px) {
+  .lynn-qb-rule {
+    grid-template-columns: 170px 150px minmax(0, 1fr) auto;
+  }
+  .lynn-qb-value {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+.lynn-qb-and {
+  align-self: center;
+  color: var(--lynn-color-text-muted);
+  font-size: var(--lynn-font-size-metadata);
+}
+
+/* ---------- controls ---------- */
+.lynn-qb-control {
+  width: 100%;
+  height: var(--lynn-qb-control);
+  padding: 0 var(--lynn-space-md);
+  background: var(--lynn-color-bg);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-body);
+  transition: border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-qb-control:hover:not(:disabled) {
+  border-color: var(--lynn-color-border-hover);
+}
+
+.lynn-qb-control:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-qb-control[aria-invalid='true'] {
+  border-color: var(--lynn-color-coral);
+}
+
+.lynn-qb-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lynn-qb-input {
+  flex: 1 1 120px;
+  min-width: 100px;
+}
+
+.lynn-qb-select {
+  position: relative;
+  display: block;
+}
+
+.lynn-qb-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.lynn-qb-select-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--lynn-color-text-secondary);
+}
+
+/* The field label is redundant in a row, so it is visually hidden. */
+.lynn-qb-date {
+  flex: 0 1 180px;
+  min-width: 150px;
+  --lynn-dtfield-height: var(--lynn-qb-control);
+}
+
+.lynn-qb-date .lynn-dtfield-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------- buttons ---------- */
+.lynn-qb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-medium);
+  cursor: pointer;
+  transition: border-color 0.15s var(--lynn-ease), background 0.15s var(--lynn-ease);
+}
+
+.lynn-qb-btn:hover:not(:disabled) {
+  border-color: var(--lynn-color-blue);
+  background: var(--lynn-color-bg);
+}
+
+.lynn-qb-btn-danger:hover:not(:disabled) {
+  border-color: var(--lynn-color-coral);
+  color: var(--lynn-color-coral);
+}
+
+.lynn-qb-btn:focus-visible,
+.lynn-qb-icon-btn:focus-visible,
+.lynn-qb-seg-btn:focus-visible,
+.lynn-qb-chip:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-qb-btn:disabled,
+.lynn-qb-icon-btn:disabled,
+.lynn-qb-seg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lynn-qb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--lynn-qb-control);
+  height: var(--lynn-qb-control);
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+  transition: color 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-qb-icon-btn:hover:not(:disabled) {
+  color: var(--lynn-color-coral);
+  border-color: var(--lynn-color-border-hover);
+}
+
+/* ---------- AND / OR ---------- */
+.lynn-qb-seg {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--lynn-color-bg);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+}
+
+.lynn-qb-seg-btn {
+  height: 24px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--lynn-color-text-secondary);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+  font-weight: var(--lynn-font-weight-medium);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease);
+}
+
+.lynn-qb-seg-btn-on {
+  background: var(--lynn-color-blue);
+  color: var(--lynn-color-bg);
+  font-weight: var(--lynn-font-weight-bold);
+}
+
+/* ---------- any-of chips ---------- */
+.lynn-qb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-xs);
+  padding-top: 3px;
+}
+
+.lynn-qb-chip {
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-pill);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease);
+}
+
+/* On state carries a tick so it is not color alone. */
+.lynn-qb-chip-on {
+  border-color: var(--lynn-color-blue);
+  background: color-mix(in srgb, var(--lynn-color-blue) 18%, transparent);
+  font-weight: var(--lynn-font-weight-semibold);
+}
+
+.lynn-qb-chip-on::before {
+  content: '\2713\00a0';
+}
+
+/* ---------- summary ---------- */
+.lynn-qb-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+  margin: 0;
+  padding: var(--lynn-space-sm) var(--lynn-space-md);
+  background: var(--lynn-color-bg);
+  border: 1px solid var(--lynn-color-border-subtle);
+  border-radius: var(--lynn-radius-sm);
+  font-family: var(--lynn-font-family-mono);
+  font-size: var(--lynn-font-size-code);
+  color: var(--lynn-color-text);
+}
+
+.lynn-qb-summary-label {
+  color: var(--lynn-color-text-secondary);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-section-label);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-qb-control,
+  .lynn-qb-btn,
+  .lynn-qb-icon-btn,
+  .lynn-qb-seg-btn,
+  .lynn-qb-chip {
+    transition: none;
+  }
+}

@@ -5,8 +5,8 @@ import { GradientBackground, } from '../GradientBackground/GradientBackground.js
  * three drifting orbs behind centered eyebrow / heading / subtitle / CTA
  * slots.
  *
- * Ports index.html's richer three-orb hero (blue top-left, indigo
- * bottom-right, emerald mid-right) rather than lynn.html's two-orb demo.
+ * The three orbs are blue (top-left), indigo (bottom-right) and emerald
+ * (mid-right).
  *
  * Usage: one per page, as the opener, and put the signature sweep on one or
  * two words by nesting `ShimmerText` inside `heading` rather than wrapping the
@@ -18,7 +18,7 @@ import { GradientBackground, } from '../GradientBackground/GradientBackground.js
  * Don't: don't turn `radialMask` off while `animated` and `orbs` are on - the
  * vignette is what fades the full-saturation gradient back into `bg` behind
  * the text, and without it the headline sits on a drifting mid-tone with no
- * guaranteed contrast. And don't stack two heroes on one page: it ports a
+ * guaranteed contrast. And don't stack two heroes on one page: it is a
  * full-viewport section, so the second one just pushes the real content
  * another screen down.
  */

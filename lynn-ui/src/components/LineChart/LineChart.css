@@ -1,0 +1,4 @@
+/* LineChart: see chartKit.css. Lynn-designed, not yet validated against product designs. */
+.lynn-chart-line .lynn-chart-svg path {
+  vector-effect: non-scaling-stroke;
+}

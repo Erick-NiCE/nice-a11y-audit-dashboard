@@ -1,0 +1,47 @@
+/*! RecommendedActionCard <- Agentic RecommendedActionCard */
+.lynn-ai-reco {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-lg);
+  padding: 14px 16px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+  background: var(--lynn-color-surface);
+  font-family: var(--lynn-font-family);
+}
+.lynn-ai-reco-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.lynn-ai-reco-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: var(--lynn-letter-spacing-card-title);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-reco-body {
+  margin: 0;
+  font-size: var(--lynn-font-size-body);
+  line-height: 1.55;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-reco .lynn-ai-reco-action {
+  flex-shrink: 0;
+  padding: 9px 20px;
+  font-size: 13px;
+  box-shadow: none;
+}
+@media (max-width: 560px) {
+  .lynn-ai-reco {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lynn-ai-reco .lynn-ai-reco-action {
+    justify-content: center;
+  }
+}

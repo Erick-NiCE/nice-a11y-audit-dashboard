@@ -1,0 +1,186 @@
+/*!
+ * Modal
+ * Lyra's Modal behavior (focus trap, size, error/warning/info/standard
+ * types, optional dismissal routes) in Lynn's own surface: a `--lynn-color-
+ * surface` panel, 16px radius, a soft elevation, and a fade-and-rise enter.
+ *
+ * Component-scoped custom properties:
+ *   --lynn-modal-danger-fill   #d6275f  coral fill for the destructive
+ *                                       confirm button; white on it is 4.9:1
+ *                                       (the coral accent itself is 3.0:1)
+ *   --lynn-modal-tone          accent for the header icon, set per tone
+ */
+
+.lynn-modal-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lynn-space-xl);
+  /* Presses beside the dialog fall through to the scrim. */
+  pointer-events: none;
+}
+
+.lynn-modal {
+  --lynn-modal-danger-fill: #d6275f;
+  --lynn-modal-tone: var(--lynn-color-blue);
+
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: 100%;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-lg);
+  box-shadow: var(--lynn-overlay-shadow);
+  color: var(--lynn-color-text);
+  outline: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity var(--lynn-overlay-dur) var(--lynn-ease),
+    transform var(--lynn-overlay-dur) var(--lynn-ease);
+}
+
+.lynn-modal[data-state='open'] {
+  opacity: 1;
+  transform: none;
+}
+
+.lynn-modal-sm { max-width: 400px; }
+.lynn-modal-md { max-width: 560px; }
+.lynn-modal-lg { max-width: 720px; }
+.lynn-modal-xl { max-width: 960px; }
+.lynn-modal-full {
+  max-width: none;
+  height: 100%;
+}
+
+.lynn-modal-tone-info { --lynn-modal-tone: var(--lynn-color-blue); }
+.lynn-modal-tone-warning { --lynn-modal-tone: var(--lynn-color-teal); }
+.lynn-modal-tone-danger { --lynn-modal-tone: var(--lynn-color-coral); }
+
+/* ---------- header ---------- */
+.lynn-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-xl) var(--lynn-space-xl) var(--lynn-space-md);
+}
+
+.lynn-modal-tone-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--lynn-radius-md);
+  color: var(--lynn-modal-tone);
+  background: color-mix(in srgb, var(--lynn-modal-tone) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lynn-modal-tone) 30%, transparent);
+}
+
+.lynn-modal-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.lynn-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+  color: var(--lynn-color-text);
+  overflow-wrap: anywhere;
+}
+
+.lynn-modal-description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lynn-color-text-secondary);
+}
+
+/* ---------- body ---------- */
+.lynn-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--lynn-space-sm) var(--lynn-space-xl) var(--lynn-space-xl);
+  font-size: var(--lynn-font-size-body);
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text-secondary);
+  overscroll-behavior: contain;
+}
+
+.lynn-modal-body:empty {
+  display: none;
+}
+
+/* ---------- footer ---------- */
+.lynn-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-lg) var(--lynn-space-xl);
+  border-top: 1px solid var(--lynn-color-border);
+}
+
+.lynn-modal-footer-slot {
+  display: inline-flex;
+}
+
+/* Footer buttons sit at dialog scale, not hero-CTA scale. */
+.lynn-modal-footer .lynn-btn {
+  padding: 9px 22px;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.lynn-modal-footer .lynn-btn-secondary {
+  padding: 8px 20px;
+}
+
+.lynn-modal-confirm-danger .lynn-btn-primary {
+  background: var(--lynn-modal-danger-fill);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--lynn-modal-danger-fill) 40%, transparent);
+}
+
+.lynn-modal-confirm-danger .lynn-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--lynn-modal-danger-fill) 88%, #ffffff);
+}
+
+.lynn-modal-footer .lynn-btn:focus-visible {
+  outline: 2px solid var(--lynn-overlay-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .lynn-modal-wrap {
+    padding: var(--lynn-space-md);
+    align-items: flex-end;
+  }
+  .lynn-modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .lynn-modal-footer-slot {
+    display: flex;
+  }
+  .lynn-modal-footer .lynn-btn {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-modal {
+    transition: none;
+    transform: none;
+  }
+}

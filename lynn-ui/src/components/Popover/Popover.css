@@ -1,0 +1,130 @@
+/*!
+ * Popover
+ * Lyra's Popover (click or hover trigger, placement, arrow, max width, title)
+ * as a Lynn surface. Positioned in JS (see overlayKit `useFloating`).
+ *
+ * Component-scoped custom properties:
+ *   --lynn-float-arrow   set from JS; anchor centre along the cross axis
+ */
+
+.lynn-popover-anchor {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.lynn-popover {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 160px;
+  max-width: 320px;
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-md);
+  box-shadow: var(--lynn-overlay-shadow);
+  font-size: 13px;
+  line-height: 1.55;
+  outline: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition:
+    opacity 140ms var(--lynn-ease),
+    transform 140ms var(--lynn-ease);
+}
+
+.lynn-popover[data-side='top'] {
+  transform: translateY(-4px) scale(0.98);
+}
+.lynn-popover[data-side='left'] {
+  transform: translateX(-4px) scale(0.98);
+}
+.lynn-popover[data-side='right'] {
+  transform: translateX(4px) scale(0.98);
+}
+
+.lynn-popover[data-state='open'] {
+  opacity: 1;
+  transform: none;
+}
+
+.lynn-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-sm);
+  padding: var(--lynn-space-md) var(--lynn-space-md) 0 var(--lynn-space-lg);
+}
+
+.lynn-popover-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: -0.1px;
+}
+
+.lynn-popover-close {
+  width: 26px;
+  height: 26px;
+}
+
+.lynn-popover-body {
+  padding: var(--lynn-space-md) var(--lynn-space-lg);
+  color: var(--lynn-color-text-secondary);
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.lynn-popover-header + .lynn-popover-body {
+  padding-top: var(--lynn-space-xs);
+}
+
+/* ---------- arrow ---------- */
+.lynn-popover-arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border-hover);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.lynn-popover[data-side='bottom'] .lynn-popover-arrow {
+  top: -6px;
+  left: var(--lynn-float-arrow, 50%);
+  margin-left: -5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.lynn-popover[data-side='top'] .lynn-popover-arrow {
+  bottom: -6px;
+  left: var(--lynn-float-arrow, 50%);
+  margin-left: -5px;
+  border-left: 0;
+  border-top: 0;
+}
+.lynn-popover[data-side='right'] .lynn-popover-arrow {
+  left: -6px;
+  top: var(--lynn-float-arrow, 50%);
+  margin-top: -5px;
+  border-right: 0;
+  border-top: 0;
+}
+.lynn-popover[data-side='left'] .lynn-popover-arrow {
+  right: -6px;
+  top: var(--lynn-float-arrow, 50%);
+  margin-top: -5px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-popover {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,82 @@
+/* FilterBar. Lynn-designed from the Agentic FilterBar, not yet validated against product designs. */
+.lynn-filterbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-sm);
+  font-family: var(--lynn-font-family);
+}
+.lynn-filterbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+}
+.lynn-filterbar-search {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+.lynn-filterbar-dd {
+  /* Dropdown fills its row by default (width: 100%), which would stack every
+     filter on its own line. In a filter bar they sit side by side. */
+  width: auto;
+  flex: 0 1 200px;
+  min-width: 150px;
+}
+.lynn-filterbar-applied {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+}
+.lynn-filterbar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  background: color-mix(in srgb, var(--lynn-color-blue) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lynn-color-blue) 40%, transparent);
+  border-radius: var(--lynn-radius-pill);
+  color: var(--lynn-color-text);
+  font-size: 12px;
+}
+.lynn-filterbar-chip-name {
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-filterbar-chip-x {
+  display: inline-flex;
+  padding: 3px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+}
+.lynn-filterbar-chip-x:hover {
+  color: var(--lynn-color-text);
+  background: color-mix(in srgb, var(--lynn-color-text) 12%, transparent);
+}
+.lynn-filterbar-chip-x:focus-visible,
+.lynn-filterbar-clear:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+.lynn-filterbar-clear {
+  padding: 3px 6px;
+  background: none;
+  border: none;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lynn-filterbar-clear:hover {
+  color: var(--lynn-color-text);
+}
+.lynn-filterbar-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}

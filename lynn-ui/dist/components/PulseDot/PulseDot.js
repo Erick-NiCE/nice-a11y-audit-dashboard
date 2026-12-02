@@ -2,8 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 /**
  * `lynn/motion/pulse`
  *
- * A status dot with an expanding-ring pulse, ported from roadmap.html's
- * `.phase-dot.active` / `@keyframes pulse`.
+ * A status dot with an expanding-ring pulse.
  *
  * Usage: for a genuinely live indicator, and pass `label` so the state has
  * words - with a label the dot and text are wrapped together and your `style`

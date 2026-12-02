@@ -1,0 +1,56 @@
+/* Breadcrumb. Lynn-designed, not yet validated against product designs. */
+.lynn-breadcrumb {
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  min-width: 0;
+}
+.lynn-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-breadcrumb-li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.lynn-breadcrumb-item {
+  padding: 2px 4px;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  text-decoration: none;
+}
+a.lynn-breadcrumb-item:hover {
+  color: var(--lynn-color-text);
+  text-decoration: underline;
+}
+.lynn-breadcrumb-current {
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-breadcrumb-sep {
+  flex: none;
+  color: var(--lynn-color-text-muted);
+}
+.lynn-breadcrumb-more {
+  display: inline-flex;
+  padding: 2px 6px;
+  background: none;
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+}
+.lynn-breadcrumb-more:hover {
+  color: var(--lynn-color-text);
+}
+a.lynn-breadcrumb-item:focus-visible,
+.lynn-breadcrumb-more:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}

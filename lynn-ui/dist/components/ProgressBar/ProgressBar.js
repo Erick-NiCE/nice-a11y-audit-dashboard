@@ -1,7 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 /**
- * The linear progress track, ported from the plugin's `.progress-bar-bg` /
- * `.progress-bar-fill`, plus its separate indeterminate top-of-tab bar.
+ * The linear progress track, with a separate indeterminate sliding bar.
  *
  * Usage: determinate by default - pass `value` (clamped to `0..max`) and set
  * `max` for any scale that is not a percentage. Switch to `indeterminate` for

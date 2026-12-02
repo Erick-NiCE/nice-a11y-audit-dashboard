@@ -1,0 +1,54 @@
+/*! HandoffBanner: Lynn-designed, not yet validated against product designs */
+.lynn-ai-handoff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lynn-space-md) var(--lynn-space-lg);
+  padding: 12px 16px;
+  background: var(--lynn-ai-surface);
+}
+.lynn-ai-handoff-connected {
+  border-color: color-mix(in srgb, var(--lynn-color-emerald) 45%, transparent);
+}
+.lynn-ai-handoff-parties {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-handoff-agent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: 50%;
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-lynn);
+}
+.lynn-ai-handoff-arrow {
+  display: inline-flex;
+}
+.lynn-ai-handoff-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 200px;
+}
+.lynn-ai-handoff-title {
+  font-weight: var(--lynn-font-weight-bold);
+}
+.lynn-ai-handoff-reason {
+  font-size: 13px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-handoff-actions {
+  display: flex;
+  gap: var(--lynn-space-sm);
+}
+.lynn-ai-handoff .lynn-ai-handoff-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+  box-shadow: none;
+}

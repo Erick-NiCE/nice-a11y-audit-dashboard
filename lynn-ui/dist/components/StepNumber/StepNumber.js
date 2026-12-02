@@ -2,19 +2,17 @@ import { jsx as _jsx } from "react/jsx-runtime";
 /**
  * A numbered circle.
  *
- * The shared atom behind `Stepper`'s own badges and the five independent
- * numbered-circle lists elsewhere on the site, which are all this same disc at
- * a different diameter and fill.
+ * The shared atom behind `Stepper`'s badges, and usable on its own for any
+ * numbered-circle list: the same disc at a different diameter and fill.
  *
  * Decorative by default: the number is a visual index that the surrounding
  * ordered list or step title already conveys, so it is hidden from assistive
  * tech rather than read out twice.
  *
  * Usage: the defaults (`size="lg"`, `fill="gradient"`, `color="electric-blue"`)
- * reproduce install-guide's flagship badge exactly, which is also what
- * `Stepper` renders. Drop to `tint` at `xs`/`sm`/`md` for the lighter inline
- * numbered lists elsewhere on the site, or `solid` for marketplace's flat
- * disc. `n` is a node, so `'01'` and `<IconCheck />` work as well as `3`.
+ * give the flagship 52px gradient badge, which is also what
+ * `Stepper` renders. Drop to `tint` at `xs`/`sm`/`md` for lighter inline
+ * numbered lists, or `solid` for a flat disc. `n` is a node, so `'01'` and `<IconCheck />` work as well as `3`.
  *
  * Don't: don't let it be the only place the order lives - the span is
  * `aria-hidden`, so a bare row of these is an unordered list to a screen

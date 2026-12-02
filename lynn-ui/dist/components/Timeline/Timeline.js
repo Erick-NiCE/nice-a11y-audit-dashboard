@@ -3,12 +3,10 @@ import { Avatar } from '../Avatar/Avatar.js';
 import { Badge } from '../Badge/Badge.js';
 import { PulseDot } from '../PulseDot/PulseDot.js';
 /**
- * The roadmap's vertical phase timeline.
- *
- * Ported from roadmap.html's `.timeline` / `.phase` / `.card` family - the
- * site's single richest pattern. The connecting rule is the container's own
- * gradient pseudo-element, so phases can be added and removed without any
- * per-phase line bookkeeping.
+ * A vertical phase timeline for roadmaps: a dot gutter on the left, each
+ * phase with a header, description and a grid of item cards. The connecting
+ * rule is a gradient line drawn by the container itself, so phases can be
+ * added and removed without any per-phase line bookkeeping.
  *
  * Usage: a container only - put `Phase` children in it, in reading order, and
  * the vertical rule draws itself down the dot gutter however many there are.
@@ -23,7 +21,7 @@ export function Timeline(props) {
     const classes = ['lynn-timeline', className].filter(Boolean).join(' ');
     return (_jsx("div", { className: classes, style: style, children: children }));
 }
-/** How long each pulsing state's loop runs, in seconds. Source values. */
+/** How long each pulsing state's loop runs, in seconds. */
 const PULSE_DURATION = {
     active: 2,
     next: 2.5,
@@ -59,9 +57,8 @@ export function Phase(props) {
  * a description, and any of a status badge, tag chips, an assignee stack and
  * a footer of named approval gates.
  *
- * Usage: `accentColor` is any CSS color for the 3px left stripe and is how the
- * roadmap codes items by tool (blue audit, emerald convert, lynn handoff, teal
- * parity) - feed it `designTokens.color.accent[...]`. `people` and each
+ * Usage: `accentColor` is any CSS color for the 3px left stripe and is how a
+ * roadmap codes items by category (for example blue, emerald, lynn, teal) - feed it `designTokens.color.accent[...]`. `people` and each
  * `gates[].people` take initials and render as `sm` / `xs` `Avatar` stacks.
  * `highlight` is the blue-tinted "this one" treatment; use it on at most one
  * card per phase.

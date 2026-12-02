@@ -2,9 +2,8 @@ import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-run
 /**
  * A color-key row.
  *
- * `dot` is roadmap.html's `.legend` / `.legend-item` / `.legend-dot`; `pill`
- * is the-suite.html's `.legend-pill` + `.legend-desc` pairing, where the key
- * *is* the badge being explained rather than a swatch beside it.
+ * `dot` is a swatch beside the label; `pill` makes the key *be* the badge
+ * being explained, with an optional description.
  *
  * Usage: `variant="dot"` when the legend explains colors used elsewhere (a
  * `Timeline`'s phase dots, a chart), `pill` when the thing being explained is

@@ -1,0 +1,42 @@
+/*! AttentionItem <- Agentic AttentionItem */
+.lynn-ai-attn {
+  list-style: none;
+  border-top: 1px solid var(--lynn-color-border-subtle);
+}
+.lynn-ai-attn:first-child {
+  border-top: 0;
+}
+.lynn-ai-attn-row {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-md);
+  padding: 12px 4px;
+  font-family: var(--lynn-font-family);
+}
+.lynn-ai-attn-tag {
+  flex: 0 0 88px;
+  display: flex;
+}
+.lynn-ai-attn-text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--lynn-font-size-body);
+  line-height: 1.5;
+  color: var(--lynn-color-text);
+}
+.lynn-ai-attn .lynn-ai-attn-action {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .lynn-ai-attn-row {
+    flex-wrap: wrap;
+  }
+  .lynn-ai-attn-tag {
+    flex-basis: auto;
+  }
+  .lynn-ai-attn-text {
+    flex-basis: 100%;
+    order: 3;
+  }
+}

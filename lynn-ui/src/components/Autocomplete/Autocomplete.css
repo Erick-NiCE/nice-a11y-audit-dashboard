@@ -1,0 +1,10 @@
+/*!
+ * Autocomplete - the input is `.lynn-control`; the suggestion popup reuses
+ * Select's `.lynn-select-popup` and `.lynn-listbox*` rules, so only the wrapper
+ * is defined here.
+ */
+.lynn-autocomplete {
+  position: relative;
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}

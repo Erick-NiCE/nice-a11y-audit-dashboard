@@ -1,0 +1,116 @@
+/*!
+ * Slider - a native range input with its chrome removed. The track is a
+ * gradient: blue up to --lynn-slider-pct (set inline by the component), the
+ * theme's border color after it. The thumb is a white disc with a blue ring so
+ * it is findable on both dark and light grounds.
+ *
+ * RangeSlider repeats the thumb rules (it cannot share them: its inputs ignore the
+ * pointer except on the thumbs).
+ *
+ * Component-scoped properties: --lynn-slider-pct (set by the component),
+ * --lynn-slider-track-h (default 4px), --lynn-slider-thumb (default 18px).
+ */
+.lynn-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-md);
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-slider-input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lynn-slider-input:focus {
+  outline: none;
+}
+
+/* ----- track ----- */
+.lynn-slider-input::-webkit-slider-runnable-track {
+  height: var(--lynn-slider-track-h, 4px);
+  border-radius: var(--lynn-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--lynn-color-blue) var(--lynn-slider-pct),
+    var(--lynn-color-border-hover) var(--lynn-slider-pct)
+  );
+}
+.lynn-slider-input::-moz-range-track {
+  height: var(--lynn-slider-track-h, 4px);
+  border-radius: var(--lynn-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--lynn-color-blue) var(--lynn-slider-pct),
+    var(--lynn-color-border-hover) var(--lynn-slider-pct)
+  );
+}
+
+/* ----- thumb ----- */
+.lynn-slider-input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--lynn-slider-thumb, 18px);
+  height: var(--lynn-slider-thumb, 18px);
+  margin-top: calc((var(--lynn-slider-track-h, 4px) - var(--lynn-slider-thumb, 18px)) / 2);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lynn-color-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s var(--lynn-ease);
+}
+.lynn-slider-input::-moz-range-thumb {
+  width: calc(var(--lynn-slider-thumb, 18px) - 4px);
+  height: calc(var(--lynn-slider-thumb, 18px) - 4px);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lynn-color-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s var(--lynn-ease);
+}
+
+.lynn-slider-input:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+.lynn-slider-input:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+.lynn-slider-input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 3px;
+}
+.lynn-slider-input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 3px;
+}
+
+.lynn-slider-value {
+  flex-shrink: 0;
+  min-width: 3ch;
+  text-align: right;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lynn-color-text);
+}
+
+.lynn-slider-disabled {
+  opacity: 0.5;
+}
+.lynn-slider-disabled .lynn-slider-input {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-slider-input::-webkit-slider-thumb,
+  .lynn-slider-input::-moz-range-thumb {
+    transition: none;
+  }
+}

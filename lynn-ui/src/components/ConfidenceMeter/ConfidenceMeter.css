@@ -1,0 +1,43 @@
+/*! ConfidenceMeter: Lynn-designed, not yet validated against product designs */
+.lynn-ai-conf {
+  --lynn-conf-color: var(--lynn-color-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.lynn-ai-conf-high { --lynn-conf-color: var(--lynn-color-emerald); }
+.lynn-ai-conf-medium { --lynn-conf-color: var(--lynn-color-blue); }
+.lynn-ai-conf-low { --lynn-conf-color: var(--lynn-color-coral); }
+.lynn-ai-conf-bar {
+  display: inline-flex;
+  gap: 3px;
+}
+.lynn-ai-conf-seg {
+  width: 18px;
+  height: 8px;
+  border-radius: var(--lynn-radius-pill);
+  background: var(--lynn-color-border-hover);
+  transition: background 0.4s var(--lynn-ease);
+}
+.lynn-ai-conf-seg.is-on {
+  background: var(--lynn-conf-color);
+}
+.lynn-ai-conf-text {
+  display: flex;
+  flex-direction: column;
+}
+.lynn-ai-conf-word {
+  font-weight: var(--lynn-font-weight-bold);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-conf-pct {
+  font-weight: var(--lynn-font-weight-medium);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-conf-basis {
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}

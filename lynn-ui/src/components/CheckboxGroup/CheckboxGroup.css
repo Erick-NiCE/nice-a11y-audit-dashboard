@@ -1,0 +1,13 @@
+/*! CheckboxGroup - layout only; each Checkbox draws itself. */
+.lynn-checkbox-group {
+  display: flex;
+  gap: 10px;
+}
+.lynn-checkbox-group-vertical {
+  flex-direction: column;
+}
+.lynn-checkbox-group-horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}

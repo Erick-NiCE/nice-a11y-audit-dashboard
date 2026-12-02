@@ -29,9 +29,8 @@ export interface TabPanelsProps {
   /** Divide the full available width evenly between tabs. */
   stretch?: boolean;
   /**
-   * Wraps the tab row in dashboard.html's `.section-nav` chrome: a `surface`
-   * strip with a bottom hairline and 10px/20px padding, with the panel
-   * indented to match. Defaults on, which is what the source does. Turn it
+   * Wraps the tab row in a bar: a `surface` strip with a bottom hairline and
+   * 10px/20px padding, with the panel indented to match. Defaults on. Turn it
    * off to sit the row directly on the page background.
    */
   bar?: boolean;
@@ -50,18 +49,17 @@ const ActivePanelContext = createContext<string | null>(null);
 /**
  * A tab row wired to sibling panels.
  *
- * Ported from dashboard.html's `.section-nav` / `.nav-btn` / `.section-panel`
- * trio (and the click handler at the bottom of that file). The button row is
- * the `Tabs` primitive - this pair only adds the switching, so there is one
- * segmented control in the system rather than two.
+ * The button row is the `Tabs` primitive - this pair only adds the
+ * switching, so there is one segmented control in the system rather than
+ * two.
  *
  * Controlled, like `Tabs` itself: hold `activeId` in the caller so a deep
  * link, a "next" button or a keyboard shortcut can all drive the same state.
  *
  * Usage: every `tab.id` needs a `TabPanel` with the matching `id`, and the
  * active id reaches the panels through context so they can sit anywhere inside
- * the tree. `bar` is on by default and wraps the row in dashboard.html's
- * `.section-nav` chrome; turn it off to sit the tabs directly on the page
+ * the tree. `bar` is on by default and wraps the row in a `surface`
+ * strip with a bottom hairline; turn it off to sit the tabs directly on the page
  * background. The row is a real `Tabs` in `tablist` semantics, so arrow keys
  * already walk it.
  *
@@ -137,8 +135,7 @@ export interface TabPanelProps {
 /**
  * One panel of a `TabPanels` group.
  *
- * Inactive panels stay mounted and hidden, matching `.section-panel`'s
- * `display: none` - a half-filled form or a scrolled table in a background
+ * Inactive panels stay mounted and hidden (`display: none`) - a half-filled form or a scrolled table in a background
  * panel survives a trip through the other tabs.
  *
  * Usage: `id` has to match its tab's `id`, and it is written straight onto the

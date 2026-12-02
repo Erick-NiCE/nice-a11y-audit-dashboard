@@ -16,8 +16,7 @@ export interface CopyButtonProps {
 /**
  * A real copy-to-clipboard button.
  *
- * The shape is the plugin's `btn-icon-label` clipboard button (a 13px
- * clipboard glyph beside a short verb), built on the real `Button`. The
+ * A 13px clipboard glyph beside a short verb, built on `Button`. The
  * confirmation goes through `useToast()`, so a `<ToastViewport />` has to be
  * mounted for anything to be seen - without one the copy still happens
  * silently.

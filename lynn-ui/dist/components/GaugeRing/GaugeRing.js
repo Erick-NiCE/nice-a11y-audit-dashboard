@@ -1,9 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
 /**
- * The radial gauge, ported from the plugin's `.score-ring`: a dim track
- * circle plus a `stroke-dasharray`-clipped arc, with the SVG rotated -90deg
- * so the arc starts at 12 o'clock.
+ * The radial gauge: a dim track circle plus a filled arc that starts at
+ * 12 o'clock.
  *
  * The arc animates from empty to `value` once on mount - the fill is the
  * whole point of the ring, and a gauge that is simply *there* at its final
@@ -14,7 +13,7 @@ import { useEffect, useState } from 'react';
  * over it, so a dial that is only ever read still answers to being touched.
  *
  * Usage: `size` is the only dimension you normally set - `thickness` derives
- * from it (`size / 11`, the source's 10-at-110 ratio) and so does the radius,
+ * from it (`size / 11`) and so does the radius,
  * so one number rescales the whole dial. Use `format` when the raw count
  * matters more than the percentage the ring communicates by shape
  * (`format={(value) => value}`), and set `max` for any scale that is not 0-100.

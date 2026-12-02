@@ -1,0 +1,89 @@
+/*! AskBar <- Agentic AskBar */
+.lynn-ai-askbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 10px 16px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-lg);
+  background: var(--lynn-color-surface);
+  font-family: var(--lynn-font-family);
+  transition: border-color 0.4s var(--lynn-ease), box-shadow 0.4s var(--lynn-ease);
+}
+.lynn-ai-askbar:focus-within {
+  border-color: color-mix(in srgb, var(--lynn-color-blue) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lynn-color-blue) 16%, transparent);
+}
+.lynn-ai-askbar-input {
+  width: 100%;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+.lynn-ai-askbar-input::placeholder {
+  color: var(--lynn-color-text-muted);
+}
+/* the bar itself shows focus (outline moves to the wrapper) */
+.lynn-ai-askbar-input:focus-visible {
+  outline: none;
+}
+.lynn-ai-askbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-sm);
+}
+.lynn-ai-askbar-select {
+  max-width: 220px;
+  padding: 5px 10px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-pill);
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: var(--lynn-font-weight-semibold);
+  cursor: pointer;
+}
+.lynn-ai-askbar-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lynn-ai-gradient);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s var(--lynn-ease), opacity 0.4s var(--lynn-ease),
+    box-shadow 0.4s var(--lynn-ease);
+}
+.lynn-ai-askbar-send:hover:not(:disabled) {
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--lynn-color-blue) 45%, transparent);
+}
+.lynn-ai-askbar-send:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.lynn-ai-askbar-send:disabled {
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-text-muted);
+  cursor: not-allowed;
+}
+.lynn-ai-askbar-send:focus-visible {
+  outline: 2px solid var(--lynn-ai-focus);
+  outline-offset: 2px;
+}
+.lynn-ai-askbar-stop {
+  background: var(--lynn-color-text);
+  color: var(--lynn-color-bg);
+}

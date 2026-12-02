@@ -4,12 +4,9 @@ export interface ButtonProps {
     /** Button label. */
     children: ReactNode;
     /**
-     * `primary` - solid blue pill with a glow shadow and magnetic drift
-     * (index.html's `.btn-primary`).
-     * `secondary` - translucent 12px-radius fill (wings-2026.html's
-     * `.btn-secondary`, the only real precedent for this variant).
-     * `ghost` - bare text whose icon gap expands 6px to 10px on hover
-     * (the-suite.html's `.roadmap-link`).
+     * `primary` - solid blue pill with a glow shadow and magnetic drift.
+     * `secondary` - translucent 12px-radius fill.
+     * `ghost` - bare text whose icon gap expands 6px to 10px on hover.
      */
     variant?: ButtonVariant;
     /** Leading glyph or icon node, rendered before the label. */
@@ -40,8 +37,8 @@ export interface ButtonProps {
      */
     glow?: boolean;
     /**
-     * Pointer-following drift. Defaults on for `primary` (matching the live
-     * site, where only primary actions are magnetic) and off for the others.
+     * Pointer-following drift. Defaults on for `primary` and off for the
+     * others.
      */
     magnetic?: boolean;
     /** Native hover tooltip. */

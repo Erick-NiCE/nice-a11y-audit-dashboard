@@ -1,0 +1,188 @@
+/*!
+ * SidePanel
+ * Lyra's Side-Panel modes (overlay, push/persistent, resizable, left or right
+ * edge) in Lynn's surface. `overlay` is a modal drawer over a scrim; `inline`
+ * is a non-modal region that animates its own width in the layout flow.
+ *
+ * Component-scoped custom properties:
+ *   --lynn-sidepanel-width   set from JS; the panel's current width
+ */
+
+.lynn-sidepanel {
+  display: flex;
+  flex-direction: column;
+  width: var(--lynn-sidepanel-width, 420px);
+  max-width: 100%;
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  outline: none;
+  position: relative;
+}
+
+/* ---------- overlay: slides over the scrim ---------- */
+.lynn-sidepanel-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  max-width: calc(100% - 24px);
+  box-shadow: var(--lynn-overlay-shadow);
+  transition: transform var(--lynn-overlay-dur) var(--lynn-ease);
+}
+
+.lynn-sidepanel-overlay.lynn-sidepanel-right {
+  right: 0;
+  border-left: 1px solid var(--lynn-color-border);
+  transform: translateX(100%);
+}
+
+.lynn-sidepanel-overlay.lynn-sidepanel-left {
+  left: 0;
+  border-right: 1px solid var(--lynn-color-border);
+  transform: translateX(-100%);
+}
+
+.lynn-sidepanel-overlay[data-state='open'] {
+  transform: none;
+}
+
+/* ---------- inline: part of the layout ---------- */
+.lynn-sidepanel-inline {
+  flex-shrink: 0;
+  align-self: stretch;
+  opacity: 0;
+  transition:
+    opacity var(--lynn-overlay-dur) var(--lynn-ease);
+}
+
+.lynn-sidepanel-inline.lynn-sidepanel-right {
+  border-left: 1px solid var(--lynn-color-border);
+}
+
+.lynn-sidepanel-inline.lynn-sidepanel-left {
+  border-right: 1px solid var(--lynn-color-border);
+}
+
+.lynn-sidepanel-inline[data-state='open'] {
+  opacity: 1;
+}
+
+/* ---------- header, body, footer ---------- */
+.lynn-sidepanel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-xl) var(--lynn-space-xl) var(--lynn-space-md);
+  border-bottom: 1px solid var(--lynn-color-border-subtle);
+}
+
+.lynn-sidepanel-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.lynn-sidepanel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.lynn-sidepanel-description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-sidepanel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--lynn-space-lg) var(--lynn-space-xl);
+  font-size: var(--lynn-font-size-body);
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text-secondary);
+  overscroll-behavior: contain;
+}
+
+.lynn-sidepanel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-lg) var(--lynn-space-xl);
+  border-top: 1px solid var(--lynn-color-border);
+}
+
+.lynn-sidepanel-footer .lynn-btn {
+  padding: 9px 22px;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.lynn-sidepanel-footer .lynn-btn-secondary {
+  padding: 8px 20px;
+}
+
+/* ---------- resize handle ---------- */
+.lynn-sidepanel-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.lynn-sidepanel-right .lynn-sidepanel-resize {
+  left: -5px;
+}
+
+.lynn-sidepanel-left .lynn-sidepanel-resize {
+  right: -5px;
+}
+
+.lynn-sidepanel-resize::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  background: transparent;
+  border-radius: 2px;
+  transition: background 0.15s var(--lynn-ease);
+}
+
+.lynn-sidepanel-resize:hover::after,
+.lynn-sidepanel-resize:active::after {
+  background: var(--lynn-color-blue);
+}
+
+.lynn-sidepanel-resize:focus-visible {
+  outline: none;
+}
+
+.lynn-sidepanel-resize:focus-visible::after {
+  background: var(--lynn-color-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lynn-color-blue) 30%, transparent);
+}
+
+@media (max-width: 600px) {
+  .lynn-sidepanel-overlay {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-sidepanel-overlay,
+  .lynn-sidepanel-inline,
+  .lynn-sidepanel-resize::after {
+    transition: none;
+  }
+}

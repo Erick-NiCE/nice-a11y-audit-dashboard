@@ -1,0 +1,57 @@
+/*! NumberField - `.lynn-control` with minus and plus steppers flanking a centered number. */
+.lynn-numberfield {
+  display: inline-flex;
+  width: auto;
+  min-width: 140px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.lynn-numberfield-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lynn-numberfield-unit {
+  flex-shrink: 0;
+  padding-right: 4px;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-numberfield-step {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--lynn-color-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease);
+}
+
+.lynn-numberfield-step:first-child {
+  border-right: 1px solid var(--lynn-color-border);
+}
+.lynn-numberfield-step:last-child {
+  border-left: 1px solid var(--lynn-color-border);
+}
+
+.lynn-numberfield-step:hover:not(:disabled) {
+  background: var(--lynn-color-card);
+  color: var(--lynn-color-text);
+}
+
+.lynn-numberfield-step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-numberfield-step {
+    transition: none;
+  }
+}

@@ -1,0 +1,216 @@
+/*!
+ * Shared chart styles (BarChart, LineChart, AreaChart, DonutChart, Heatmap,
+ * Funnel, Sparkline). Lynn-designed, not yet validated against product
+ * designs. Colors are `--lynn-color-*` only; series colors come from the
+ * palette set in chartKit.tsx.
+ */
+.lynn-chart {
+  --lynn-chart-tip-bg: var(--lynn-color-surface);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-md);
+  min-width: 0;
+  font-family: var(--lynn-font-family);
+  color: var(--lynn-color-text);
+}
+
+.lynn-chart-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lynn-chart-title {
+  font-size: 14px;
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-chart-desc {
+  font-size: var(--lynn-font-size-metadata);
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-chart-body {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-xl);
+  min-width: 0;
+}
+.lynn-chart-plot {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.lynn-chart-svg {
+  display: block;
+  overflow: visible;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-chart-grid {
+  stroke: var(--lynn-color-border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.lynn-chart-baseline {
+  stroke: var(--lynn-color-border-hover);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.lynn-chart-tick {
+  fill: var(--lynn-color-text-secondary);
+  font-size: 11px;
+}
+.lynn-chart-value {
+  fill: var(--lynn-color-text);
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-semibold);
+}
+
+/* ---------- datum focus ---------- */
+.lynn-chart [data-datum] {
+  outline: none;
+  cursor: default;
+}
+.lynn-chart [data-datum]:focus-visible .lynn-chart-ring,
+.lynn-chart [data-datum]:focus-visible.lynn-chart-ring {
+  stroke: var(--lynn-color-text);
+  stroke-width: 2.5;
+}
+.lynn-chart-ring {
+  fill: none;
+  stroke: transparent;
+  pointer-events: none;
+}
+.lynn-chart-mark {
+  transition: opacity 0.2s var(--lynn-ease);
+}
+.lynn-chart-svg:has([data-datum]:hover, [data-datum]:focus-visible) .lynn-chart-mark {
+  opacity: 0.55;
+}
+.lynn-chart-svg [data-datum]:hover .lynn-chart-mark,
+.lynn-chart-svg [data-datum]:focus-visible .lynn-chart-mark {
+  opacity: 1;
+}
+
+/* ---------- tooltip ---------- */
+.lynn-chart-tip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 10px));
+  min-width: 120px;
+  max-width: 220px;
+  padding: 8px 10px;
+  background: var(--lynn-chart-tip-bg);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-size: 12px;
+  pointer-events: none;
+}
+.lynn-chart-tip-title {
+  margin-bottom: 4px;
+  font-weight: var(--lynn-font-weight-semibold);
+}
+.lynn-chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-chart-tip-label {
+  flex: 1;
+}
+.lynn-chart-tip-value {
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- loading / empty ---------- */
+.lynn-chart-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lynn-space-sm);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font-size: 13px;
+}
+.lynn-chart-empty {
+  border: 1px dashed var(--lynn-color-border-hover);
+}
+.lynn-chart-loading {
+  overflow: hidden;
+  background: var(--lynn-color-border-subtle);
+}
+.lynn-chart-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--lynn-color-text) 8%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: lynn-chart-shimmer 1.6s linear infinite;
+}
+@keyframes lynn-chart-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---------- legend ---------- */
+.lynn-chart-legend {
+  justify-content: flex-start;
+}
+
+/* ---------- screen-reader table ---------- */
+.lynn-chart-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.lynn-chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-chart-table caption {
+  padding-bottom: var(--lynn-space-xs);
+  text-align: left;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-chart-table th,
+.lynn-chart-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--lynn-color-border-subtle);
+  text-align: left;
+  font-weight: var(--lynn-font-weight-regular);
+}
+.lynn-chart-table thead th {
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-chart-table.lynn-chart-sr caption,
+.lynn-chart-table.lynn-chart-sr th,
+.lynn-chart-table.lynn-chart-sr td {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-chart-mark { transition: none; }
+  .lynn-chart-shimmer { animation: none; }
+}

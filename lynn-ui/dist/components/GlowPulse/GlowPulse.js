@@ -2,8 +2,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 /**
  * `lynn/motion/glow-pulse`
  *
- * A breathing purple/blue box-shadow halo around its children, ported from
- * `nice-effects.css`'s `.nice-glow-pulse` (3s ease-in-out infinite).
+ * A breathing purple/blue box-shadow halo around its children (3s ease-in-out loop).
  *
  * Usage: one instance per screen, around the single element you want the eye
  * pulled to - a live `Badge`, a primary CTA, the one card that changed. There

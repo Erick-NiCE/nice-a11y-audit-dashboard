@@ -4,8 +4,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
  *
  * `<Badge>Beta</Badge>` alone is a complete blue-tinted pill.
  *
- * Usage: reach for `status` when the label is one of the thirteen real site
- * states (roadmap phases, score grades, lifecycle pills) and `tone` for
+ * Usage: reach for `status` when the label is one of the thirteen
+ * statuses (roadmap phases, score grades, lifecycle pills) and `tone` for
  * anything else. `bordered` adds the 20%-accent outline the Figma / Chrome /
  * both target badges use. The system convention for a Superpowers/MCP-only
  * feature is `tone="lynn"` with `icon={<IconBolt />}`.

@@ -1,0 +1,35 @@
+/*! Message <- Agentic Message */
+.lynn-ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--lynn-font-family);
+  font-size: 15px;
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-msg-user {
+  align-items: flex-end;
+}
+.lynn-ai-msg-user .lynn-ai-msg-body {
+  max-width: min(85%, 560px);
+  padding: 10px 16px;
+  border: 1px solid var(--lynn-color-border);
+  border-radius: 20px 20px 6px 20px;
+  background: var(--lynn-color-card);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lynn-ai-msg-assistant {
+  align-items: flex-start;
+}
+.lynn-ai-msg-assistant .lynn-ai-msg-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-md);
+  width: 100%;
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 2px solid transparent;
+  border-image: var(--lynn-ai-gradient) 1;
+}

@@ -4,7 +4,7 @@ import { Button } from '../Button/Button.js';
 /**
  * The large narrative walkthrough panel.
  *
- * Ported from wings-2026.html's `.walk-panel` family: a 24px-radius panel lit
+ * A 24px-radius panel lit
  * by two opposite-corner radial glows over the `card` fill, a gradient stripe
  * along its top edge, then an uppercase pill, a heading, a body capped at
  * 620px, and a row of actions.
@@ -12,7 +12,7 @@ import { Button } from '../Button/Button.js';
  * Usage: one panel per step of a walkthrough, and let the `actions` row be the
  * hand-off - the first action defaults to `primary` and the rest to
  * `secondary`, so a two-action panel needs no `variant` at all. `body` takes
- * markup for the source's bold clauses, and anything richer (a step list, a
+ * markup for bold clauses, and anything richer (a step list, a
  * figure, a nested `CodeBlock`) goes in `children`, which renders below the
  * actions. `accentGradient` re-tints only the 2px top stripe.
  *

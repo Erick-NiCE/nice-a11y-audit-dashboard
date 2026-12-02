@@ -5,9 +5,8 @@ import { jsx as _jsx } from "react/jsx-runtime";
  * Usage: pass `ariaLabel` with the person's full name whenever the initials
  * stand for someone - it switches the span to `role="img"` and stops a screen
  * reader spelling out "E, M". Leave `gradient` unset and it follows the
- * source's own convention: filled at `lg`, flat below it. `Timeline`'s
- * `RoadmapItemCard` builds its assignee and gate stacks out of this at `sm`
- * and `xs`.
+ * size: filled at `lg`, flat below it. Use `sm` for assignee stacks and `xs`
+ * inside chips.
  *
  * Don't: don't pass more than two characters - all three sizes are fixed
  * 14/22/36px discs with no overflow handling, so a third letter clips. And

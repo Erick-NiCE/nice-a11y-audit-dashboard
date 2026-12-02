@@ -1,0 +1,105 @@
+/*! AgentPlan: Lynn-designed, not yet validated against product designs */
+.lynn-ai-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.lynn-ai-plan-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lynn-space-md);
+}
+.lynn-ai-plan-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-plan-summary {
+  font-size: 12px;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-plan-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-ai-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}
+.lynn-ai-step + .lynn-ai-step {
+  border-top: 1px solid var(--lynn-color-border-subtle);
+}
+.lynn-ai-step-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-bold);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-step-done .lynn-ai-step-mark {
+  border-color: var(--lynn-color-emerald);
+  background: color-mix(in srgb, var(--lynn-color-emerald) 16%, transparent);
+  color: var(--lynn-color-emerald);
+}
+.lynn-ai-step-active .lynn-ai-step-mark {
+  border-color: var(--lynn-color-blue);
+  background: color-mix(in srgb, var(--lynn-color-blue) 14%, transparent);
+}
+.lynn-ai-step-failed .lynn-ai-step-mark {
+  border-color: var(--lynn-color-coral);
+  background: color-mix(in srgb, var(--lynn-color-coral) 14%, transparent);
+  color: var(--lynn-color-coral);
+}
+.lynn-ai-step-skipped .lynn-ai-step-mark {
+  border-style: dashed;
+}
+.lynn-ai-step-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.lynn-ai-step-title {
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-step-pending .lynn-ai-step-title,
+.lynn-ai-step-skipped .lynn-ai-step-title {
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-step-skipped .lynn-ai-step-title {
+  text-decoration: line-through;
+}
+.lynn-ai-step-detail {
+  font-size: 12px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-step-status {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-bold);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-step-failed .lynn-ai-step-status {
+  color: var(--lynn-color-coral);
+}
+.lynn-ai-step-done .lynn-ai-step-status {
+  color: var(--lynn-color-emerald);
+}

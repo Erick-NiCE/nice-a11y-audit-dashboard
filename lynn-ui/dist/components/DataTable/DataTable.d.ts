@@ -8,7 +8,14 @@ export interface DataTableColumn {
     /** Adds the sort affordance to this header. */
     sortable?: boolean;
     align?: DataTableAlign;
+    /** Fixed width (any CSS length) for this column. */
+    width?: string;
+    /** Lets the column be hidden from its menu and the Columns picker. Default true. */
+    hideable?: boolean;
+    /** Start hidden (when `columnMenu` is on). Seeded once. */
+    defaultHidden?: boolean;
 }
+export type DataTableDensity = 'compact' | 'comfortable' | 'spacious';
 /** One row. Values may be anything `renderCell` knows how to draw. */
 export type DataTableRow = Record<string, unknown>;
 export interface DataTableSort {
@@ -35,19 +42,43 @@ export interface DataTableProps {
     ariaLabel?: string;
     /** Shown in place of the body when `rows` is empty. */
     emptyText?: ReactNode;
+    /** Controlled sort. Pass with `onSortChange`; `null` means unsorted. */
+    sort?: DataTableSort | null;
+    onSortChange?: (sort: DataTableSort | null) => void;
+    /** Row spacing: `compact` (dense), `comfortable` (default) or `spacious`. */
+    density?: DataTableDensity;
+    /** Pin the header while the body scrolls. Needs `maxHeight`. */
+    stickyHeader?: boolean;
+    /** Height cap (any CSS length) after which the body scrolls. Pairs with `stickyHeader`. */
+    maxHeight?: string | number;
+    /** Adds a checkbox column. Selection is keyed by `rowKey`. */
+    selectable?: boolean;
+    /** Controlled selection (row keys). */
+    selectedKeys?: string[];
+    /** Initial selection when uncontrolled. */
+    defaultSelectedKeys?: string[];
+    onSelectionChange?: (keys: string[]) => void;
+    /** Accessible name for one row's checkbox. Default "Select row N". */
+    rowLabel?: (row: DataTableRow, index: number) => string;
+    /** Adds a per-column menu (sort, hide) and a toolbar Columns picker. */
+    columnMenu?: boolean;
+    /** Title shown at the start of the toolbar. */
+    title?: ReactNode;
+    /** Toolbar content at the end (search, `Button`s). Setting any toolbar prop shows the toolbar. */
+    toolbar?: ReactNode;
+    /** Shown in the toolbar in place of the title while rows are selected. */
+    bulkActions?: ReactNode;
+    /** Skeleton rows in place of the body. */
+    loading?: boolean;
+    /** How many skeleton rows to draw while `loading`. Default 5. */
+    loadingRows?: number;
     className?: string;
     style?: CSSProperties;
 }
 /**
- * The dashboard's sortable table.
- *
- * Ported from dashboard.html's `.table-wrap` CSS and its `sortTable()`, with
- * one deliberate change: the header cycles through three states
- * (unsorted -> ascending -> descending -> unsorted) rather than the source's
- * two. The source could never return to its original order once a column had
- * been clicked, and the `⇅` glyph it renders for an unsorted column only ever
- * appeared before the first click - the third state is what that glyph was
- * already promising.
+ * A sortable table. The header cycles through three states (unsorted ->
+ * ascending -> descending -> unsorted), so a column can always return to the
+ * original order; the `⇅` glyph marks an unsorted column.
  *
  * Usage: mark `sortable` only on the columns that are actually worth sorting,
  * since each one turns its header into a button. `renderCell` is the hook for
@@ -56,6 +87,18 @@ export interface DataTableProps {
  * (the `<table>` has no caption) and `emptyText` for the zero-row case; pass
  * `rowKey` as soon as the caller reorders or filters `rows`, because the
  * default key is the index.
+ *
+ * Additions (covers Lyra's Grid; Lynn-designed, not yet validated against
+ * product designs): `density`, `stickyHeader` with
+ * `maxHeight`, row `selectable` with a select-all checkbox that goes
+ * indeterminate, a `columnMenu` (per-column sort and hide, plus a Columns
+ * picker), a `toolbar` row with a live "N selected" state and `bulkActions`,
+ * `loading` skeleton rows, and an optional controlled `sort`. Sort and
+ * selection changes are announced in a polite live region.
+ *
+ * Usage (additions): turn on `selectable` only when there is a bulk action to
+ * take, pair `stickyHeader` with a `maxHeight`, and give `rowKey` a stable id
+ * whenever `selectable` is on, since selection is stored by key.
  *
  * Don't: don't treat `defaultSort` as a controlled prop - it seeds the sort
  * state once on mount, so changing it later does nothing without remounting

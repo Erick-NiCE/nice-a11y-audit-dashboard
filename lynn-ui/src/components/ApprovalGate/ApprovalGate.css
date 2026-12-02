@@ -1,0 +1,95 @@
+/*! ApprovalGate: Lynn-designed, not yet validated against product designs */
+.lynn-ai-gate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-md);
+  padding: 16px 18px;
+  border-left: 3px solid var(--lynn-color-lynn);
+}
+.lynn-ai-gate-risk-high {
+  border-left-color: var(--lynn-color-coral);
+}
+.lynn-ai-gate-approved {
+  border-left-color: var(--lynn-color-emerald);
+}
+.lynn-ai-gate-rejected {
+  border-left-color: var(--lynn-color-text-muted);
+}
+.lynn-ai-gate-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lynn-space-md);
+}
+.lynn-ai-gate-icon {
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--lynn-color-lynn);
+}
+.lynn-ai-gate-heading {
+  flex: 1;
+  min-width: 0;
+}
+.lynn-ai-gate-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-extrabold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-gate-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: var(--lynn-letter-spacing-card-title);
+}
+.lynn-ai-gate-desc {
+  margin: 0;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-gate-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--lynn-color-border-subtle);
+  border-radius: var(--lynn-radius-sm);
+  background: var(--lynn-color-border-subtle);
+}
+.lynn-ai-gate-detail {
+  padding: 8px 12px;
+  background: var(--lynn-color-bg);
+}
+.lynn-ai-gate-detail dt {
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-gate-detail dd {
+  margin: 2px 0 0;
+  font-weight: var(--lynn-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.lynn-ai-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+}
+.lynn-ai-gate .lynn-ai-gate-btn {
+  padding: 9px 22px;
+  font-size: 13px;
+  box-shadow: none;
+}
+.lynn-ai-gate-outcome {
+  margin: 0;
+  font-weight: var(--lynn-font-weight-semibold);
+  color: var(--lynn-color-text);
+}
+.lynn-ai-gate-outcome:focus-visible {
+  outline: 2px solid var(--lynn-ai-focus);
+  outline-offset: 2px;
+}
+.lynn-ai-gate-outcome:empty {
+  display: none;
+}

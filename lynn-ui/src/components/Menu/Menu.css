@@ -1,0 +1,162 @@
+/*!
+ * Menu
+ * Lyra's Menu (single and multi-level, keyboard nav) as a Lynn surface.
+ *
+ * Component-scoped custom properties: none beyond the shared overlay kit.
+ */
+
+.lynn-menu-anchor {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.lynn-menu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 6px;
+  overflow-y: auto;
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-md);
+  box-shadow: var(--lynn-overlay-shadow);
+  font-size: 13px;
+  line-height: 1.4;
+  outline: none;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  transition:
+    opacity 120ms var(--lynn-ease),
+    transform 120ms var(--lynn-ease);
+}
+
+.lynn-menu[data-side='top'] {
+  transform: translateY(4px) scale(0.98);
+}
+.lynn-menu[data-state='open'] {
+  opacity: 1;
+  transform: none;
+}
+
+.lynn-menu-row {
+  display: block;
+}
+
+.lynn-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: var(--lynn-color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s var(--lynn-ease);
+}
+
+.lynn-menu-item:hover,
+.lynn-menu-item:focus,
+.lynn-menu-item-open {
+  background: var(--lynn-color-card);
+  outline: none;
+}
+
+/* Focus must be visible without relying on the fill alone. */
+.lynn-menu-item:focus-visible {
+  outline: 2px solid var(--lynn-overlay-focus);
+  outline-offset: -2px;
+}
+
+.lynn-menu-item[aria-disabled='true'] {
+  color: var(--lynn-color-text-muted);
+  cursor: not-allowed;
+}
+
+.lynn-menu-item[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.lynn-menu-item-danger {
+  color: var(--lynn-color-coral);
+}
+
+.lynn-menu-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-menu-item-danger .lynn-menu-mark {
+  color: inherit;
+}
+
+.lynn-menu-radio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lynn-menu-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lynn-menu-label-text {
+  white-space: nowrap;
+}
+
+.lynn-menu-desc {
+  font-size: 11px;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-menu-shortcut {
+  margin-left: var(--lynn-space-lg);
+  font-family: var(--lynn-font-family-mono);
+  font-size: 11px;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-menu-chevron {
+  display: inline-flex;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-menu-separator {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--lynn-color-border);
+}
+
+.lynn-menu-label {
+  padding: 8px 10px 4px;
+  font-size: 11px;
+  font-weight: var(--lynn-font-weight-semibold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--lynn-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-menu,
+  .lynn-menu-item {
+    transition: none;
+    transform: none;
+  }
+}

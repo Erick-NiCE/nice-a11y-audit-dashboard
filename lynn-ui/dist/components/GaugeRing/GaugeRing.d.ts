@@ -5,9 +5,9 @@ export interface GaugeRingProps {
     value: number;
     /** The value that reads as a full ring. */
     max?: number;
-    /** Outer square size in px. 110 is the plugin's audit-score ring. */
+    /** Outer square size in px. Default 110. */
     size?: number;
-    /** Ring width in px. Defaults to `size / 11`, the source's 10-at-110 ratio. */
+    /** Ring width in px. Defaults to `size / 11` (10px at the default 110). */
     thickness?: number;
     /** Accent used by the filled arc. */
     tone?: AccentColor;
@@ -25,9 +25,8 @@ export interface GaugeRingProps {
     style?: CSSProperties;
 }
 /**
- * The radial gauge, ported from the plugin's `.score-ring`: a dim track
- * circle plus a `stroke-dasharray`-clipped arc, with the SVG rotated -90deg
- * so the arc starts at 12 o'clock.
+ * The radial gauge: a dim track circle plus a filled arc that starts at
+ * 12 o'clock.
  *
  * The arc animates from empty to `value` once on mount - the fill is the
  * whole point of the ring, and a gauge that is simply *there* at its final
@@ -38,7 +37,7 @@ export interface GaugeRingProps {
  * over it, so a dial that is only ever read still answers to being touched.
  *
  * Usage: `size` is the only dimension you normally set - `thickness` derives
- * from it (`size / 11`, the source's 10-at-110 ratio) and so does the radius,
+ * from it (`size / 11`) and so does the radius,
  * so one number rescales the whole dial. Use `format` when the raw count
  * matters more than the percentage the ring communicates by shape
  * (`format={(value) => value}`), and set `max` for any scale that is not 0-100.

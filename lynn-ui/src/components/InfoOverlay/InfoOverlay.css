@@ -1,0 +1,43 @@
+/*!
+ * InfoOverlay
+ * Lyra's Info-Overlay (loading, empty, no results, error, no permission
+ * laid over a region) on top of Lynn's EmptyState.
+ *
+ * Component-scoped custom properties:
+ *   --lynn-infooverlay-scrim   the cover's backdrop, derived from the
+ *                              surface colour so it follows every theme
+ */
+
+.lynn-infooverlay {
+  --lynn-infooverlay-scrim: color-mix(in srgb, var(--lynn-color-surface) 88%, transparent);
+  box-sizing: border-box;
+}
+
+.lynn-infooverlay-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: var(--lynn-infooverlay-scrim);
+  backdrop-filter: blur(2px);
+  animation: lynn-infooverlay-in 0.2s var(--lynn-ease);
+}
+
+.lynn-infooverlay-flow {
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes lynn-infooverlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-infooverlay-cover {
+    animation: none;
+  }
+}

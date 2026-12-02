@@ -2,8 +2,7 @@ import { createElement } from 'react';
 /**
  * `lynn/motion/shimmer`
  *
- * A gradient text-clip sweep across white -> blue -> lynn -> emerald,
- * ported verbatim from lynn.html's `.gradient-word`.
+ * A gradient text-clip sweep across white -> blue -> lynn -> emerald.
  *
  * The keyframe is intentionally `linear`, not `--lynn-ease`: this is a
  * continuous ambient loop, which the design system explicitly exempts from
@@ -16,7 +15,7 @@ import { createElement } from 'react';
  * matters - `as` defaults to `span` for exactly that. Use `as="h2"` / `"h3"`
  * only when the shimmer *is* the whole heading, and remember Lynn's rule that
  * every heading is weight 700+, which this component does not set for you.
- * `duration` slows or quickens the sweep; 4s is the source value.
+ * `duration` slows or quickens the sweep; default is 4s.
  *
  * Don't: don't run it over a paragraph or a long heading - it is a
  * `background-clip: text` gradient sweeping on a loop, so every glyph is

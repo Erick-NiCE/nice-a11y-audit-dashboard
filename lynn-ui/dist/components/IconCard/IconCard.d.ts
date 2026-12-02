@@ -6,9 +6,8 @@ export interface IconCardProps {
     title: ReactNode;
     description?: ReactNode;
     /**
-     * `vertical` - icon above the text (index.html's `.pillar-card`, the
-     * roomiest of the real copies).
-     * `horizontal` - icon beside the text (the-suite.html's `.sp-card`).
+     * `vertical` - icon above the text (the roomier layout).
+     * `horizontal` - icon beside the text.
      */
     layout?: IconCardLayout;
     /** Footer row, separated by a hairline rule. */
@@ -23,12 +22,8 @@ export interface IconCardProps {
 /**
  * The generic "icon + title + description" card.
  *
- * One component for the six independent near-duplicates of this shape
- * (`.pillar-card`, `.sp-card`, `.score-card`, `.tip-card`, ...). The two
- * layouts are the only real structural difference between them; the rest was
- * per-page drift in padding and type scale, resolved here toward the
- * homepage's `.pillar-card` (vertical) and the-suite's `.sp-card`
- * (horizontal).
+ * Two layouts, `vertical` and `horizontal`, with a fixed padding and type
+ * scale for each.
  *
  * Usage: `vertical` for a pillar grid of three or four equal tiles,
  * `horizontal` for a list of rows where the icon is a marker beside the text.

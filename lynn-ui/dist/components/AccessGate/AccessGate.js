@@ -2,24 +2,19 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { useEffect, useId, useRef, useState } from 'react';
 import { Spinner } from '../Spinner/Spinner.js';
 import { IconLock } from '../../icons/icons.js';
-/** The Teams glyph the real gate ships, inlined so the default needs no asset. */
+/** The Teams glyph used by default, inlined so the default needs no asset. */
 function TeamsIcon() {
     return (_jsx("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": "true", children: _jsx("path", { d: "M20 2H8a2 2 0 00-2 2v2H4a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-2h2a2 2 0 002-2V4a2 2 0 00-2-2zM4 20V8h12v12H4zm16-4h-2V8a2 2 0 00-2-2H8V4h12v12z", fill: "currentColor" }) }));
 }
-/** Matches the real gate's 0.4s fade plus the 20ms it allows for. */
+/** The 0.4s fade plus a 20ms allowance. */
 const FADE_MS = 420;
 const SHAKE_MS = 400;
 /**
- * The site-wide login modal.
+ * A full-screen login modal.
  *
- * One component for what the site currently ships twice - `site-gate.css` /
- * `site-gate.js` (canonical, used on nearly every page) and roadmap.html's
- * hand-rolled `.gate-*` copy, which had drifted on the divider color, the
- * input padding and three text alphas. This is the canonical version.
- *
- * Deliberately does no password checking of its own: the real gate's
- * comparison is client-side and readable in source, so the code lives with
- * the caller and this component only reports what was typed.
+ * Deliberately does no password checking of its own: the caller validates the
+ * code and owns the unlocked state; this component only reports what was
+ * typed.
  *
  * Usage: fully caller-driven. Compare inside `onSubmit` (it hands you the code
  * already `.trim().toLowerCase()`d), set `error` to a message to reject, and
@@ -95,9 +90,9 @@ export function AccessGate(props) {
                             .filter(Boolean)
                             .join(' '), type: "password", value: code, placeholder: inputPlaceholder, autoComplete: "off", "aria-label": inputPlaceholder, "aria-invalid": error ? true : undefined, onChange: (event) => setCode(event.target.value), 
                         // The form's submit button already makes Enter work in a real
-                        // browser; site-gate.js binds the key explicitly anyway, and so
-                        // does this - implicit submission is the one thing headless
-                        // drivers and password managers routinely fail to trigger.
+                        // browser; the key is bound explicitly anyway - implicit
+                        // submission is the one thing headless drivers and password
+                        // managers routinely fail to trigger.
                         onKeyDown: (event) => {
                             if (event.key !== 'Enter')
                                 return;

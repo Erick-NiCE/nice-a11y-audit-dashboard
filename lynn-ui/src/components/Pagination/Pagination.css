@@ -1,0 +1,75 @@
+/* Pagination. Lynn-designed, not yet validated against product designs. */
+.lynn-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-md);
+  font-family: var(--lynn-font-family);
+  font-size: 13px;
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-pagination-summary {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.lynn-pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-md);
+}
+.lynn-pagination-size {
+  min-width: 130px;
+}
+.lynn-pagination-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lynn-pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), color 0.15s var(--lynn-ease);
+}
+.lynn-pagination-btn:hover:not(:disabled):not(.lynn-pagination-current) {
+  background: color-mix(in srgb, var(--lynn-color-text) 8%, transparent);
+  color: var(--lynn-color-text);
+}
+.lynn-pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lynn-pagination-btn:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+.lynn-pagination-current {
+  background: color-mix(in srgb, var(--lynn-color-blue) 18%, transparent);
+  border-color: var(--lynn-color-blue);
+  color: var(--lynn-color-text);
+  font-weight: var(--lynn-font-weight-bold);
+  cursor: default;
+}
+.lynn-pagination-gap {
+  min-width: 20px;
+  text-align: center;
+  color: var(--lynn-color-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lynn-pagination-btn { transition: none; }
+}

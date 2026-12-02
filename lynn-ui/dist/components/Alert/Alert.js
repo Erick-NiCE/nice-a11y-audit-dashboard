@@ -2,15 +2,13 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 /**
  * A tinted callout box.
  *
- * One component for the eight independent re-implementations of the same
- * shape site-wide (`.note-box`, `.tip-box`, `.warn-box`, `.callout`, ...):
- * icon on the left, text on the right, accent-tinted background with a
+ * Icon on the left, text on the right, accent-tinted background with a
  * matching border.
  *
  * Usage: pick the `variant` by intent, never by hue - `warning` is teal here
  * because Lynn has no amber, and a caller who reasons in colors will pick the
  * wrong one. `title` is the bold accent-colored first clause; `compact` drops
- * to the roadmap's tighter 6px/11px scale for a callout living inside another
+ * to the tighter 6px/11px scale for a callout living inside another
  * card.
  *
  * Don't: don't use it for a transient confirmation - it has no dismiss, no

@@ -1,0 +1,142 @@
+/*!
+ * Chip - pill token. Resting: `card` fill, hairline border. Selected: tone
+ * fill with a check. The remove button is its own hit target inside the pill.
+ *
+ * Component-scoped properties: --lynn-chip-accent, --lynn-chip-ink.
+ */
+.lynn-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-pill);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  font-weight: var(--lynn-font-weight-medium);
+  transition: background 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease),
+    color 0.15s var(--lynn-ease);
+}
+
+.lynn-chip-md {
+  min-height: 28px;
+  font-size: 13px;
+}
+.lynn-chip-sm {
+  min-height: 22px;
+  font-size: var(--lynn-font-size-metadata);
+}
+
+.lynn-chip-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  align-self: stretch;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+}
+.lynn-chip-sm .lynn-chip-main {
+  padding: 0 9px;
+}
+.lynn-chip-removable .lynn-chip-main {
+  padding-right: 4px;
+}
+
+button.lynn-chip-main {
+  cursor: pointer;
+}
+
+.lynn-chip-icon,
+.lynn-chip-check {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.lynn-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lynn-chip-selectable:hover:not(.lynn-chip-disabled):not(.lynn-chip-selected) {
+  border-color: var(--lynn-chip-accent);
+}
+
+.lynn-chip-selected {
+  background: var(--lynn-chip-accent);
+  border-color: var(--lynn-chip-accent);
+  color: var(--lynn-chip-ink);
+}
+
+.lynn-chip-invalid {
+  border-color: var(--lynn-color-coral);
+}
+
+.lynn-chip-main:focus-visible,
+.lynn-chip-remove:focus-visible {
+  outline: 2px solid var(--lynn-chip-accent);
+  outline-offset: 2px;
+}
+
+.lynn-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 4px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), opacity 0.15s var(--lynn-ease);
+}
+
+.lynn-chip-remove:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--lynn-color-border-hover);
+}
+
+.lynn-chip-selected .lynn-chip-remove:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.lynn-chip-disabled {
+  opacity: 0.5;
+}
+.lynn-chip-disabled .lynn-chip-main,
+.lynn-chip-disabled .lynn-chip-remove {
+  cursor: not-allowed;
+}
+
+/* ---------- tones ---------- */
+.lynn-chip-tone-blue { --lynn-chip-accent: var(--lynn-color-blue); --lynn-chip-ink: #fff; }
+.lynn-chip-tone-electric-blue { --lynn-chip-accent: var(--lynn-color-electric-blue); --lynn-chip-ink: #fff; }
+.lynn-chip-tone-indigo { --lynn-chip-accent: var(--lynn-color-indigo); --lynn-chip-ink: #fff; }
+.lynn-chip-tone-emerald { --lynn-chip-accent: var(--lynn-color-emerald); --lynn-chip-ink: #21212b; }
+.lynn-chip-tone-teal { --lynn-chip-accent: var(--lynn-color-teal); --lynn-chip-ink: #21212b; }
+.lynn-chip-tone-coral { --lynn-chip-accent: var(--lynn-color-coral); --lynn-chip-ink: #fff; }
+.lynn-chip-tone-lynn { --lynn-chip-accent: var(--lynn-color-lynn); --lynn-chip-ink: #21212b; }
+
+[data-lynn-theme='light'] .lynn-chip-tone-emerald,
+[data-lynn-theme='light'] .lynn-chip-tone-teal,
+[data-lynn-theme='light'] .lynn-chip-tone-lynn {
+  --lynn-chip-ink: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-chip,
+  .lynn-chip-remove {
+    transition: none;
+  }
+}

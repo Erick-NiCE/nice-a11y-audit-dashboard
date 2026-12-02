@@ -1,0 +1,238 @@
+/*!
+ * TransferList
+ * -------------------------------------------------------------
+ * Two panes and a column of move buttons. Native checkboxes are restyled with
+ * `appearance: none` so the checked and indeterminate marks are real
+ * shapes (a tick, a dash), and they take the theme's `--lynn-color-bg` for the
+ * mark so contrast holds in all three themes.
+ *
+ * Component-scoped properties:
+ *   --lynn-transfer-pane   min pane width, default 200px
+ */
+
+.lynn-transfer {
+  --lynn-transfer-pane: 200px;
+  display: flex;
+  align-items: stretch;
+  gap: var(--lynn-space-md);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  color: var(--lynn-color-text);
+}
+
+.lynn-transfer-pane {
+  flex: 1 1 var(--lynn-transfer-pane);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-md);
+  overflow: hidden;
+}
+
+.lynn-transfer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-sm);
+  padding: var(--lynn-space-sm) var(--lynn-space-md);
+  border-bottom: 1px solid var(--lynn-color-border-subtle);
+}
+
+.lynn-transfer-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+  cursor: pointer;
+}
+
+.lynn-transfer-title {
+  font-weight: var(--lynn-font-weight-semibold);
+}
+
+.lynn-transfer-count {
+  font-size: var(--lynn-font-size-metadata);
+  color: var(--lynn-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lynn-transfer-search {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+  margin: var(--lynn-space-sm) var(--lynn-space-sm) 0;
+  padding: 0 var(--lynn-space-sm);
+  background: var(--lynn-color-bg);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-transfer-search:focus-within {
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-transfer-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--lynn-color-text);
+  font-family: inherit;
+  font-size: var(--lynn-font-size-metadata);
+}
+
+.lynn-transfer-search-input::placeholder {
+  color: var(--lynn-color-text-muted);
+}
+
+.lynn-transfer-list {
+  flex: 1;
+  margin: 0;
+  padding: var(--lynn-space-xs);
+  list-style: none;
+  overflow-y: auto;
+}
+
+.lynn-transfer-item {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+  padding: 6px var(--lynn-space-sm);
+  border-radius: var(--lynn-radius-xs);
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease);
+}
+
+.lynn-transfer-item:hover {
+  background: var(--lynn-color-card);
+}
+
+.lynn-transfer-item-disabled {
+  color: var(--lynn-color-text-muted);
+  cursor: not-allowed;
+}
+
+.lynn-transfer-empty {
+  padding: var(--lynn-space-xl) var(--lynn-space-md);
+  text-align: center;
+  font-size: var(--lynn-font-size-metadata);
+  color: var(--lynn-color-text-muted);
+}
+
+/* ---------- checkbox ---------- */
+.lynn-transfer-check {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: var(--lynn-color-bg);
+  border: 1.5px solid var(--lynn-color-border-hover);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease), border-color 0.15s var(--lynn-ease);
+}
+
+.lynn-transfer-check:checked,
+.lynn-transfer-check:indeterminate {
+  background: var(--lynn-color-blue);
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-transfer-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--lynn-color-bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lynn-transfer-check:indeterminate::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--lynn-color-bg);
+}
+
+.lynn-transfer-check:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+.lynn-transfer-check:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- move buttons ---------- */
+.lynn-transfer-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-transfer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  cursor: pointer;
+  transition: border-color 0.15s var(--lynn-ease), background 0.15s var(--lynn-ease);
+}
+
+.lynn-transfer-btn:hover:not(:disabled) {
+  border-color: var(--lynn-color-blue);
+  background: var(--lynn-color-card);
+}
+
+.lynn-transfer-btn:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+.lynn-transfer-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .lynn-transfer {
+    flex-direction: column;
+  }
+  .lynn-transfer-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .lynn-transfer-btn svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-transfer-item,
+  .lynn-transfer-check,
+  .lynn-transfer-btn {
+    transition: none;
+  }
+}

@@ -19,7 +19,7 @@ export interface FeaturePanelProps {
     /** Uppercase pill above the heading. */
     badge?: ReactNode;
     heading: ReactNode;
-    /** Narrative body. Pass markup to keep the source's bold clauses. */
+    /** Narrative body. Pass markup for bold clauses. */
     body?: ReactNode;
     /**
      * The action row. Taken as data rather than as nodes so every action is
@@ -28,7 +28,7 @@ export interface FeaturePanelProps {
      */
     actions?: FeaturePanelAction[];
     /**
-     * Any CSS gradient for the 2px top stripe. Defaults to the source's real
+     * Any CSS gradient for the 2px top stripe. Defaults to a
      * `blue -> indigo -> emerald` sweep.
      */
     accentGradient?: string;
@@ -42,7 +42,7 @@ export interface FeaturePanelProps {
 /**
  * The large narrative walkthrough panel.
  *
- * Ported from wings-2026.html's `.walk-panel` family: a 24px-radius panel lit
+ * A 24px-radius panel lit
  * by two opposite-corner radial glows over the `card` fill, a gradient stripe
  * along its top edge, then an uppercase pill, a heading, a body capped at
  * 620px, and a row of actions.
@@ -50,7 +50,7 @@ export interface FeaturePanelProps {
  * Usage: one panel per step of a walkthrough, and let the `actions` row be the
  * hand-off - the first action defaults to `primary` and the rest to
  * `secondary`, so a two-action panel needs no `variant` at all. `body` takes
- * markup for the source's bold clauses, and anything richer (a step list, a
+ * markup for bold clauses, and anything richer (a step list, a
  * figure, a nested `CodeBlock`) goes in `children`, which renders below the
  * actions. `accentGradient` re-tints only the 2px top stripe.
  *

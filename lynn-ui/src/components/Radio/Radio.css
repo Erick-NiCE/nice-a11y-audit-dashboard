@@ -1,0 +1,103 @@
+/*!
+ * Radio - native input kept (hidden over the dot) so arrow-key roving and the
+ * single tab stop are the browser's. Selected: blue ring with a filled center,
+ * so it reads by shape as well as color.
+ */
+.lynn-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+  font-family: var(--lynn-font-family);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lynn-radio-input {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lynn-radio-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--lynn-color-surface);
+  border: 1.5px solid var(--lynn-color-text-secondary);
+  border-radius: 50%;
+  transition: border-color 0.15s var(--lynn-ease), background 0.15s var(--lynn-ease);
+}
+
+.lynn-radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--lynn-color-blue);
+  transform: scale(0);
+  transition: transform 0.15s var(--lynn-ease);
+}
+
+.lynn-radio:hover .lynn-radio-input:not(:disabled) + .lynn-radio-dot {
+  border-color: var(--lynn-color-text);
+}
+
+.lynn-radio-input:checked + .lynn-radio-dot {
+  border-color: var(--lynn-color-blue);
+}
+
+.lynn-radio-input:checked + .lynn-radio-dot::after {
+  transform: scale(1);
+}
+
+.lynn-radio-input:focus-visible + .lynn-radio-dot {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 2px;
+}
+
+.lynn-radio-invalid .lynn-radio-dot {
+  border-color: var(--lynn-color-coral);
+}
+.lynn-radio-invalid .lynn-radio-dot::after {
+  background: var(--lynn-color-coral);
+}
+.lynn-radio-invalid .lynn-radio-input:focus-visible + .lynn-radio-dot {
+  outline-color: var(--lynn-color-coral);
+}
+
+.lynn-radio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lynn-radio-label {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lynn-color-text);
+}
+
+.lynn-radio-desc {
+  font-size: var(--lynn-font-size-metadata);
+  line-height: 1.4;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-radio-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-radio-dot,
+  .lynn-radio-dot::after {
+    transition: none;
+  }
+}

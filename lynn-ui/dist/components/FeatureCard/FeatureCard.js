@@ -3,20 +3,18 @@ import { Badge } from '../Badge/Badge.js';
 /**
  * The rich icon-tile feature card.
  *
- * Ported from the-suite.html's `.tool-card` family, which is the fullest of
- * the three verbatim copies (the-suite / roadmap / index) - it is the only
- * one carrying the `.tool-why` accent-quote block.
+ * Icon tile, name, an accent-quote block, a bullet list, tags and a status
+ * pill.
  *
- * `density="compact"` covers tools.html's smaller `.suite-card` /
- * `.mcp-card` / `.skill-card` grid, which is the same card at a tighter
- * scale with the icon tile dropped, rather than a separate component.
+ * `density="compact"` is the same card at a tighter scale with the icon tile
+ * dropped, for dense grids.
  *
  * Usage: `iconGradient` and `accentColor` are raw CSS values forwarded as
  * `--lynn-t-gradient` / `--lynn-t-color`, so build them out of
  * `designTokens.color.accent[...]` rather than a fresh hex, and keep the two
  * in the same accent family - the gradient fills the tile and the flat color
  * tints the bullet dots, the quote rule and the hover ring. `whyText` takes
- * markup so the source's "Why use it:" bold clause survives. Give the card an
+ * markup so a bold lead-in such as "Why use it:" survives. Give the card an
  * `id` when a `DocRail` section link should jump to it.
  *
  * Don't: don't pass `statusVariant` without `status` - the footer badge only

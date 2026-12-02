@@ -1,0 +1,21 @@
+/*!
+ * InlineNotice
+ * Composition over Alert: the tint, icon slot and type come from Alert; this
+ * file only adds the corner close button and the room it needs.
+ */
+
+.lynn-notice {
+  position: relative;
+}
+
+.lynn-notice-closable .lynn-alert {
+  padding-right: 48px;
+}
+
+.lynn-notice-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+}

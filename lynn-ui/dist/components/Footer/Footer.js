@@ -32,7 +32,7 @@ const DEFAULT_COLUMNS = [
 ];
 /**
  * The Lynn site footer: a top border, the wordmark, and a three-column link
- * grid. Ported directly from theme.css's already-centralized `.site-footer`.
+ * grid.
  *
  * Behind the content sits a faint dot lattice that lights up under the
  * pointer (and under a finger): `usePointerGrid` writes the pointer position
@@ -41,14 +41,14 @@ const DEFAULT_COLUMNS = [
  * disables itself under `prefers-reduced-motion`.
  *
  * Usage: one per page, last in the tree. Column `title`s are real headings
- * rendered visually hidden - the source footer shows no headings, but a screen
+ * rendered visually hidden - the footer shows no headings, but a screen
  * reader still needs the grouping - so write them as labels ("Product",
  * "Reference"), not as decoration. Mark the current page's link `active` to
  * get the blue treatment and `aria-current="page"`.
  *
- * Don't: don't ship the default `columns` outside this site - they are the
- * marketing site's own relative `./*.html` paths, so in any other app every
- * link 404s. Pass your own `columns` and `logo` instead.
+ * Don't: don't ship the default `columns` or `logo` in another app - they are
+ * placeholders for the Suite's own site (relative page links), so anywhere
+ * else every link 404s. Pass your own `columns` and `logo` instead.
  */
 export function Footer(props) {
     const { logo, columns = DEFAULT_COLUMNS, ariaLabel = 'Footer', className, style, } = props;

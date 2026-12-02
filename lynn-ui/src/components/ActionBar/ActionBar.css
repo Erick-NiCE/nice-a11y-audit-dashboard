@@ -1,0 +1,105 @@
+/*!
+ * ActionBar
+ * Lyra's Action-Bar (a bar that announces a state and offers a button, e.g.
+ * Stop) in Lynn's surface, with inline and floating placement.
+ *
+ * Component-scoped custom properties:
+ *   --lynn-actionbar-accent   the tone's edge colour
+ */
+
+.lynn-actionbar {
+  --lynn-actionbar-accent: var(--lynn-color-border-hover);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-lg);
+  padding: 10px 14px 10px 18px;
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  border: 1px solid var(--lynn-color-border);
+  border-left: 3px solid var(--lynn-actionbar-accent);
+  border-radius: var(--lynn-radius-md);
+  font-family: var(--lynn-font-family);
+  font-size: var(--lynn-font-size-body);
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.22s var(--lynn-ease),
+    transform 0.22s var(--lynn-ease);
+}
+
+.lynn-actionbar[data-state='open'] {
+  opacity: 1;
+  transform: none;
+}
+
+.lynn-actionbar-info { --lynn-actionbar-accent: var(--lynn-color-blue); }
+.lynn-actionbar-success { --lynn-actionbar-accent: var(--lynn-color-emerald); }
+.lynn-actionbar-danger { --lynn-actionbar-accent: var(--lynn-color-coral); }
+
+.lynn-actionbar-floating {
+  position: fixed;
+  left: 50%;
+  bottom: var(--lynn-space-xl);
+  z-index: 900;
+  max-width: calc(100vw - 32px);
+  box-shadow: var(--lynn-shadow-raised);
+  translate: -50% 0;
+}
+
+.lynn-actionbar-message {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--lynn-font-weight-medium);
+}
+
+.lynn-actionbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-actionbar-actions .lynn-btn {
+  padding: 7px 18px;
+  font-size: 13px;
+  justify-content: center;
+}
+
+.lynn-actionbar-actions .lynn-btn-secondary {
+  padding: 6px 16px;
+}
+
+.lynn-actionbar-dismiss {
+  width: 28px;
+  height: 28px;
+}
+
+.lynn-actionbar-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .lynn-actionbar {
+    flex-wrap: wrap;
+  }
+  .lynn-actionbar-message {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-actionbar {
+    transition: none;
+    transform: none;
+  }
+}

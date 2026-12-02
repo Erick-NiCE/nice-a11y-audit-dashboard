@@ -11,9 +11,8 @@ export interface SkeletonProps {
  * The loading placeholder: a column of shimmering rows, shown while a list's
  * real content is still being computed.
  *
- * Ported from the plugin's `.skeleton-list` / `.skeleton-row`, which exists
- * for exactly one reason worth repeating here - it renders *immediately*, so
- * a slow scan reads as "working" rather than "broken".
+ * It renders *immediately*, so a slow load reads as "working" rather than
+ * "broken".
  *
  * Usage: render it in place of the list while the real rows are still coming,
  * and set `rows` to the count you expect so the layout does not jump when they

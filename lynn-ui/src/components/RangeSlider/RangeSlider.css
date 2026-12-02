@@ -1,0 +1,123 @@
+/*!
+ * RangeSlider - two transparent native range inputs over one drawn rail. The
+ * inputs ignore the pointer except on their thumbs, so each thumb is draggable
+ * independently. Thumb look matches Slider.
+ *
+ * Component-scoped properties: --lynn-slider-track-h, --lynn-slider-thumb
+ * (same names and defaults as Slider).
+ */
+.lynn-rangeslider {
+  display: flex;
+  align-items: center;
+  gap: var(--lynn-space-md);
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-rangeslider-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+
+.lynn-rangeslider-rail,
+.lynn-rangeslider-fill {
+  position: absolute;
+  top: 50%;
+  height: var(--lynn-slider-track-h, 4px);
+  transform: translateY(-50%);
+  border-radius: var(--lynn-radius-pill);
+}
+
+.lynn-rangeslider-rail {
+  left: 0;
+  right: 0;
+  background: var(--lynn-color-border-hover);
+}
+
+.lynn-rangeslider-fill {
+  background: var(--lynn-color-blue);
+}
+
+.lynn-rangeslider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lynn-rangeslider-input:focus {
+  outline: none;
+}
+
+.lynn-rangeslider-input-top {
+  z-index: 2;
+}
+
+.lynn-rangeslider-input::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 24px;
+}
+.lynn-rangeslider-input::-moz-range-track {
+  background: transparent;
+  height: 24px;
+}
+
+.lynn-rangeslider-input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
+  cursor: pointer;
+  width: var(--lynn-slider-thumb, 18px);
+  height: var(--lynn-slider-thumb, 18px);
+  margin-top: calc((24px - var(--lynn-slider-thumb, 18px)) / 2);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lynn-color-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s var(--lynn-ease);
+}
+.lynn-rangeslider-input::-moz-range-thumb {
+  pointer-events: auto;
+  cursor: pointer;
+  width: calc(var(--lynn-slider-thumb, 18px) - 4px);
+  height: calc(var(--lynn-slider-thumb, 18px) - 4px);
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--lynn-color-blue);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s var(--lynn-ease);
+}
+
+.lynn-rangeslider-input:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+.lynn-rangeslider-input:hover:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+.lynn-rangeslider-input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 3px;
+}
+.lynn-rangeslider-input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 3px;
+}
+
+.lynn-rangeslider-value {
+  min-width: 9ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-rangeslider-input::-webkit-slider-thumb,
+  .lynn-rangeslider-input::-moz-range-thumb {
+    transition: none;
+  }
+}

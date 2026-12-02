@@ -1,0 +1,66 @@
+/*! AgentError: Lynn-designed, not yet validated against product designs */
+.lynn-ai-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lynn-space-md);
+  padding: 14px 16px;
+  border-color: color-mix(in srgb, var(--lynn-color-coral) 40%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-coral) 7%, var(--lynn-color-surface));
+}
+.lynn-ai-error-refused {
+  border-color: color-mix(in srgb, var(--lynn-color-lynn) 40%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-lynn) 7%, var(--lynn-color-surface));
+}
+.lynn-ai-error-blocked,
+.lynn-ai-error-timeout {
+  border-color: color-mix(in srgb, var(--lynn-color-teal) 45%, transparent);
+  background: color-mix(in srgb, var(--lynn-color-teal) 7%, var(--lynn-color-surface));
+}
+.lynn-ai-error-icon {
+  display: inline-flex;
+  margin-top: 1px;
+  color: var(--lynn-color-coral);
+}
+.lynn-ai-error-refused .lynn-ai-error-icon {
+  color: var(--lynn-color-lynn);
+}
+.lynn-ai-error-blocked .lynn-ai-error-icon,
+.lynn-ai-error-timeout .lynn-ai-error-icon {
+  color: var(--lynn-color-text);
+}
+.lynn-ai-error-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.lynn-ai-error-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--lynn-font-weight-bold);
+}
+.lynn-ai-error-body {
+  color: var(--lynn-color-text-secondary);
+}
+.lynn-ai-error-toggle {
+  padding-left: 0;
+}
+.lynn-ai-error-main .lynn-ai-mono {
+  align-self: stretch;
+}
+.lynn-ai-error-main .lynn-ai-mono[hidden] {
+  display: none;
+}
+.lynn-ai-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lynn-space-sm);
+  margin-top: 4px;
+}
+.lynn-ai-error .lynn-ai-error-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+  box-shadow: none;
+}

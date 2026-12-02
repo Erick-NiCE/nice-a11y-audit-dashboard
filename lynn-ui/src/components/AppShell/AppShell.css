@@ -1,0 +1,135 @@
+/*!
+ * AppShell. Lynn-designed from the Agentic shell and Lyra's app-shell
+ * pattern, not yet validated against product designs.
+ * Component-scoped properties:
+ *   --lynn-appshell-rail-width       expanded rail (default 248px)
+ *   --lynn-appshell-rail-collapsed   icon rail (default 64px)
+ */
+.lynn-appshell {
+  --lynn-appshell-rail-width: 248px;
+  --lynn-appshell-rail-collapsed: 64px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--lynn-color-bg);
+  color: var(--lynn-color-text);
+  font-family: var(--lynn-font-family);
+  position: relative;
+}
+.lynn-appshell-contained {
+  height: 100%;
+  overflow: hidden;
+}
+
+.lynn-appshell-skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--lynn-color-surface);
+  border: 2px solid var(--lynn-color-blue);
+  border-radius: var(--lynn-radius-sm);
+  color: var(--lynn-color-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+.lynn-appshell-skip:focus {
+  top: 8px;
+}
+
+.lynn-appshell-header {
+  flex: none;
+  position: relative;
+  z-index: 20;
+  background: var(--lynn-color-surface);
+  border-bottom: 1px solid var(--lynn-color-border);
+}
+.lynn-appshell-personas {
+  flex: none;
+  background: var(--lynn-color-surface);
+  border-bottom: 1px solid var(--lynn-color-border);
+  overflow-x: auto;
+}
+
+.lynn-appshell-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.lynn-appshell-rail {
+  flex: none;
+  width: var(--lynn-appshell-rail-width);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--lynn-color-surface);
+  border-right: 1px solid var(--lynn-color-border);
+  transition: width 0.28s var(--lynn-ease);
+}
+.lynn-appshell-collapsed .lynn-appshell-rail {
+  width: var(--lynn-appshell-rail-collapsed);
+}
+.lynn-appshell-rail > .lynn-sidebar {
+  flex: 1;
+  min-height: 0;
+}
+
+.lynn-appshell-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lynn-appshell-main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--lynn-space-xl);
+  outline: none;
+}
+
+/* ---------- drawer (phone and tablet) ---------- */
+.lynn-appshell-drawer .lynn-appshell-rail {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(300px, 86vw);
+  transform: translateX(-102%);
+  visibility: hidden;
+  box-shadow: none;
+  transition: transform 0.28s var(--lynn-ease), visibility 0s linear 0.28s;
+}
+.lynn-appshell-drawer.lynn-appshell-contained .lynn-appshell-rail,
+.lynn-appshell-drawer.lynn-appshell-contained .lynn-appshell-scrim {
+  position: absolute;
+}
+.lynn-appshell-open .lynn-appshell-rail {
+  transform: none;
+  visibility: visible;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s var(--lynn-ease), visibility 0s;
+}
+.lynn-appshell-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(10, 10, 16, 0.55);
+}
+.lynn-appshell-drawer .lynn-appshell-main {
+  padding: var(--lynn-space-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-appshell-rail,
+  .lynn-appshell-open .lynn-appshell-rail,
+  .lynn-appshell-drawer .lynn-appshell-rail {
+    transition: none;
+  }
+}

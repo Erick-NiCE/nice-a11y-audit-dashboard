@@ -87,15 +87,11 @@ export function Carousel(props) {
         travelRef.current = 0;
         // `setPointerCapture` is deliberately NOT called here. Chromium
         // retargets the `click` that ends a captured-pointer gesture to the
-        // capturing element, even after `releasePointerCapture` runs before that
-        // `click` is dispatched - so a plain click that captured on `pointerdown`
-        // still sees `click.target` become this viewport `div` instead of
-        // whatever was actually under the cursor (the CTA `<a>`'s label span, on
-        // the slide currently in view). `nice-effects.js`'s page-transition
-        // handler reads `e.target.closest('a')`, finds nothing, and silently
-        // does not navigate - which is exactly the bug this used to have: every
-        // click on a slide's real link secretly failed. Capture is claimed below
-        // in `onPointerMove`, only once real movement proves this is a drag.
+        // capturing element, so a plain click would see `click.target` become
+        // this viewport `div` instead of whatever was under the cursor (the CTA
+        // `<a>`'s label span), and handlers that read `e.target.closest('a')`
+        // would not follow the link. Capture is claimed below in
+        // `onPointerMove`, only once real movement proves this is a drag.
     };
     const onPointerMove = (event) => {
         if (pointerIdRef.current !== event.pointerId)

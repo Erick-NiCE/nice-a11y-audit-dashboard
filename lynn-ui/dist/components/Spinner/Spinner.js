@@ -1,6 +1,6 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 /**
- * The bordered-ring loading spinner, ported from the plugin's `.spinner`.
+ * The bordered-ring loading spinner.
  *
  * Usage: `tone` describes the ground the spinner sits on, not the active theme
  * - `light` (the default) for Lynn's dark surfaces and inside a filled

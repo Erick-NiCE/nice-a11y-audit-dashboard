@@ -1,0 +1,178 @@
+/*!
+ * Panel
+ * Lyra's Panel (header, body, footer, generic header) in Lynn's card
+ * surface, with a collapse that animates height via grid rows.
+ */
+
+.lynn-panel {
+  box-sizing: border-box;
+  background: var(--lynn-color-surface);
+  color: var(--lynn-color-text);
+  border-radius: var(--lynn-radius-lg);
+  font-family: var(--lynn-font-family);
+  min-width: 0;
+}
+
+.lynn-panel-outlined {
+  border: 1px solid var(--lynn-color-border);
+}
+
+.lynn-panel-raised {
+  border: 1px solid var(--lynn-color-border-subtle);
+  box-shadow: var(--lynn-shadow-raised);
+}
+
+.lynn-panel-flat {
+  background: transparent;
+  border-radius: 0;
+}
+
+.lynn-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lynn-space-lg);
+  padding: var(--lynn-space-lg) var(--lynn-space-xl);
+}
+
+.lynn-panel-flat .lynn-panel-header {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lynn-panel-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.lynn-panel-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--lynn-font-weight-bold);
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+}
+
+.lynn-panel-description {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-panel-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+  padding: 4px 8px 4px 4px;
+  margin: -4px 0 -4px -4px;
+  border: 0;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--lynn-ease);
+}
+
+.lynn-panel-toggle:hover {
+  background: var(--lynn-color-card);
+}
+
+.lynn-panel-toggle:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-panel-chevron {
+  display: inline-flex;
+  color: var(--lynn-color-text-secondary);
+  transition: transform 0.25s var(--lynn-ease);
+}
+
+.lynn-panel-toggle[aria-expanded='false'] .lynn-panel-chevron {
+  transform: rotate(-90deg);
+}
+
+/* ---------- body: height transition without measuring ---------- */
+.lynn-panel-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.28s var(--lynn-ease),
+    visibility 0s linear 0s;
+}
+
+.lynn-panel-collapse[data-open='false'] {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.28s var(--lynn-ease),
+    visibility 0s linear 0.28s;
+}
+
+.lynn-panel-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lynn-panel-body {
+  padding: var(--lynn-space-xs) var(--lynn-space-xl) var(--lynn-space-xl);
+  font-size: var(--lynn-font-size-body);
+  line-height: var(--lynn-line-height-body);
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-panel-header:first-child + .lynn-panel-collapse .lynn-panel-body {
+  padding-top: var(--lynn-space-xs);
+}
+
+.lynn-panel > .lynn-panel-collapse:first-child .lynn-panel-body {
+  padding-top: var(--lynn-space-xl);
+}
+
+.lynn-panel-flat .lynn-panel-body {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lynn-panel .lynn-panel-collapse .lynn-panel-body.lynn-panel-flush {
+  padding: 0;
+}
+
+.lynn-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-lg) var(--lynn-space-xl);
+  border-top: 1px solid var(--lynn-color-border);
+}
+
+.lynn-panel-footer .lynn-btn {
+  padding: 9px 22px;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.lynn-panel-footer .lynn-btn-secondary {
+  padding: 8px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-panel-collapse,
+  .lynn-panel-collapse[data-open='false'],
+  .lynn-panel-chevron,
+  .lynn-panel-toggle {
+    transition: none;
+  }
+}

@@ -5,12 +5,11 @@ export interface SearchInputProps {
   /** Called with the field's new text, not the event. */
   onChange: (value: string) => void;
   placeholder?: string;
-  /** Leading glyph. Defaults to the `⌕` the real nav search uses. */
+  /** Leading glyph. Defaults to `⌕`. */
   icon?: ReactNode;
   /**
-   * The 220px-to-280px widening on focus from tools.html's `.nav-search`, for
-   * a field sitting in a nav row. Off by default, which is dashboard.html's
-   * plain full-width bar.
+   * Widens the field from 220px to 280px on focus, for a field sitting in a
+   * nav row. Off by default, which gives a plain bar that fills its container.
    */
   expandOnFocus?: boolean;
   /** Accessible name. Needed whenever there is no visible label. */
@@ -23,14 +22,12 @@ export interface SearchInputProps {
 /**
  * The icon-prefixed search field.
  *
- * Consolidates tools.html's `.nav-search` (which grows on focus) and
- * dashboard.html's plain `.search-bar` (which fills its container) - the same
- * field at two widths, so the difference is the `expandOnFocus` flag rather
- * than two components.
+ * One field in two forms: a nav search that grows on focus, and a plain bar
+ * that fills its container. The difference is the `expandOnFocus` flag.
  *
  * Usage: controlled, and `onChange` hands you the string rather than the
  * event, so `onChange={setQuery}` is the whole wiring. Leave `expandOnFocus`
- * off for a field that owns its row (a dashboard filter bar); turn it on only
+ * off for a field that owns its row (a filter bar); turn it on only
  * for one sitting inside a nav, where the 220px-to-280px growth is the point.
  *
  * Don't: don't rely on the `ariaLabel` fallback - it defaults to

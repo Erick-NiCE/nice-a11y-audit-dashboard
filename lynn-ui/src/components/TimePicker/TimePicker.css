@@ -1,0 +1,51 @@
+/*!
+ * TimePicker: reuses the `.lynn-dtfield*` chrome from DatePicker.css; adds
+ * the listbox. The selected option carries a left bar and bold weight, so it
+ * is not signalled by color alone.
+ */
+
+.lynn-timepicker-list {
+  right: 0;
+  max-height: 240px;
+  margin: 0;
+  padding: var(--lynn-space-xs);
+  overflow-y: auto;
+  list-style: none;
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border);
+}
+
+.lynn-timepicker-opt {
+  position: relative;
+  padding: 7px 12px;
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.lynn-timepicker-opt-active {
+  background: var(--lynn-color-surface);
+  outline: 1px solid var(--lynn-color-border-hover);
+}
+
+.lynn-timepicker-opt-selected {
+  font-weight: var(--lynn-font-weight-bold);
+}
+
+.lynn-timepicker-opt-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--lynn-color-blue);
+}
+
+.lynn-timepicker-empty {
+  padding: 10px 12px;
+  color: var(--lynn-color-text-muted);
+  font-size: var(--lynn-font-size-metadata);
+}

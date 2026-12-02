@@ -1,0 +1,114 @@
+/*!
+ * PageHeader
+ * Lyra's page-level header pattern (title, description, actions, back) on
+ * Lynn tokens.
+ */
+
+.lynn-pageheader {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lynn-space-md);
+  padding: var(--lynn-space-xl) 0 var(--lynn-space-lg);
+  font-family: var(--lynn-font-family);
+  color: var(--lynn-color-text);
+}
+
+.lynn-pageheader-divider {
+  border-bottom: 1px solid var(--lynn-color-border);
+}
+
+.lynn-pageheader-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  margin: 0 0 0 -4px;
+  border: 0;
+  border-radius: var(--lynn-radius-sm);
+  background: transparent;
+  color: var(--lynn-color-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--lynn-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s var(--lynn-ease), background 0.15s var(--lynn-ease);
+}
+
+.lynn-pageheader-back:hover {
+  color: var(--lynn-color-text);
+  background: var(--lynn-color-card);
+}
+
+.lynn-pageheader-back:focus-visible {
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-pageheader-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lynn-space-lg);
+}
+
+.lynn-pageheader-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.lynn-pageheader-titlerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lynn-space-md);
+}
+
+.lynn-pageheader-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: var(--lynn-font-weight-extrabold);
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.lynn-pageheader-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-pageheader-description {
+  margin: var(--lynn-space-sm) 0 0;
+  max-width: 70ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-pageheader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lynn-space-sm);
+}
+
+.lynn-pageheader-actions .lynn-btn {
+  padding: 9px 22px;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.lynn-pageheader-actions .lynn-btn-secondary {
+  padding: 8px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-pageheader-back {
+    transition: none;
+  }
+}

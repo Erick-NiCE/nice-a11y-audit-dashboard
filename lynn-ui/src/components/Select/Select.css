@@ -1,0 +1,171 @@
+/*!
+ * Select - trigger plus listbox. The trigger is `.lynn-control` (same chrome as
+ * Dropdown's trigger); the popup is an absolutely positioned `card` panel with
+ * Lynn's 1px border and radius. The `.lynn-listbox*` rules are also what
+ * Autocomplete's list uses.
+ *
+ * Component-scoped properties: --lynn-listbox-max-height (default 260px).
+ */
+.lynn-select {
+  position: relative;
+  width: 100%;
+  font-family: var(--lynn-font-family);
+}
+
+.lynn-select-trigger {
+  gap: var(--lynn-space-sm);
+  padding: 6px 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lynn-select-trigger:disabled {
+  cursor: not-allowed;
+}
+
+.lynn-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lynn-select-placeholder {
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-select-arrow {
+  flex-shrink: 0;
+  color: var(--lynn-color-text-secondary);
+  transition: transform 0.15s var(--lynn-ease);
+}
+
+.lynn-select-open .lynn-select-arrow {
+  transform: rotate(180deg);
+}
+
+.lynn-select-popup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--lynn-color-card);
+  border: 1px solid var(--lynn-color-border-hover);
+  border-radius: var(--lynn-radius-sm);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.lynn-select-popup-bottom {
+  top: calc(100% + 4px);
+}
+.lynn-select-popup-top {
+  bottom: calc(100% + 4px);
+}
+
+.lynn-select-search {
+  padding: 6px;
+  border-bottom: 1px solid var(--lynn-color-border);
+}
+
+.lynn-select-search-input {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--lynn-color-surface);
+  border: 1px solid var(--lynn-color-border);
+  border-radius: var(--lynn-radius-xs);
+  color: var(--lynn-color-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.lynn-select-search-input:focus-visible {
+  border-color: var(--lynn-color-blue);
+  outline: 2px solid var(--lynn-color-blue);
+  outline-offset: 1px;
+}
+
+.lynn-select-search-input::placeholder {
+  color: var(--lynn-color-text-secondary);
+}
+
+/* ---------- listbox (shared with Autocomplete) ---------- */
+.lynn-listbox {
+  min-width: 0;
+}
+
+.lynn-listbox-list {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: var(--lynn-listbox-max-height, 260px);
+  overflow-y: auto;
+}
+
+.lynn-listbox-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--lynn-radius-xs);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--lynn-color-text);
+  cursor: pointer;
+}
+
+.lynn-listbox-option-active {
+  background: var(--lynn-color-surface);
+  box-shadow: inset 2px 0 0 var(--lynn-color-blue);
+}
+
+.lynn-listbox-option-selected .lynn-listbox-label {
+  font-weight: var(--lynn-font-weight-semibold);
+}
+
+.lynn-listbox-option-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lynn-listbox-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 14px;
+  color: var(--lynn-color-blue);
+}
+
+.lynn-listbox-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lynn-listbox-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lynn-listbox-desc {
+  font-size: var(--lynn-font-size-metadata);
+  color: var(--lynn-color-text-secondary);
+}
+
+.lynn-listbox-empty {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--lynn-color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lynn-select-arrow {
+    transition: none;
+  }
+}

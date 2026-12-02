@@ -1,0 +1,7 @@
+/* Sparkline. Lynn-designed, not yet validated against product designs. */
+.lynn-sparkline {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  overflow: visible;
+}
