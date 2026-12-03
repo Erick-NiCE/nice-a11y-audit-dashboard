@@ -528,14 +528,6 @@
       ]
     },
     {
-      href: 'agentic-workspace.html', label: 'Agentic Workspace',
-      groups: [
-        { label: 'Demo', items: [
-          { id: 'aw-demo', label: 'Same screens, two systems' }
-        ] }
-      ]
-    },
-    {
       href: 'install-guide.html', label: 'Install Guide',
       groups: [
         { label: 'Steps', items: [
@@ -739,6 +731,12 @@
     // this file (liquid fill, lightning, flip reveal, anchor warmth on a
     // vanilla rail) still runs on those pages.
     if (document.getElementById('lynn-app-root')) return null;
+
+    // Same opt-out for pages that mount lynn-ui's DocRail into its own
+    // `*-docrail-root` host (lynn.html, agentic.html). Without this the
+    // vanilla rail's hard-coded dark panel (theme.css `.doc-rail`) sat on top
+    // of the themed one and ignored the light theme.
+    if (document.querySelector('[id$="-docrail-root"]')) return null;
 
     var current = null;
     for (var i = 0; i < DOC_PAGES.length; i++) {

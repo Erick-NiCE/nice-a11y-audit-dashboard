@@ -358,7 +358,7 @@ const FOOTER_COLUMNS = [
   { title: 'Reference', links: [
     { label: 'Release Notes', href: './release-notes.html' }, { label: 'Troubleshooting', href: './troubleshooting.html' }, { label: 'FAQ', href: './faq.html' },
     { label: 'Tools', href: './tools.html' }, { label: 'Marketplace', href: './marketplace.html' }, { label: 'Lynn', href: './lynn.html' },
-    { label: 'Agentic', href: './agentic.html', active: true }, { label: 'Agentic Workspace', href: './agentic-workspace.html' } ] },
+    { label: 'Agentic', href: './agentic.html', active: true } ] },
 ];
 
 function ThemeBridge() {
@@ -396,7 +396,7 @@ function App() {
         h(Section, { id: 'ag-components', label: 'Components', title: 'Live and interactive', desc: 'Grouped as in the library. These are the built components, not screenshots. Every real component renders data-nds-source="agentic". Whole screens, in Agentic and in Lynn, are in the Agentic Workspace demo.' }, h(Components)),
         h(Section, { id: 'ag-prompt', label: 'Use it', title: 'Copy this prompt', desc: 'Paste it into Claude Design or Claude Code, then describe the screen. The package is in this site at agentic-ui/dist.' },
           h(PromptBox),
-          div({ className: 'agp-links' }, h('a', { href: './agentic-workspace.html' }, 'Agentic Workspace demo'), h('a', { href: './agentic-ui/dist/agentic-ui.css' }, 'agentic-ui.css'), h('a', { href: './agentic-ui/dist/tokens.css' }, 'tokens.css'), h('a', { href: './agentic-ui/GAPS.md' }, 'GAPS.md'))),
+          div({ className: 'agp-links' }, h('a', { href: './agentic-ui/dist/agentic-ui.css' }, 'agentic-ui.css'), h('a', { href: './agentic-ui/dist/tokens.css' }, 'tokens.css'), h('a', { href: './agentic-ui/GAPS.md' }, 'GAPS.md'))),
         h(Section, { id: 'ag-gaps', label: 'Honest gaps', title: 'Not designed yet', desc: 'These have no design, so the library does not draw them. A look-alike is not an Agentic component.' }, h(Gaps))), 'ag-content-root'),
       portal(h(Footer, { columns: FOOTER_COLUMNS }), 'ag-footer-root')));
 }
